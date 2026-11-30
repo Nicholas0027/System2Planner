@@ -1,0 +1,4663 @@
+{
+ "schema": "system2planner-sd-spec/1",
+ "paper": {
+  "key": "hou2023",
+  "citation": "Hou, X., Lv, T., Xu, J., Deng, X., Liu, F., Lam, J.S.L. (2023). Electrification transition and carbon emission reduction of urban passenger transportation systems - A case study of Shenzhen, China. Sustainable Cities and Society 93, 104511.",
+  "doi": "10.1016/j.scs.2023.104511"
+ },
+ "time": {
+  "start": 1995,
+  "stop": 2035,
+  "dt": 1,
+  "unit": "year",
+  "method": "euler",
+  "saveper": 1,
+  "step_is_structural": true
+ },
+ "variables": {
+  "total_population": {
+   "kind": "stock",
+   "units": "person",
+   "label": "Total population",
+   "role": "endogenous",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.16, population and economy subsystem, L Total population",
+    "note": ""
+   },
+   "equation": "permanent_population_increment + external_population_increment",
+   "initial": "initial_total_population"
+  },
+  "initial_total_population": {
+   "kind": "constant",
+   "units": "person",
+   "label": "initial Total population",
+   "role": "exogenous",
+   "provenance": {
+    "status": "assumed",
+    "where": "App. B p.16, L Total population (initial value not printed); anchored to Fig. 3a (p.5), 2000 permanent-population bar",
+    "note": "Not printed in the paper. 1995 value that reproduces the Fig. 3a 2000 population (6.97e6) under the printed birth/death/migration tables (A_init_pop). Round 2."
+   },
+   "equation": "6508760.0"
+  },
+  "gdp": {
+   "kind": "stock",
+   "units": "yuan",
+   "label": "GDP",
+   "role": "endogenous",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.16, population and economy subsystem, L GDP",
+    "note": ""
+   },
+   "equation": "gdp_growth",
+   "initial": "initial_gdp"
+  },
+  "initial_gdp": {
+   "kind": "constant",
+   "units": "yuan",
+   "label": "initial GDP",
+   "role": "exogenous",
+   "provenance": {
+    "status": "assumed",
+    "where": "App. B p.16, L GDP",
+    "note": "Not printed in the paper; GDP0 = 9705 yuan/person x initial population (A_init_gdp). Round 2: follows the re-anchored population."
+   },
+   "equation": "63167515800.0"
+  },
+  "permanent_population_increment": {
+   "kind": "flow",
+   "units": "person/year",
+   "label": "Permanent population increment",
+   "role": "endogenous",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.16, R Permanent population increment",
+    "note": ""
+   },
+   "equation": "total_population * (birth_rate - death_rate)"
+  },
+  "external_population_increment": {
+   "kind": "flow",
+   "units": "person/year",
+   "label": "External population increment",
+   "role": "endogenous",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.16, R External population increment",
+    "note": ""
+   },
+   "equation": "total_population * net_migration_rate"
+  },
+  "gdp_growth": {
+   "kind": "flow",
+   "units": "yuan/year",
+   "label": "GDP growth",
+   "role": "endogenous",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.16, R GDP growth",
+    "note": ""
+   },
+   "equation": "gdp * gdp_growth_rate"
+  },
+  "net_migration_rate_lookup": {
+   "kind": "lookup",
+   "units": "1/year",
+   "label": "Net migration rate (table)",
+   "role": "exogenous",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.16, A Net migration rate",
+    "note": "Paper unit: Dmnl (applied per year)."
+   },
+   "points": [
+    [
+     1995,
+     0.0027
+    ],
+    [
+     1996,
+     0.0036
+    ],
+    [
+     1997,
+     0.0046
+    ],
+    [
+     1998,
+     0.0034
+    ],
+    [
+     1999,
+     0.0026
+    ],
+    [
+     2000,
+     0.0037
+    ],
+    [
+     2001,
+     0.0023
+    ],
+    [
+     2002,
+     0.0027
+    ],
+    [
+     2003,
+     0.0029
+    ],
+    [
+     2004,
+     0.0038
+    ],
+    [
+     2005,
+     0.0047
+    ],
+    [
+     2006,
+     0.0081
+    ],
+    [
+     2007,
+     0.006
+    ],
+    [
+     2008,
+     0.0038
+    ],
+    [
+     2009,
+     0.0038
+    ],
+    [
+     2010,
+     0.0037
+    ],
+    [
+     2011,
+     0.0034
+    ],
+    [
+     2012,
+     -0.002
+    ],
+    [
+     2013,
+     0.0023
+    ],
+    [
+     2014,
+     0.0029
+    ],
+    [
+     2015,
+     0.0009
+    ],
+    [
+     2016,
+     0.0016
+    ],
+    [
+     2017,
+     0.0051
+    ],
+    [
+     2018,
+     0.0069
+    ],
+    [
+     2019,
+     0.0066
+    ],
+    [
+     2020,
+     0.0031
+    ],
+    [
+     2035,
+     0.003
+    ]
+   ]
+  },
+  "net_migration_rate": {
+   "kind": "aux",
+   "units": "1/year",
+   "label": "Net migration rate",
+   "role": "exogenous",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.16, A Net migration rate",
+    "note": "Paper unit: Dmnl (applied per year)."
+   },
+   "equation": "lookup(net_migration_rate_lookup, time)"
+  },
+  "birth_rate_lookup": {
+   "kind": "lookup",
+   "units": "1/year",
+   "label": "Birth rate (table)",
+   "role": "exogenous",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.16, A Birth rate",
+    "note": "Paper unit: Dmnl (applied per year)."
+   },
+   "points": [
+    [
+     1995,
+     0.01323
+    ],
+    [
+     1996,
+     0.013
+    ],
+    [
+     1997,
+     0.01264
+    ],
+    [
+     1998,
+     0.01165
+    ],
+    [
+     1999,
+     0.01258
+    ],
+    [
+     2000,
+     0.01468
+    ],
+    [
+     2001,
+     0.01406
+    ],
+    [
+     2002,
+     0.0166
+    ],
+    [
+     2003,
+     0.01063
+    ],
+    [
+     2004,
+     0.01158
+    ],
+    [
+     2005,
+     0.01264
+    ],
+    [
+     2006,
+     0.01253
+    ],
+    [
+     2007,
+     0.01454
+    ],
+    [
+     2008,
+     0.01412
+    ],
+    [
+     2009,
+     0.0137
+    ],
+    [
+     2010,
+     0.0145
+    ],
+    [
+     2011,
+     0.0154
+    ],
+    [
+     2012,
+     0.01938
+    ],
+    [
+     2013,
+     0.01884
+    ],
+    [
+     2014,
+     0.01989
+    ],
+    [
+     2015,
+     0.01964
+    ],
+    [
+     2016,
+     0.02233
+    ],
+    [
+     2017,
+     0.02545
+    ],
+    [
+     2018,
+     0.02158
+    ],
+    [
+     2019,
+     0.02168
+    ],
+    [
+     2020,
+     0.01701
+    ],
+    [
+     2035,
+     0.015
+    ]
+   ]
+  },
+  "birth_rate": {
+   "kind": "aux",
+   "units": "1/year",
+   "label": "Birth rate",
+   "role": "exogenous",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.16, A Birth rate",
+    "note": "Paper unit: Dmnl (applied per year)."
+   },
+   "equation": "lookup(birth_rate_lookup, time)"
+  },
+  "death_rate_lookup": {
+   "kind": "lookup",
+   "units": "1/year",
+   "label": "Death rate (table)",
+   "role": "exogenous",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.16, A Death rate",
+    "note": "Paper unit: Dmnl (applied per year)."
+   },
+   "points": [
+    [
+     1995,
+     0.00178
+    ],
+    [
+     1996,
+     0.00209
+    ],
+    [
+     1997,
+     0.00213
+    ],
+    [
+     1998,
+     0.00209
+    ],
+    [
+     1999,
+     0.00297
+    ],
+    [
+     2000,
+     0.00255
+    ],
+    [
+     2001,
+     0.00173
+    ],
+    [
+     2002,
+     0.00146
+    ],
+    [
+     2003,
+     0.00153
+    ],
+    [
+     2004,
+     0.00137
+    ],
+    [
+     2005,
+     0.00141
+    ],
+    [
+     2006,
+     0.0011
+    ],
+    [
+     2007,
+     0.00109
+    ],
+    [
+     2008,
+     0.00098
+    ],
+    [
+     2009,
+     0.00086
+    ],
+    [
+     2010,
+     0.00092
+    ],
+    [
+     2011,
+     0.0011
+    ],
+    [
+     2012,
+     0.00138
+    ],
+    [
+     2013,
+     0.00107
+    ],
+    [
+     2014,
+     0.00241
+    ],
+    [
+     2015,
+     0.00128
+    ],
+    [
+     2016,
+     0.00134
+    ],
+    [
+     2017,
+     0.00153
+    ],
+    [
+     2018,
+     0.00129
+    ],
+    [
+     2019,
+     0.00129
+    ],
+    [
+     2020,
+     0.00127
+    ],
+    [
+     2035,
+     0.001
+    ]
+   ]
+  },
+  "death_rate": {
+   "kind": "aux",
+   "units": "1/year",
+   "label": "Death rate",
+   "role": "exogenous",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.16, A Death rate",
+    "note": "Paper unit: Dmnl (applied per year)."
+   },
+   "equation": "lookup(death_rate_lookup, time)"
+  },
+  "gdp_growth_rate_lookup": {
+   "kind": "lookup",
+   "units": "1/year",
+   "label": "GDP growth rate (table)",
+   "role": "exogenous",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.16, A GDP growth rate",
+    "note": "Paper unit: Dmnl. No 2019 point is printed (2018 -> 2020 interpolated)."
+   },
+   "points": [
+    [
+     1995,
+     0.2465
+    ],
+    [
+     1996,
+     0.2397
+    ],
+    [
+     1997,
+     0.1863
+    ],
+    [
+     1998,
+     0.1811
+    ],
+    [
+     1999,
+     0.2162
+    ],
+    [
+     2000,
+     0.1369
+    ],
+    [
+     2001,
+     0.1959
+    ],
+    [
+     2002,
+     0.2064
+    ],
+    [
+     2003,
+     0.1951
+    ],
+    [
+     2004,
+     0.1576
+    ],
+    [
+     2005,
+     0.1757
+    ],
+    [
+     2006,
+     0.1697
+    ],
+    [
+     2007,
+     0.1467
+    ],
+    [
+     2008,
+     0.0722
+    ],
+    [
+     2009,
+     0.1826
+    ],
+    [
+     2010,
+     0.1841
+    ],
+    [
+     2011,
+     0.132
+    ],
+    [
+     2012,
+     0.1288
+    ],
+    [
+     2013,
+     0.1025
+    ],
+    [
+     2014,
+     0.0977
+    ],
+    [
+     2015,
+     0.122
+    ],
+    [
+     2016,
+     0.1254
+    ],
+    [
+     2017,
+     0.0853
+    ],
+    [
+     2018,
+     0.0657
+    ],
+    [
+     2020,
+     0.065
+    ],
+    [
+     2035,
+     0.06
+    ]
+   ]
+  },
+  "gdp_growth_rate": {
+   "kind": "aux",
+   "units": "1/year",
+   "label": "GDP growth rate",
+   "role": "exogenous",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.16, A GDP growth rate",
+    "note": "Paper unit: Dmnl. No 2019 point is printed (2018 -> 2020 interpolated)."
+   },
+   "equation": "lookup(gdp_growth_rate_lookup, time)"
+  },
+  "gdp_per_capita": {
+   "kind": "aux",
+   "units": "yuan/person",
+   "label": "GDP per capita",
+   "role": "endogenous",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.16, A GDP per capita",
+    "note": ""
+   },
+   "equation": "gdp / total_population"
+  },
+  "household_disposable_income": {
+   "kind": "aux",
+   "units": "yuan/person",
+   "label": "Household disposable income",
+   "role": "endogenous",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.16, A Household disposable income",
+    "note": "Paper unit: Yuan; regression fit to historical data. Coefficient 6518.62 carries unit yuan/person."
+   },
+   "equation": "gdp_per_capita * 0.260336 + 6518.62"
+  },
+  "environmental_protection_investment": {
+   "kind": "aux",
+   "units": "yuan",
+   "label": "Environmental protection investment",
+   "role": "decision",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.16, A Environmental protection investment",
+    "note": "DD scenario: increases by 20% (Table 3)."
+   },
+   "equation": "proportion_of_environmental_protection_investment * 0.08 * gdp"
+  },
+  "proportion_of_environmental_protection_investment_lookup": {
+   "kind": "lookup",
+   "units": "dmnl",
+   "label": "Proportion of environmental protection investment (table)",
+   "role": "endogenous",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.16, A Proportion of environmental protection investment",
+    "note": "Input is Total CO2 emissions of urban passenger transportation system (kg); axis range [(3e+08,0)-(2e+10,1)]."
+   },
+   "points": [
+    [
+     400000000.0,
+     0.001
+    ],
+    [
+     1000000000.0,
+     0.0015
+    ],
+    [
+     2000000000.0,
+     0.002
+    ],
+    [
+     6000000000.0,
+     0.0027
+    ],
+    [
+     10000000000.0,
+     0.003
+    ],
+    [
+     20000000000.0,
+     0.004
+    ]
+   ]
+  },
+  "proportion_of_environmental_protection_investment": {
+   "kind": "aux",
+   "units": "dmnl",
+   "label": "Proportion of environmental protection investment",
+   "role": "endogenous",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.16, A Proportion of environmental protection investment",
+    "note": "Input is Total CO2 emissions of urban passenger transportation system (kg); axis range [(3e+08,0)-(2e+10,1)]."
+   },
+   "equation": "lookup(proportion_of_environmental_protection_investment_lookup, total_co2_emissions)"
+  },
+  "number_of_electric_private_cars": {
+   "kind": "stock",
+   "units": "vehicle",
+   "label": "Number of electric private cars",
+   "role": "endogenous",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.16, urban transportation subsystem, L Number of electric private cars",
+    "note": ""
+   },
+   "equation": "growth_of_electric_private_cars - scrap_volume_of_electric_private_cars",
+   "initial": "initial_number_of_electric_private_cars"
+  },
+  "initial_number_of_electric_private_cars": {
+   "kind": "constant",
+   "units": "vehicle",
+   "label": "initial number of electric private cars",
+   "role": "exogenous",
+   "provenance": {
+    "status": "assumed",
+    "where": "App. B p.16, L Number of electric private cars",
+    "note": "Not printed in the paper; estimated by the Builder (A_init_ev)."
+   },
+   "equation": "0"
+  },
+  "number_of_fuel_private_cars": {
+   "kind": "stock",
+   "units": "vehicle",
+   "label": "Number of fuel private cars",
+   "role": "endogenous",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.16-17, L Number of fuel private cars",
+    "note": ""
+   },
+   "equation": "fuel_private_car_growth - scrap_volume_of_fuel_private_cars",
+   "initial": "initial_number_of_fuel_private_cars"
+  },
+  "initial_number_of_fuel_private_cars": {
+   "kind": "constant",
+   "units": "vehicle",
+   "label": "initial number of fuel private cars",
+   "role": "exogenous",
+   "provenance": {
+    "status": "assumed",
+    "where": "App. B p.16, L Number of fuel private cars",
+    "note": "Not printed in the paper; estimated by the Builder (A_init_fuel)."
+   },
+   "equation": "55439.8"
+  },
+  "annual_passenger_volume_of_buses": {
+   "kind": "stock",
+   "units": "person",
+   "label": "Annual passenger volume of buses",
+   "role": "performance",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.16, L Annual passenger volume of buses",
+    "note": ""
+   },
+   "equation": "increment_caused_by_routine_bus_travel + bus_passenger_increment_caused_by_substitution",
+   "initial": "initial_annual_passenger_volume_of_buses"
+  },
+  "initial_annual_passenger_volume_of_buses": {
+   "kind": "constant",
+   "units": "person",
+   "label": "initial annual passenger volume of buses",
+   "role": "exogenous",
+   "provenance": {
+    "status": "assumed",
+    "where": "App. B p.16, L Annual passenger volume of buses",
+    "note": "Not printed in the paper; estimated by the Builder (A_init_bus_pv)."
+   },
+   "equation": "353993000.0"
+  },
+  "unadjusted_annual_passenger_volume_of_rail_transits": {
+   "kind": "stock",
+   "units": "person",
+   "label": "Unadjusted annual passenger volume of rail transits",
+   "role": "endogenous",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.16, L Unadjusted annual passenger volume of rail transits",
+    "note": ""
+   },
+   "equation": "increment_caused_by_routine_rail_transits_travel + rail_transits_passenger_increment_caused_by_substitution",
+   "initial": "initial_annual_passenger_volume_of_rail_transits"
+  },
+  "initial_annual_passenger_volume_of_rail_transits": {
+   "kind": "constant",
+   "units": "person",
+   "label": "initial annual passenger volume of rail transits",
+   "role": "exogenous",
+   "provenance": {
+    "status": "assumed",
+    "where": "App. B p.16, L Unadjusted annual passenger volume of rail transits",
+    "note": "Not printed in the paper; closed form from the reported 2005 rail share 3.78% (A_init_rail_pv). Round 2: recomputed for the revised bus volume."
+   },
+   "equation": "62500500.0"
+  },
+  "number_of_buses": {
+   "kind": "stock",
+   "units": "vehicle",
+   "label": "Number of buses",
+   "role": "endogenous",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.16, L Number of buses",
+    "note": ""
+   },
+   "equation": "variation_of_buses",
+   "initial": "initial_number_of_buses"
+  },
+  "initial_number_of_buses": {
+   "kind": "constant",
+   "units": "vehicle",
+   "label": "initial number of buses",
+   "role": "exogenous",
+   "provenance": {
+    "status": "assumed",
+    "where": "App. B p.16, L Number of buses",
+    "note": "Not printed in the paper; estimated by the Builder (A_init_buses)."
+   },
+   "equation": "375.422"
+  },
+  "total_profits": {
+   "kind": "stock",
+   "units": "yuan",
+   "label": "Total profits",
+   "role": "endogenous",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.16, L Total profits",
+    "note": ""
+   },
+   "equation": "variation_of_total_profits",
+   "initial": "initial_total_profits",
+   "allow_negative": true
+  },
+  "initial_total_profits": {
+   "kind": "constant",
+   "units": "yuan",
+   "label": "initial total profits",
+   "role": "exogenous",
+   "provenance": {
+    "status": "assumed",
+    "where": "App. B p.16, L Total profits",
+    "note": "Not printed in the paper; estimated by the Builder (A_init_profits)."
+   },
+   "equation": "416497000.0"
+  },
+  "scrap_volume_of_electric_private_cars": {
+   "kind": "flow",
+   "units": "vehicle/year",
+   "label": "Scrap volume of electric private cars",
+   "role": "endogenous",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.16, R Scrap volume of electric private cars",
+    "note": "Paper unit: vehicle."
+   },
+   "equation": "electric_private_cars_scrap_time_factor * number_of_electric_private_cars * private_car_scrapping_rate"
+  },
+  "growth_of_electric_private_cars": {
+   "kind": "flow",
+   "units": "vehicle/year",
+   "label": "Growth of electric private cars",
+   "role": "endogenous",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.16, R Growth of electric private cars",
+    "note": "Paper unit: vehicle."
+   },
+   "equation": "economic_impact_factor * support_for_electric_private_cars * conventional_growth_of_electric_private_cars * ground_bearing_factors_of_urban_traffic"
+  },
+  "fuel_private_car_growth": {
+   "kind": "flow",
+   "units": "vehicle/year",
+   "label": "Fuel private car growth",
+   "role": "endogenous",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.16, R Fuel private car growth",
+    "note": "Paper unit: vehicle."
+   },
+   "equation": "if_then_else(time <= 2017, conventional_growth_of_fuel_private_cars, conventional_growth_of_fuel_private_cars * economic_impact_factor * petrol_price_influencing_factor * purchase_limitation_factor * ground_bearing_factors_of_urban_traffic)"
+  },
+  "scrap_volume_of_fuel_private_cars": {
+   "kind": "flow",
+   "units": "vehicle/year",
+   "label": "Scrap volume of fuel private cars",
+   "role": "endogenous",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.16, R Scrap volume of fuel private cars",
+    "note": "Paper unit: vehicle."
+   },
+   "equation": "number_of_fuel_private_cars * private_car_scrapping_rate"
+  },
+  "bus_passenger_increment_caused_by_substitution": {
+   "kind": "flow",
+   "units": "person/year",
+   "label": "Bus passenger increment caused by substitution",
+   "role": "endogenous",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.16, R Bus passenger increment caused by substitution",
+    "note": "Paper unit: person."
+   },
+   "equation": "fuel_private_car_passenger_substitution_volume + electric_private_car_passenger_substitution_volume + taxi_passenger_substitution_volume - rail_transits_passenger_increment_caused_by_substitution"
+  },
+  "increment_caused_by_routine_bus_travel": {
+   "kind": "flow",
+   "units": "person/year",
+   "label": "Increment caused by routine bus travel",
+   "role": "endogenous",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.16, R Increment caused by routine bus travel",
+    "note": "Paper unit: person."
+   },
+   "equation": "annual_number_of_bus_travel_per_person * total_population_increment"
+  },
+  "rail_transits_passenger_increment_caused_by_substitution": {
+   "kind": "flow",
+   "units": "person/year",
+   "label": "Rail transits passenger increment caused by substitution",
+   "role": "endogenous",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.16, R Rail transits passenger increment caused by substitution",
+    "note": "Printed twice: as R (p.16) = Annual passenger volume of buses*Substitution rate of rail transit, and as A (p.17) = Annual passenger volume of rail transits*Substitution rate of rail transit. Transcribed the R definition (agrees with Fig. 6 arrow from the bus stock). Alternative in notes."
+   },
+   "equation": "annual_passenger_volume_of_buses * substitution_rate_of_rail_transit"
+  },
+  "increment_caused_by_routine_rail_transits_travel": {
+   "kind": "flow",
+   "units": "person/year",
+   "label": "Increment caused by routine rail transits travel",
+   "role": "endogenous",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.16, R Increment caused by routine rail transits travel",
+    "note": "Paper unit: person."
+   },
+   "equation": "annual_number_of_rail_transits_travel_per_person * total_population_increment"
+  },
+  "variation_of_buses": {
+   "kind": "flow",
+   "units": "vehicle/year",
+   "label": "Variation of buses",
+   "role": "endogenous",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.16, R Variation of buses",
+    "note": "Paper unit: vehicle."
+   },
+   "equation": "variation_of_bus_in_the_past + variation_of_buses_in_the_future * factor_of_future_quantity_change"
+  },
+  "variation_of_total_profits": {
+   "kind": "flow",
+   "units": "yuan/year",
+   "label": "Variation of total profits",
+   "role": "endogenous",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.16, R Variation of total profits",
+    "note": "Paper unit: Yuan."
+   },
+   "equation": "variation_of_historical_profits + variation_of_future_profits"
+  },
+  "support_for_electric_private_cars": {
+   "kind": "constant",
+   "units": "dmnl",
+   "label": "Support for electric private cars",
+   "role": "decision",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.16, A Support for electric private cars",
+    "note": "DD: 1.2 (Table 3). Sensitivity parameter in Table A.2."
+   },
+   "equation": "1"
+  },
+  "conventional_growth_of_electric_private_cars_lookup": {
+   "kind": "lookup",
+   "units": "vehicle/year",
+   "label": "Conventional growth of electric private cars (table)",
+   "role": "exogenous",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.16, A Conventional growth of electric private cars",
+    "note": "Paper unit: vehicle. Printed axis range [(2011,0)-(2035,150,000)] although the first point is 1995."
+   },
+   "points": [
+    [
+     1995,
+     0
+    ],
+    [
+     2011,
+     0
+    ],
+    [
+     2012,
+     5000
+    ],
+    [
+     2013,
+     11000
+    ],
+    [
+     2014,
+     16000
+    ],
+    [
+     2015,
+     20574
+    ],
+    [
+     2017,
+     40830
+    ],
+    [
+     2018,
+     65000
+    ],
+    [
+     2020,
+     80000
+    ],
+    [
+     2025,
+     120000
+    ],
+    [
+     2035,
+     80000
+    ]
+   ]
+  },
+  "conventional_growth_of_electric_private_cars": {
+   "kind": "aux",
+   "units": "vehicle/year",
+   "label": "Conventional growth of electric private cars",
+   "role": "exogenous",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.16, A Conventional growth of electric private cars",
+    "note": "Paper unit: vehicle. Printed axis range [(2011,0)-(2035,150,000)] although the first point is 1995."
+   },
+   "equation": "lookup(conventional_growth_of_electric_private_cars_lookup, time)"
+  },
+  "ground_bearing_factors_of_urban_traffic_lookup": {
+   "kind": "lookup",
+   "units": "dmnl",
+   "label": "Ground bearing factors of urban traffic (table)",
+   "role": "endogenous",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.16, A Ground bearing factors of urban traffic",
+    "note": "Axis range [(0,0)-(10,1)]."
+   },
+   "points": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     0.9
+    ],
+    [
+     1.5,
+     0.8
+    ],
+    [
+     2,
+     0.7
+    ],
+    [
+     3,
+     0.6
+    ]
+   ]
+  },
+  "ground_bearing_factors_of_urban_traffic": {
+   "kind": "aux",
+   "units": "dmnl",
+   "label": "Ground bearing factors of urban traffic",
+   "role": "endogenous",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.16, A Ground bearing factors of urban traffic",
+    "note": "Axis range [(0,0)-(10,1)]."
+   },
+   "equation": "lookup(ground_bearing_factors_of_urban_traffic_lookup, ground_carrying_factor_of_urban_traffic)"
+  },
+  "annual_passenger_volume_of_electric_private_cars": {
+   "kind": "aux",
+   "units": "person",
+   "label": "Annual passenger volume of electric private cars",
+   "role": "performance",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.16, A Annual passenger volume of electric private cars",
+    "note": ""
+   },
+   "equation": "average_annual_passenger_capacity_per_private_car * number_of_electric_private_cars - electric_private_car_passenger_reduction"
+  },
+  "electric_private_car_passenger_reduction": {
+   "kind": "aux",
+   "units": "person",
+   "label": "Electric private car passenger reduction",
+   "role": "endogenous",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.16, A Electric private car passenger reduction",
+    "note": ""
+   },
+   "equation": "delay_fixed(electric_private_car_passenger_substitution_volume, 1, 0) * one_year"
+  },
+  "electric_private_cars_scrap_time_factor": {
+   "kind": "aux",
+   "units": "dmnl",
+   "label": "Electric private cars scrap time factor",
+   "role": "endogenous",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.16, A Electric private cars scrap time factor",
+    "note": ""
+   },
+   "equation": "if_then_else(time <= 2020, 0, 1)"
+  },
+  "electric_private_car_passenger_substitution_volume": {
+   "kind": "aux",
+   "units": "person/year",
+   "label": "Electric private car passenger substitution volume",
+   "role": "endogenous",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.16, A Electric private car passenger substitution volume",
+    "note": ""
+   },
+   "equation": "bus_attraction * annual_passenger_volume_of_electric_private_cars / one_year"
+  },
+  "purchase_limitation_factor_lookup": {
+   "kind": "lookup",
+   "units": "dmnl",
+   "label": "Purchase limitation factor (table)",
+   "role": "endogenous",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.16, A Purchase limitation factor",
+    "note": "Axis range [(0,0)-(1,1)]."
+   },
+   "points": [
+    [
+     0,
+     1
+    ],
+    [
+     0.1,
+     0.95
+    ],
+    [
+     0.2,
+     0.85
+    ]
+   ]
+  },
+  "purchase_limitation_factor": {
+   "kind": "aux",
+   "units": "dmnl",
+   "label": "Purchase limitation factor",
+   "role": "endogenous",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.16, A Purchase limitation factor",
+    "note": "Axis range [(0,0)-(1,1)]."
+   },
+   "equation": "lookup(purchase_limitation_factor_lookup, purchase_tax)"
+  },
+  "purchase_tax": {
+   "kind": "constant",
+   "units": "dmnl",
+   "label": "Purchase tax",
+   "role": "decision",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.16, A Purchase tax=10%",
+    "note": "AR: 20% (Table 3)."
+   },
+   "equation": "0.1"
+  },
+  "conventional_growth_of_fuel_private_cars_lookup": {
+   "kind": "lookup",
+   "units": "vehicle/year",
+   "label": "Conventional growth of fuel private cars (table)",
+   "role": "exogenous",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.17, A Conventional growth of fuel private cars",
+    "note": "Paper unit: vehicle. Axis range [(1995,0)-(2035,600,000)]."
+   },
+   "points": [
+    [
+     1995,
+     15461
+    ],
+    [
+     1996,
+     19427
+    ],
+    [
+     1997,
+     24008
+    ],
+    [
+     1998,
+     29653
+    ],
+    [
+     1999,
+     36607
+    ],
+    [
+     2000,
+     45175
+    ],
+    [
+     2001,
+     54527
+    ],
+    [
+     2002,
+     68172
+    ],
+    [
+     2003,
+     84672
+    ],
+    [
+     2004,
+     68138
+    ],
+    [
+     2005,
+     183800
+    ],
+    [
+     2006,
+     153048
+    ],
+    [
+     2007,
+     139546
+    ],
+    [
+     2008,
+     155823
+    ],
+    [
+     2009,
+     220871
+    ],
+    [
+     2010,
+     240207
+    ],
+    [
+     2011,
+     253928
+    ],
+    [
+     2012,
+     353535
+    ],
+    [
+     2013,
+     523309
+    ],
+    [
+     2014,
+     42222
+    ],
+    [
+     2015,
+     5257
+    ],
+    [
+     2016,
+     30000
+    ],
+    [
+     2017,
+     40000
+    ],
+    [
+     2030,
+     0
+    ],
+    [
+     2035,
+     0
+    ]
+   ]
+  },
+  "conventional_growth_of_fuel_private_cars": {
+   "kind": "aux",
+   "units": "vehicle/year",
+   "label": "Conventional growth of fuel private cars",
+   "role": "exogenous",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.17, A Conventional growth of fuel private cars",
+    "note": "Paper unit: vehicle. Axis range [(1995,0)-(2035,600,000)]."
+   },
+   "equation": "lookup(conventional_growth_of_fuel_private_cars_lookup, time)"
+  },
+  "economic_impact_factor": {
+   "kind": "aux",
+   "units": "dmnl",
+   "label": "Economic impact factor",
+   "role": "endogenous",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.17, A Economic impact factor",
+    "note": ""
+   },
+   "equation": "if_then_else(household_disposable_income >= 60000, 1, 0.9)"
+  },
+  "petrol_price_influencing_factor_lookup": {
+   "kind": "lookup",
+   "units": "dmnl",
+   "label": "Petrol price influencing factor (table)",
+   "role": "endogenous",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.17, A Petrol price influencing factor",
+    "note": "Axis range [(0,0)-(1,1)]."
+   },
+   "points": [
+    [
+     0.1,
+     1
+    ],
+    [
+     0.2,
+     0.95
+    ],
+    [
+     0.3,
+     0.9
+    ]
+   ]
+  },
+  "petrol_price_influencing_factor": {
+   "kind": "aux",
+   "units": "dmnl",
+   "label": "Petrol price influencing factor",
+   "role": "endogenous",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.17, A Petrol price influencing factor",
+    "note": "Axis range [(0,0)-(1,1)]."
+   },
+   "equation": "lookup(petrol_price_influencing_factor_lookup, fuel_tax)"
+  },
+  "fuel_tax": {
+   "kind": "constant",
+   "units": "dmnl",
+   "label": "Fuel tax",
+   "role": "decision",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.17, A Fuel tax=10%",
+    "note": "DD: 20% (Table 3)."
+   },
+   "equation": "0.1"
+  },
+  "private_car_scrapping_rate": {
+   "kind": "constant",
+   "units": "1/year",
+   "label": "Private car scrapping rate",
+   "role": "exogenous",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.17, A Private car scrapping rate",
+    "note": "Paper unit: Dmnl. Extreme-condition test sets 0 and 1 (Fig. 7)."
+   },
+   "equation": "0.018"
+  },
+  "annual_passenger_volume_of_fuel_private_cars": {
+   "kind": "aux",
+   "units": "person",
+   "label": "Annual passenger volume of fuel private cars",
+   "role": "performance",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.17, A Annual passenger volume of fuel private cars",
+    "note": ""
+   },
+   "equation": "traffic_restriction_factor * number_of_fuel_private_cars * average_annual_passenger_capacity_per_private_car - fuel_private_car_passenger_reduction"
+  },
+  "traffic_restriction_factor": {
+   "kind": "constant",
+   "units": "dmnl",
+   "label": "Traffic restriction factor",
+   "role": "decision",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.17, A Traffic restriction factor",
+    "note": "AR: 0.8 (Table 3)."
+   },
+   "equation": "1"
+  },
+  "average_annual_passenger_capacity_per_private_car": {
+   "kind": "aux",
+   "units": "person/vehicle",
+   "label": "Average annual passenger capacity per private car",
+   "role": "endogenous",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.17, A Average annual passenger capacity per private car",
+    "note": "Paper unit: person."
+   },
+   "equation": "average_passenger_capacity_per_travel * travel_frequency"
+  },
+  "average_passenger_capacity_per_travel": {
+   "kind": "constant",
+   "units": "person/trip",
+   "label": "Average passenger capacity per travel",
+   "role": "exogenous",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.17, A Average passenger capacity per travel",
+    "note": "Paper unit: person."
+   },
+   "equation": "2.3"
+  },
+  "travel_frequency": {
+   "kind": "constant",
+   "units": "trip/vehicle",
+   "label": "Travel frequency",
+   "role": "decision",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.17, A Travel frequency=12x23x2",
+    "note": "Paper unit: times/year. DD: 'Travel frequency of private cars reduces by 20%'."
+   },
+   "equation": "12 * 23 * 2 * private_car_travel_frequency_multiplier"
+  },
+  "fuel_private_car_passenger_reduction": {
+   "kind": "aux",
+   "units": "person",
+   "label": "Fuel private car passenger reduction",
+   "role": "endogenous",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.17, A Fuel private car passenger reduction",
+    "note": ""
+   },
+   "equation": "delay_fixed(fuel_private_car_passenger_substitution_volume, 1, 0) * one_year"
+  },
+  "fuel_private_car_passenger_substitution_volume": {
+   "kind": "aux",
+   "units": "person/year",
+   "label": "Fuel private car passenger substitution volume",
+   "role": "endogenous",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.17, A Fuel private car passenger substitution volume",
+    "note": ""
+   },
+   "equation": "annual_passenger_volume_of_fuel_private_cars * bus_attraction / one_year"
+  },
+  "ground_carrying_factor_of_urban_traffic": {
+   "kind": "aux",
+   "units": "dmnl",
+   "label": "Ground carrying factor of urban traffic",
+   "role": "endogenous",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.17, A Ground carrying factor of urban traffic",
+    "note": ""
+   },
+   "equation": "(number_of_buses + number_of_taxis + number_of_electric_private_cars + number_of_fuel_private_cars) / urban_road / urban_road_bearing_capacity"
+  },
+  "urban_road_bearing_capacity": {
+   "kind": "constant",
+   "units": "vehicle/km",
+   "label": "Urban road bearing capacity",
+   "role": "exogenous",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.17, A Urban road bearing capacity",
+    "note": "Sensitivity parameter in Table A.2."
+   },
+   "equation": "270"
+  },
+  "urban_road_lookup": {
+   "kind": "lookup",
+   "units": "km",
+   "label": "Urban road (table)",
+   "role": "exogenous",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.17, A Urban road",
+    "note": "Axis range [(1995,0)-(2035,10,000)]."
+   },
+   "points": [
+    [
+     1995,
+     657
+    ],
+    [
+     2002,
+     2902
+    ],
+    [
+     2003,
+     2917.8
+    ],
+    [
+     2004,
+     3142.7
+    ],
+    [
+     2005,
+     3597
+    ],
+    [
+     2006,
+     4547.9
+    ],
+    [
+     2007,
+     5702.1
+    ],
+    [
+     2008,
+     5849
+    ],
+    [
+     2009,
+     6035
+    ],
+    [
+     2010,
+     6184
+    ],
+    [
+     2011,
+     5977
+    ],
+    [
+     2012,
+     6015
+    ],
+    [
+     2013,
+     6364
+    ],
+    [
+     2014,
+     6375
+    ],
+    [
+     2015,
+     6447
+    ],
+    [
+     2016,
+     6556
+    ],
+    [
+     2017,
+     6668
+    ],
+    [
+     2018,
+     6443
+    ],
+    [
+     2019,
+     6124
+    ],
+    [
+     2025,
+     7165
+    ],
+    [
+     2035,
+     7899
+    ]
+   ]
+  },
+  "urban_road": {
+   "kind": "aux",
+   "units": "km",
+   "label": "Urban road",
+   "role": "exogenous",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.17, A Urban road",
+    "note": "Axis range [(1995,0)-(2035,10,000)]."
+   },
+   "equation": "lookup(urban_road_lookup, time)"
+  },
+  "total_passenger_volume": {
+   "kind": "aux",
+   "units": "person",
+   "label": "Total passenger volume of urban passenger transportation system",
+   "role": "performance",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.17, A Total passenger volume of urban passenger transportation system",
+    "note": ""
+   },
+   "equation": "annual_passenger_volume_of_buses + annual_passenger_volume_of_electric_private_cars + annual_passenger_volume_of_fuel_private_cars + annual_passenger_volume_of_rail_transits + annual_passenger_volume_of_taxis"
+  },
+  "annual_passenger_volume_of_taxis": {
+   "kind": "aux",
+   "units": "person",
+   "label": "Annual passenger volume of taxis",
+   "role": "performance",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.17, A Annual passenger volume of taxis",
+    "note": "Validated against Table A.1 (2011-2020)."
+   },
+   "equation": "number_of_taxis * average_annual_passenger_capacity_per_taxi - taxi_passenger_reduction"
+  },
+  "taxi_passenger_substitution_volume": {
+   "kind": "aux",
+   "units": "person/year",
+   "label": "Taxi passenger substitution volume",
+   "role": "endogenous",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.17, A Taxi passenger substitution volume",
+    "note": ""
+   },
+   "equation": "bus_attraction * annual_passenger_volume_of_taxis / one_year"
+  },
+  "taxi_passenger_reduction": {
+   "kind": "aux",
+   "units": "person",
+   "label": "Taxi passenger reduction",
+   "role": "endogenous",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.17, A Taxi passenger reduction",
+    "note": ""
+   },
+   "equation": "delay_fixed(taxi_passenger_substitution_volume, 1, 0) * one_year"
+  },
+  "average_annual_passenger_capacity_per_taxi_lookup": {
+   "kind": "lookup",
+   "units": "person/vehicle",
+   "label": "Average annual passenger capacity per taxi (table)",
+   "role": "exogenous",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.17, A Average annual passenger capacity per taxi",
+    "note": "Paper unit: person. Axis range [(1995,0)-(2035,40,000)]."
+   },
+   "points": [
+    [
+     1995,
+     5358.87
+    ],
+    [
+     1996,
+     5216.78
+    ],
+    [
+     1997,
+     5320.69
+    ],
+    [
+     1998,
+     5474.7
+    ],
+    [
+     1999,
+     5967
+    ],
+    [
+     2000,
+     6290
+    ],
+    [
+     2001,
+     6918.28
+    ],
+    [
+     2002,
+     6660.74
+    ],
+    [
+     2003,
+     6182
+    ],
+    [
+     2004,
+     12223
+    ],
+    [
+     2005,
+     12326.6
+    ],
+    [
+     2006,
+     14930.1
+    ],
+    [
+     2007,
+     15134.7
+    ],
+    [
+     2008,
+     14019
+    ],
+    [
+     2009,
+     19909.3
+    ],
+    [
+     2010,
+     19879.5
+    ],
+    [
+     2011,
+     24637.8
+    ],
+    [
+     2012,
+     26659.2
+    ],
+    [
+     2013,
+     27064.3
+    ],
+    [
+     2014,
+     26938.1
+    ],
+    [
+     2015,
+     22964.9
+    ],
+    [
+     2016,
+     20940.4
+    ],
+    [
+     2017,
+     20174.9
+    ],
+    [
+     2018,
+     17997.6
+    ],
+    [
+     2019,
+     18976.5
+    ],
+    [
+     2020,
+     14295.4
+    ],
+    [
+     2030,
+     21233
+    ],
+    [
+     2035,
+     21675
+    ]
+   ]
+  },
+  "average_annual_passenger_capacity_per_taxi": {
+   "kind": "aux",
+   "units": "person/vehicle",
+   "label": "Average annual passenger capacity per taxi",
+   "role": "exogenous",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.17, A Average annual passenger capacity per taxi",
+    "note": "Paper unit: person. Axis range [(1995,0)-(2035,40,000)]."
+   },
+   "equation": "lookup(average_annual_passenger_capacity_per_taxi_lookup, time)"
+  },
+  "number_of_taxis_lookup": {
+   "kind": "lookup",
+   "units": "vehicle",
+   "label": "Number of taxis (table)",
+   "role": "exogenous",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.17, A Number of taxis",
+    "note": "Axis range [(1995,0)-(2035,50,000)]."
+   },
+   "points": [
+    [
+     1995,
+     8255
+    ],
+    [
+     1996,
+     8505
+    ],
+    [
+     1997,
+     8505
+    ],
+    [
+     1998,
+     8505
+    ],
+    [
+     1999,
+     8505
+    ],
+    [
+     2000,
+     8505
+    ],
+    [
+     2001,
+     8505
+    ],
+    [
+     2002,
+     9705
+    ],
+    [
+     2003,
+     10255
+    ],
+    [
+     2004,
+     10305
+    ],
+    [
+     2005,
+     10305
+    ],
+    [
+     2006,
+     10305
+    ],
+    [
+     2007,
+     11205
+    ],
+    [
+     2008,
+     12991
+    ],
+    [
+     2009,
+     13411
+    ],
+    [
+     2010,
+     14340
+    ],
+    [
+     2011,
+     14735
+    ],
+    [
+     2012,
+     15300
+    ],
+    [
+     2013,
+     15973
+    ],
+    [
+     2014,
+     16275
+    ],
+    [
+     2015,
+     16596
+    ],
+    [
+     2016,
+     17842
+    ],
+    [
+     2017,
+     18379
+    ],
+    [
+     2018,
+     21551
+    ],
+    [
+     2019,
+     21789
+    ],
+    [
+     2020,
+     22848
+    ],
+    [
+     2021,
+     23026
+    ],
+    [
+     2030,
+     22000
+    ],
+    [
+     2035,
+     21000
+    ]
+   ]
+  },
+  "number_of_taxis": {
+   "kind": "aux",
+   "units": "vehicle",
+   "label": "Number of taxis",
+   "role": "exogenous",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.17, A Number of taxis",
+    "note": "Axis range [(1995,0)-(2035,50,000)]."
+   },
+   "equation": "lookup(number_of_taxis_lookup, time)"
+  },
+  "annual_passenger_volume_of_rail_transits": {
+   "kind": "aux",
+   "units": "person",
+   "label": "Annual passenger volume of rail transits",
+   "role": "performance",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.17, A Annual passenger volume of rail transits",
+    "note": ""
+   },
+   "equation": "if_then_else(time <= 2004, 0, unadjusted_annual_passenger_volume_of_rail_transits)"
+  },
+  "annual_number_of_rail_transits_travel_per_person_lookup": {
+   "kind": "lookup",
+   "units": "trip/person",
+   "label": "Annual number of rail transits travel per person (table)",
+   "role": "exogenous",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.17, A Annual number of rail transits travel per person",
+    "note": "Paper unit: times/year. Axis range [(1995,0)-(2035,300)]."
+   },
+   "points": [
+    [
+     1995,
+     0
+    ],
+    [
+     2004,
+     0
+    ],
+    [
+     2005,
+     6
+    ],
+    [
+     2006,
+     10
+    ],
+    [
+     2007,
+     12
+    ],
+    [
+     2008,
+     14
+    ],
+    [
+     2009,
+     13
+    ],
+    [
+     2010,
+     15
+    ],
+    [
+     2011,
+     40
+    ],
+    [
+     2012,
+     65
+    ],
+    [
+     2013,
+     72
+    ],
+    [
+     2014,
+     78
+    ],
+    [
+     2015,
+     79
+    ],
+    [
+     2016,
+     86
+    ],
+    [
+     2017,
+     104
+    ],
+    [
+     2018,
+     113
+    ],
+    [
+     2019,
+     118
+    ],
+    [
+     2020,
+     92
+    ],
+    [
+     2035,
+     193
+    ]
+   ]
+  },
+  "annual_number_of_rail_transits_travel_per_person": {
+   "kind": "aux",
+   "units": "trip/person",
+   "label": "Annual number of rail transits travel per person",
+   "role": "exogenous",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.17, A Annual number of rail transits travel per person",
+    "note": "Paper unit: times/year. Axis range [(1995,0)-(2035,300)]."
+   },
+   "equation": "lookup(annual_number_of_rail_transits_travel_per_person_lookup, time)"
+  },
+  "annual_number_of_bus_travel_per_person": {
+   "kind": "aux",
+   "units": "trip/person",
+   "label": "Annual number of bus travel per person",
+   "role": "exogenous",
+   "provenance": {
+    "status": "assumed",
+    "where": "App. B p.16, R Increment caused by routine bus travel (used); Fig. 6 (drawn as a function of Time)",
+    "note": "Reads the estimated table annual_number_of_bus_travel_per_person_lookup (A_bus_trips)."
+   },
+   "equation": "lookup(annual_number_of_bus_travel_per_person_lookup, time)"
+  },
+  "total_population_increment": {
+   "kind": "aux",
+   "units": "person/year",
+   "label": "Total population increment",
+   "role": "endogenous",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.17, A Total population increment",
+    "note": "Paper unit: person."
+   },
+   "equation": "external_population_increment + permanent_population_increment"
+  },
+  "rail_transits_passenger_increment_caused_by_substitution_alt_a": {
+   "kind": "aux",
+   "units": "person/year",
+   "label": "Rail transits passenger increment caused by substitution (A duplicate, p.17)",
+   "role": "endogenous",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.17, A Rail transits passenger increment caused by substitution",
+    "note": "Duplicate definition printed as an auxiliary on p.17 with a different input (rail instead of bus volume). Kept as an unconnected record of the alternative; the model uses the R definition on p.16."
+   },
+   "equation": "annual_passenger_volume_of_rail_transits * substitution_rate_of_rail_transit"
+  },
+  "substitution_rate_of_rail_transit_lookup": {
+   "kind": "lookup",
+   "units": "1/year",
+   "label": "Substitution rate of rail transit (table)",
+   "role": "exogenous",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.17, A Substitution rate of rail transit",
+    "note": "Paper unit: Dmnl."
+   },
+   "points": [
+    [
+     1995,
+     0
+    ],
+    [
+     2004,
+     0
+    ],
+    [
+     2005,
+     0.16
+    ],
+    [
+     2035,
+     0.32
+    ]
+   ]
+  },
+  "substitution_rate_of_rail_transit": {
+   "kind": "aux",
+   "units": "1/year",
+   "label": "Substitution rate of rail transit",
+   "role": "exogenous",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.17, A Substitution rate of rail transit",
+    "note": "Paper unit: Dmnl."
+   },
+   "equation": "lookup(substitution_rate_of_rail_transit_lookup, time)"
+  },
+  "bus_attraction": {
+   "kind": "aux",
+   "units": "dmnl",
+   "label": "Bus attraction",
+   "role": "endogenous",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.17, A Bus attraction",
+    "note": ""
+   },
+   "equation": "service_level_improvement_factor + awareness_of_green_travel"
+  },
+  "awareness_of_green_travel": {
+   "kind": "aux",
+   "units": "dmnl",
+   "label": "Awareness of green travel",
+   "role": "endogenous",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.17, A Awareness of green travel",
+    "note": "Fit to survey data; ln of a value in yuan (dimensional argument as printed)."
+   },
+   "equation": "exp(0.326 * ln(environmental_protection_investment / epi_survey_fit_unit) - 0.575) / 400"
+  },
+  "service_level_improvement_factor": {
+   "kind": "aux",
+   "units": "dmnl",
+   "label": "Service level improvement factor",
+   "role": "decision",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.17, A Service level improvement factor",
+    "note": "PTPD: 'Service level improvement factor increases by 20%' (Table 3)."
+   },
+   "equation": "(bus_service_level - bus_service_level_in_previous_year) / bus_service_level_in_previous_year * bus_attraction_factor"
+  },
+  "bus_attraction_factor": {
+   "kind": "constant",
+   "units": "dmnl",
+   "label": "Bus attraction factor",
+   "role": "exogenous",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.17, A Bus attraction factor=1/76.7%",
+    "note": "Survey: car users would switch to bus when bus service level increased by 76.7%. Sensitivity parameter in Table A.2."
+   },
+   "equation": "1 / 0.767"
+  },
+  "bus_service_level": {
+   "kind": "aux",
+   "units": "dmnl",
+   "label": "Bus service level",
+   "role": "endogenous",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.17, A Bus service level",
+    "note": "Weights from the sample survey."
+   },
+   "equation": "punctuality_rate_service_level * 0.268 + average_speed_service_level * 0.2053 + fare_service_level * 0.187 + maximum_waiting_time_service_level * 0.266"
+  },
+  "bus_service_level_in_previous_year": {
+   "kind": "aux",
+   "units": "dmnl",
+   "label": "Bus service level in previous year",
+   "role": "endogenous",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.17, A Bus service level in previous year",
+    "note": ""
+   },
+   "equation": "delay_fixed(bus_service_level, 1, 6.5)"
+  },
+  "average_speed_lookup": {
+   "kind": "lookup",
+   "units": "km/hour",
+   "label": "Average speed (table)",
+   "role": "exogenous",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.17, A Average speed",
+    "note": "Axis range [(1995,0)-(2035,300)]."
+   },
+   "points": [
+    [
+     1995,
+     35
+    ],
+    [
+     1996,
+     36
+    ],
+    [
+     1997,
+     37
+    ],
+    [
+     1998,
+     38
+    ],
+    [
+     1999,
+     39
+    ],
+    [
+     2000,
+     40
+    ],
+    [
+     2001,
+     42
+    ],
+    [
+     2002,
+     40
+    ],
+    [
+     2003,
+     38
+    ],
+    [
+     2004,
+     36
+    ],
+    [
+     2005,
+     34
+    ],
+    [
+     2006,
+     32
+    ],
+    [
+     2007,
+     31
+    ],
+    [
+     2008,
+     30
+    ],
+    [
+     2009,
+     29
+    ],
+    [
+     2010,
+     28
+    ],
+    [
+     2011,
+     28
+    ],
+    [
+     2012,
+     28
+    ],
+    [
+     2013,
+     28
+    ],
+    [
+     2014,
+     28
+    ],
+    [
+     2015,
+     28
+    ],
+    [
+     2016,
+     28
+    ],
+    [
+     2017,
+     30
+    ],
+    [
+     2018,
+     35
+    ],
+    [
+     2019,
+     38
+    ],
+    [
+     2020,
+     40
+    ],
+    [
+     2035,
+     45
+    ]
+   ]
+  },
+  "average_speed": {
+   "kind": "aux",
+   "units": "km/hour",
+   "label": "Average speed",
+   "role": "exogenous",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.17, A Average speed",
+    "note": "Axis range [(1995,0)-(2035,300)]."
+   },
+   "equation": "lookup(average_speed_lookup, time)"
+  },
+  "average_speed_service_level_lookup": {
+   "kind": "lookup",
+   "units": "dmnl",
+   "label": "Average speed service level (table)",
+   "role": "endogenous",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.17, A Average speed service level",
+    "note": "Axis range [(0,0)-(100,15)]."
+   },
+   "points": [
+    [
+     0,
+     1
+    ],
+    [
+     10,
+     3
+    ],
+    [
+     15,
+     5
+    ],
+    [
+     20,
+     8
+    ],
+    [
+     30,
+     12
+    ],
+    [
+     50,
+     15
+    ]
+   ]
+  },
+  "average_speed_service_level": {
+   "kind": "aux",
+   "units": "dmnl",
+   "label": "Average speed service level",
+   "role": "endogenous",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.17, A Average speed service level",
+    "note": "Axis range [(0,0)-(100,15)]."
+   },
+   "equation": "lookup(average_speed_service_level_lookup, average_speed)"
+  },
+  "punctuality_rate_lookup": {
+   "kind": "lookup",
+   "units": "dmnl",
+   "label": "Punctuality rate (table)",
+   "role": "exogenous",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.17, A Punctuality rate",
+    "note": "Printed axis range [(2011,0)-(2035,1)] although first point is 1995."
+   },
+   "points": [
+    [
+     1995,
+     0.6
+    ],
+    [
+     2011,
+     0.7
+    ],
+    [
+     2020,
+     0.8
+    ],
+    [
+     2030,
+     0.85
+    ],
+    [
+     2035,
+     0.9
+    ]
+   ]
+  },
+  "punctuality_rate": {
+   "kind": "aux",
+   "units": "dmnl",
+   "label": "Punctuality rate",
+   "role": "exogenous",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.17, A Punctuality rate",
+    "note": "Printed axis range [(2011,0)-(2035,1)] although first point is 1995."
+   },
+   "equation": "lookup(punctuality_rate_lookup, time)"
+  },
+  "punctuality_rate_service_level_lookup": {
+   "kind": "lookup",
+   "units": "dmnl",
+   "label": "Punctuality rate service level (table)",
+   "role": "endogenous",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.17, A Punctuality rate service level",
+    "note": "Axis range [(0,0)-(1,20)]."
+   },
+   "points": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     15
+    ]
+   ]
+  },
+  "punctuality_rate_service_level": {
+   "kind": "aux",
+   "units": "dmnl",
+   "label": "Punctuality rate service level",
+   "role": "endogenous",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.17, A Punctuality rate service level",
+    "note": "Axis range [(0,0)-(1,20)]."
+   },
+   "equation": "lookup(punctuality_rate_service_level_lookup, punctuality_rate)"
+  },
+  "fare": {
+   "kind": "constant",
+   "units": "yuan/person",
+   "label": "Fare",
+   "role": "decision",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.17, A Fare",
+    "note": ""
+   },
+   "equation": "2"
+  },
+  "fare_service_level": {
+   "kind": "aux",
+   "units": "dmnl",
+   "label": "Fare service level",
+   "role": "endogenous",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.17, A Fare service level",
+    "note": ""
+   },
+   "equation": "if_then_else(fare <= 1, 9, if_then_else(fare <= 2, 7, if_then_else(fare <= 5, 5, if_then_else(fare <= 10, 3, 1))))"
+  },
+  "maximum_waiting_time": {
+   "kind": "aux",
+   "units": "min",
+   "label": "Maximum waiting time",
+   "role": "endogenous",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.17, A Maximum waiting time",
+    "note": "Printed unit min; departure interval (min) / departure frequency (vehicle/line/min) is not min."
+   },
+   "equation": "max(departure_interval / departure_frequency, 0)"
+  },
+  "maximum_waiting_time_service_level_lookup": {
+   "kind": "lookup",
+   "units": "dmnl",
+   "label": "Maximum waiting time service level (table)",
+   "role": "endogenous",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.17, A Maximum waiting time service level",
+    "note": "Axis range [(0,0)-(60,20)]."
+   },
+   "points": [
+    [
+     0,
+     15
+    ],
+    [
+     1,
+     12
+    ],
+    [
+     2,
+     10
+    ],
+    [
+     3,
+     9
+    ],
+    [
+     4,
+     8
+    ],
+    [
+     5,
+     7
+    ],
+    [
+     10,
+     5
+    ],
+    [
+     15,
+     3
+    ],
+    [
+     20,
+     2
+    ],
+    [
+     60,
+     1
+    ]
+   ]
+  },
+  "maximum_waiting_time_service_level": {
+   "kind": "aux",
+   "units": "dmnl",
+   "label": "Maximum waiting time service level",
+   "role": "endogenous",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.17, A Maximum waiting time service level",
+    "note": "Axis range [(0,0)-(60,20)]."
+   },
+   "equation": "lookup(maximum_waiting_time_service_level_lookup, maximum_waiting_time)"
+  },
+  "variation_of_scrap_buses": {
+   "kind": "aux",
+   "units": "vehicle/year",
+   "label": "Variation of scrap buses",
+   "role": "endogenous",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.17, A Variation of scrap buses",
+    "note": "Paper unit: vehicle."
+   },
+   "equation": "number_of_buses * bus_scrap_rate"
+  },
+  "bus_scrap_rate_lookup": {
+   "kind": "lookup",
+   "units": "1/year",
+   "label": "Bus scrap rate (table)",
+   "role": "exogenous",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.17, A Bus scrap rate",
+    "note": "Paper unit: Dmnl."
+   },
+   "points": [
+    [
+     1995,
+     0
+    ],
+    [
+     2018,
+     0
+    ],
+    [
+     2019,
+     0.02
+    ],
+    [
+     2021,
+     0.02
+    ],
+    [
+     2022,
+     0.02
+    ],
+    [
+     2024,
+     0.02
+    ],
+    [
+     2025,
+     0.04
+    ],
+    [
+     2026,
+     0.02
+    ],
+    [
+     2032,
+     0.02
+    ],
+    [
+     2033,
+     0.04
+    ],
+    [
+     2035,
+     0.02
+    ]
+   ]
+  },
+  "bus_scrap_rate": {
+   "kind": "aux",
+   "units": "1/year",
+   "label": "Bus scrap rate",
+   "role": "exogenous",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.17, A Bus scrap rate",
+    "note": "Paper unit: Dmnl."
+   },
+   "equation": "lookup(bus_scrap_rate_lookup, time)"
+  },
+  "bus_demand": {
+   "kind": "aux",
+   "units": "vehicle",
+   "label": "Bus demand",
+   "role": "endogenous",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.17, A Bus demand",
+    "note": ""
+   },
+   "equation": "annual_passenger_volume_of_buses / average_annual_passenger_turnover_volume_per_bus"
+  },
+  "average_annual_passenger_turnover_volume_per_bus": {
+   "kind": "constant",
+   "units": "person/vehicle",
+   "label": "Average annual passenger turnover volume per bus",
+   "role": "exogenous",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.18, A Average annual passenger turnover volume per bus",
+    "note": ""
+   },
+   "equation": "76650"
+  },
+  "purchase_demand": {
+   "kind": "aux",
+   "units": "vehicle/year",
+   "label": "Purchase demand",
+   "role": "endogenous",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.18, A Purchase demand",
+    "note": "Adds a stock gap (vehicle) and a flow (vehicle per year) as printed (dt = 1 year)."
+   },
+   "equation": "(bus_demand - number_of_buses) / one_year + variation_of_scrap_buses"
+  },
+  "variation_of_buses_in_the_future": {
+   "kind": "aux",
+   "units": "vehicle/year",
+   "label": "Variation of buses in the future",
+   "role": "endogenous",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.18, A Variation of buses in the future",
+    "note": "Paper unit: vehicle."
+   },
+   "equation": "min(maximum_purchase_quantity / one_year, purchase_demand) - variation_of_scrap_buses"
+  },
+  "factor_of_future_quantity_change": {
+   "kind": "aux",
+   "units": "dmnl",
+   "label": "Factor of future quantity change",
+   "role": "endogenous",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.18, A Factor of future quantity change",
+    "note": ""
+   },
+   "equation": "step(1, 2020)"
+  },
+  "variation_of_bus_in_the_past_lookup": {
+   "kind": "lookup",
+   "units": "vehicle/year",
+   "label": "Variation of bus in the past (table)",
+   "role": "exogenous",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.18, A Variation of bus in the past",
+    "note": "Paper unit: vehicle. Axis range [(1995,-900)-(2035,4000)]."
+   },
+   "points": [
+    [
+     1995,
+     316
+    ],
+    [
+     1996,
+     344
+    ],
+    [
+     1997,
+     333
+    ],
+    [
+     1998,
+     311
+    ],
+    [
+     1999,
+     148
+    ],
+    [
+     2000,
+     575
+    ],
+    [
+     2001,
+     0
+    ],
+    [
+     2002,
+     1390
+    ],
+    [
+     2003,
+     491
+    ],
+    [
+     2004,
+     715
+    ],
+    [
+     2005,
+     1214
+    ],
+    [
+     2006,
+     883
+    ],
+    [
+     2007,
+     208
+    ],
+    [
+     2008,
+     3532
+    ],
+    [
+     2009,
+     528
+    ],
+    [
+     2010,
+     2909
+    ],
+    [
+     2011,
+     -819
+    ],
+    [
+     2012,
+     71
+    ],
+    [
+     2013,
+     457
+    ],
+    [
+     2014,
+     46
+    ],
+    [
+     2015,
+     363
+    ],
+    [
+     2016,
+     1947
+    ],
+    [
+     2017,
+     -253
+    ],
+    [
+     2018,
+     -67
+    ],
+    [
+     2019,
+     397
+    ],
+    [
+     2020,
+     0
+    ],
+    [
+     2035,
+     0
+    ]
+   ]
+  },
+  "variation_of_bus_in_the_past": {
+   "kind": "aux",
+   "units": "vehicle/year",
+   "label": "Variation of bus in the past",
+   "role": "exogenous",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.18, A Variation of bus in the past",
+    "note": "Paper unit: vehicle. Axis range [(1995,-900)-(2035,4000)]."
+   },
+   "equation": "lookup(variation_of_bus_in_the_past_lookup, time)"
+  },
+  "maximum_purchase_quantity": {
+   "kind": "aux",
+   "units": "vehicle",
+   "label": "Maximum purchase quantity",
+   "role": "endogenous",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.18, A Maximum purchase quantity",
+    "note": ""
+   },
+   "equation": "if_then_else(total_profits * proportion_of_procurement_cost > 0, total_profits * proportion_of_procurement_cost / electric_bus_price, 0)"
+  },
+  "proportion_of_procurement_cost": {
+   "kind": "constant",
+   "units": "dmnl",
+   "label": "Proportion of procurement cost",
+   "role": "exogenous",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.18, A Proportion of procurement cost=35%",
+    "note": ""
+   },
+   "equation": "0.35"
+  },
+  "electric_bus_price": {
+   "kind": "aux",
+   "units": "yuan/vehicle",
+   "label": "Electric bus price",
+   "role": "exogenous",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.18, A Electric bus price",
+    "note": "Paper unit: Yuan."
+   },
+   "equation": "if_then_else(time <= 2030, 980000, 800000)"
+  },
+  "average_number_of_runs": {
+   "kind": "constant",
+   "units": "dmnl",
+   "label": "Average number of runs",
+   "role": "exogenous",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.18, A Average number of runs",
+    "note": ""
+   },
+   "equation": "20"
+  },
+  "departure_frequency": {
+   "kind": "aux",
+   "units": "vehicle/(line*min)",
+   "label": "Departure frequency",
+   "role": "endogenous",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.18, A Departure frequency",
+    "note": "Paper unit: vehicle/line/min."
+   },
+   "equation": "number_of_buses_operating * average_number_of_runs / average_operating_time / number_of_bus_routes"
+  },
+  "average_operating_time": {
+   "kind": "constant",
+   "units": "min",
+   "label": "Average operating time",
+   "role": "exogenous",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.18, A Average operating time",
+    "note": ""
+   },
+   "equation": "60"
+  },
+  "number_of_bus_routes": {
+   "kind": "constant",
+   "units": "line",
+   "label": "Number of bus routes",
+   "role": "exogenous",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.18, A Number of bus routes",
+    "note": ""
+   },
+   "equation": "933"
+  },
+  "departure_interval": {
+   "kind": "constant",
+   "units": "min",
+   "label": "Departure interval",
+   "role": "exogenous",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.18, A Departure interval",
+    "note": ""
+   },
+   "equation": "10"
+  },
+  "number_of_buses_operating": {
+   "kind": "aux",
+   "units": "vehicle",
+   "label": "Number of buses operating",
+   "role": "endogenous",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.18, A Number of buses operating",
+    "note": ""
+   },
+   "equation": "number_of_buses - number_of_buses * bus_maintenance_rate"
+  },
+  "bus_maintenance_rate": {
+   "kind": "constant",
+   "units": "dmnl",
+   "label": "Bus maintenance rate",
+   "role": "exogenous",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.18, A Bus maintenance rate=5%",
+    "note": ""
+   },
+   "equation": "0.05"
+  },
+  "variation_of_buses_in_operating": {
+   "kind": "aux",
+   "units": "vehicle/year",
+   "label": "Variation of buses in operating",
+   "role": "endogenous",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.18, A Variation of buses in operating",
+    "note": "Paper unit: vehicle."
+   },
+   "equation": "variation_of_buses - variation_of_buses * bus_maintenance_rate"
+  },
+  "variation_of_operating_costs": {
+   "kind": "aux",
+   "units": "yuan/year",
+   "label": "Variation of operating costs",
+   "role": "endogenous",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.18, A Variation of operating costs",
+    "note": "Paper unit: Yuan."
+   },
+   "equation": "variation_of_buses_in_operating * electric_bus_electricity_consumption_per_kilometer * electricity_prices * electric_bus_annual_mileage + variation_of_buses * average_annual_depreciation_cost_of_buses"
+  },
+  "electric_bus_annual_mileage": {
+   "kind": "constant",
+   "units": "km/vehicle",
+   "label": "Electric bus annual mileage",
+   "role": "exogenous",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.18, A Electric bus annual mileage=185x365",
+    "note": "Paper unit: km."
+   },
+   "equation": "185 * 365"
+  },
+  "electricity_prices": {
+   "kind": "aux",
+   "units": "yuan/kwh",
+   "label": "Electricity prices",
+   "role": "exogenous",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.18, A Electricity prices",
+    "note": ""
+   },
+   "equation": "if_then_else(time <= 2022, 0.66, if_then_else(time <= 2030, 0.6, 0.5))"
+  },
+  "electric_bus_electricity_consumption_per_kilometer": {
+   "kind": "constant",
+   "units": "kwh/km",
+   "label": "Electric bus electricity consumption per kilometer",
+   "role": "exogenous",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.18, A Electric bus electricity consumption per kilometer",
+    "note": "Paper unit: kw*h."
+   },
+   "equation": "1.05"
+  },
+  "average_annual_depreciation_cost_of_buses": {
+   "kind": "aux",
+   "units": "yuan/vehicle",
+   "label": "Average annual depreciation cost of buses",
+   "role": "exogenous",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.18, A Average annual depreciation cost of buses",
+    "note": "Paper unit: Yuan."
+   },
+   "equation": "if_then_else(time <= 2030, 980000 / 8, 800000 / 8)"
+  },
+  "subsidy_variation_coefficient": {
+   "kind": "constant",
+   "units": "dmnl",
+   "label": "Subsidy variation coefficient",
+   "role": "decision",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.18, A Subsidy variation coefficient",
+    "note": "PTPD: 1.2 (Table 3)."
+   },
+   "equation": "1"
+  },
+  "subsidy_variation": {
+   "kind": "aux",
+   "units": "yuan/year",
+   "label": "Subsidy variation",
+   "role": "endogenous",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.18, A Subsidy variation",
+    "note": "Paper unit: Yuan. 24,000 read as 24000 (yuan per vehicle); RAMP(1,2015,2035) as printed."
+   },
+   "equation": "variation_of_buses_in_operating * (24000 - ramp(1, 2015, 2035)) * subsidy_variation_coefficient"
+  },
+  "profits_time_factor": {
+   "kind": "aux",
+   "units": "dmnl",
+   "label": "Profits time factor",
+   "role": "endogenous",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.18, A Profits time factor",
+    "note": ""
+   },
+   "equation": "step(1, 2015)"
+  },
+  "variation_of_future_profits": {
+   "kind": "aux",
+   "units": "yuan/year",
+   "label": "Variation of future profits",
+   "role": "endogenous",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.18, A Variation of future profits",
+    "note": "Paper unit: Yuan."
+   },
+   "equation": "variation_of_operating_profits * profits_time_factor + subsidy_variation * profits_time_factor"
+  },
+  "variation_of_operating_profits": {
+   "kind": "aux",
+   "units": "yuan/year",
+   "label": "Variation of operating profits",
+   "role": "endogenous",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.18, A Variation of operating profits",
+    "note": "Paper unit: Yuan."
+   },
+   "equation": "earnings_variation - variation_of_operating_costs - investment_variation_of_charging_infrastructure"
+  },
+  "earnings_variation": {
+   "kind": "aux",
+   "units": "yuan/year",
+   "label": "Earnings variation",
+   "role": "endogenous",
+   "provenance": {
+    "status": "inferred",
+    "where": "App. B p.18, A Earnings variation; inputs resolved from Fig. 6",
+    "note": "Printed as Fare*Increment caused by routine travel+Fare*Increment caused by substitution; these names are not defined. Fig. 6 shows the shadow variables <Increment caused by routine bus travel> and <Bus passenger increment caused by substitution> feeding Earnings variation."
+   },
+   "equation": "fare * increment_caused_by_routine_bus_travel + fare * bus_passenger_increment_caused_by_substitution"
+  },
+  "variation_of_historical_profits_lookup": {
+   "kind": "lookup",
+   "units": "yuan/year",
+   "label": "Variation of historical profits (table)",
+   "role": "exogenous",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.18, A Variation of historical profits",
+    "note": "Paper unit: Yuan. Axis range [(1995,-1e+08)-(2035,2e+08)]."
+   },
+   "points": [
+    [
+     1995,
+     3220000.0
+    ],
+    [
+     1996,
+     3640000.0
+    ],
+    [
+     1997,
+     4120000.0
+    ],
+    [
+     1998,
+     4650000.0
+    ],
+    [
+     1999,
+     5250000.0
+    ],
+    [
+     2000,
+     5940000.0
+    ],
+    [
+     2001,
+     6710000.0
+    ],
+    [
+     2002,
+     7580000.0
+    ],
+    [
+     2003,
+     8570000.0
+    ],
+    [
+     2004,
+     9580000.0
+    ],
+    [
+     2005,
+     10940000.0
+    ],
+    [
+     2006,
+     12360000.0
+    ],
+    [
+     2007,
+     13970000.0
+    ],
+    [
+     2008,
+     15790000.0
+    ],
+    [
+     2009,
+     17840000.0
+    ],
+    [
+     2010,
+     20160000.0
+    ],
+    [
+     2011,
+     22780000.0
+    ],
+    [
+     2012,
+     25740000.0
+    ],
+    [
+     2013,
+     98410000.0
+    ],
+    [
+     2014,
+     -54000000.0
+    ],
+    [
+     2015,
+     31620000.0
+    ],
+    [
+     2016,
+     0
+    ],
+    [
+     2035,
+     0
+    ]
+   ]
+  },
+  "variation_of_historical_profits": {
+   "kind": "aux",
+   "units": "yuan/year",
+   "label": "Variation of historical profits",
+   "role": "exogenous",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.18, A Variation of historical profits",
+    "note": "Paper unit: Yuan. Axis range [(1995,-1e+08)-(2035,2e+08)]."
+   },
+   "equation": "lookup(variation_of_historical_profits_lookup, time)"
+  },
+  "investment_coefficient_lookup": {
+   "kind": "lookup",
+   "units": "dmnl",
+   "label": "Investment coefficient (table)",
+   "role": "exogenous",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.18, A Investment coefficient",
+    "note": "Axis range [(1995,0)-(2035,0.005)]."
+   },
+   "points": [
+    [
+     1995,
+     0
+    ],
+    [
+     2005,
+     0
+    ],
+    [
+     2011,
+     0.003
+    ],
+    [
+     2020,
+     0.005
+    ],
+    [
+     2030,
+     0.002
+    ],
+    [
+     2035,
+     0
+    ]
+   ]
+  },
+  "investment_coefficient": {
+   "kind": "aux",
+   "units": "dmnl",
+   "label": "Investment coefficient",
+   "role": "exogenous",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.18, A Investment coefficient",
+    "note": "Axis range [(1995,0)-(2035,0.005)]."
+   },
+   "equation": "lookup(investment_coefficient_lookup, time)"
+  },
+  "investment_variation_of_charging_infrastructure": {
+   "kind": "aux",
+   "units": "yuan/year",
+   "label": "Investment variation of charging infrastructure",
+   "role": "endogenous",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.18, A Investment variation of charging infrastructure",
+    "note": "Paper unit: Yuan (difference of stock values per one-year step)."
+   },
+   "equation": "(total_profits * investment_coefficient - previous_year_profits * investment_coefficient) / one_year"
+  },
+  "previous_year_profits": {
+   "kind": "aux",
+   "units": "yuan",
+   "label": "Previous year profits",
+   "role": "endogenous",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.18, A Previous year profits",
+    "note": ""
+   },
+   "equation": "delay_fixed(total_profits, 1, 0)"
+  },
+  "taxi_unit_passenger_co2_emissions": {
+   "kind": "aux",
+   "units": "kg/person",
+   "label": "Taxi unit passenger CO2 emissions",
+   "role": "performance",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.18, carbon emissions subsystem, A Taxi unit passenger CO2 emissions",
+    "note": ""
+   },
+   "equation": "taxi_co2_emissions / annual_passenger_volume_of_taxis"
+  },
+  "taxi_electrification_transition_time_factor": {
+   "kind": "aux",
+   "units": "dmnl",
+   "label": "Taxi electrification transition time factor",
+   "role": "endogenous",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.18, A Taxi electrification transition time factor",
+    "note": ""
+   },
+   "equation": "if_then_else(time <= 2018, 0, 1)"
+  },
+  "taxi_co2_emissions_before_transition_lookup": {
+   "kind": "lookup",
+   "units": "kg",
+   "label": "Taxi CO2 emissions before transition (table)",
+   "role": "exogenous",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.18, A Taxi CO2 emissions before transition",
+    "note": "Paper unit: kg. Axis range [(1995,0)-(2035,6e+08)]."
+   },
+   "points": [
+    [
+     1995,
+     250622000.0
+    ],
+    [
+     1996,
+     258212000.0
+    ],
+    [
+     2001,
+     258212000.0
+    ],
+    [
+     2002,
+     294644000.0
+    ],
+    [
+     2003,
+     311342000.0
+    ],
+    [
+     2004,
+     312860000.0
+    ],
+    [
+     2006,
+     312860000.0
+    ],
+    [
+     2007,
+     340184000.0
+    ],
+    [
+     2008,
+     394407000.0
+    ],
+    [
+     2009,
+     407158000.0
+    ],
+    [
+     2010,
+     435362000.0
+    ],
+    [
+     2011,
+     447355000.0
+    ],
+    [
+     2012,
+     464508000.0
+    ],
+    [
+     2013,
+     484940000.0
+    ],
+    [
+     2014,
+     494109000.0
+    ],
+    [
+     2015,
+     503855000.0
+    ],
+    [
+     2016,
+     288750000.0
+    ],
+    [
+     2017,
+     223753000.0
+    ],
+    [
+     2018,
+     107581000.0
+    ],
+    [
+     2019,
+     0
+    ],
+    [
+     2035,
+     0
+    ]
+   ]
+  },
+  "taxi_co2_emissions_before_transition": {
+   "kind": "aux",
+   "units": "kg",
+   "label": "Taxi CO2 emissions before transition",
+   "role": "exogenous",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.18, A Taxi CO2 emissions before transition",
+    "note": "Paper unit: kg. Axis range [(1995,0)-(2035,6e+08)]."
+   },
+   "equation": "lookup(taxi_co2_emissions_before_transition_lookup, time)"
+  },
+  "taxi_co2_emissions_after_transition": {
+   "kind": "aux",
+   "units": "kg",
+   "label": "Taxi CO2 emissions after transition",
+   "role": "endogenous",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.18, A Taxi CO2 emissions after transition",
+    "note": "Paper unit: kg."
+   },
+   "equation": "taxi_annual_mileage * number_of_taxis * taxis_electricity_consumption_per_kilometer * electricity_co2_emissions_coefficient"
+  },
+  "taxis_electricity_consumption_per_kilometer": {
+   "kind": "constant",
+   "units": "kwh/km",
+   "label": "Taxis electricity consumption per kilometer",
+   "role": "exogenous",
+   "provenance": {
+    "status": "assumed",
+    "where": "App. B p.18, A Taxi CO2 emissions after transition (used); Fig. 6 (drawn as a constant)",
+    "note": "Not printed in the paper; estimated by the Builder (A_taxi_kwh)."
+   },
+   "equation": "0.15"
+  },
+  "taxi_co2_emissions": {
+   "kind": "aux",
+   "units": "kg",
+   "label": "Taxi CO2 emissions",
+   "role": "performance",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.18, A Taxi CO2 emissions",
+    "note": "Paper unit: kg."
+   },
+   "equation": "taxi_co2_emissions_before_transition + taxi_co2_emissions_after_transition * taxi_electrification_transition_time_factor"
+  },
+  "taxi_annual_mileage": {
+   "kind": "constant",
+   "units": "km/vehicle",
+   "label": "Taxi annual mileage",
+   "role": "exogenous",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.18, A Taxi annual mileage=90,000",
+    "note": "Paper unit: km."
+   },
+   "equation": "90000"
+  },
+  "fuel_private_car_co2_emissions": {
+   "kind": "aux",
+   "units": "kg",
+   "label": "Fuel private car CO2 emissions",
+   "role": "performance",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.18, A Fuel private car CO2 emissions",
+    "note": "Paper unit: kg."
+   },
+   "equation": "number_of_fuel_private_cars * fuel_private_cars_annual_mileage * private_car_travel_frequency_multiplier * fuel_private_car_energy_consumption_per_kilometer * fuel_co2_emissions_coefficient"
+  },
+  "fuel_private_cars_annual_mileage": {
+   "kind": "constant",
+   "units": "km/vehicle",
+   "label": "Fuel private cars annual mileage",
+   "role": "exogenous",
+   "provenance": {
+    "status": "assumed",
+    "where": "App. B p.18, A Fuel private car CO2 emissions (used); Fig. 6 (drawn as a constant)",
+    "note": "Not printed in the paper; estimated by the Builder (A_fuel_mileage)."
+   },
+   "equation": "24240.6"
+  },
+  "fuel_co2_emissions_coefficient_lookup": {
+   "kind": "lookup",
+   "units": "kg/l",
+   "label": "Fuel CO2 emissions coefficient (table)",
+   "role": "decision",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.18, A Fuel CO2 emissions coefficient",
+    "note": "TP: reduces by 5% (Table 3). Axis range [(1995,0)-(2035,3)]."
+   },
+   "points": [
+    [
+     1995,
+     2.466
+    ],
+    [
+     2035,
+     1.9728
+    ]
+   ]
+  },
+  "fuel_co2_emissions_coefficient": {
+   "kind": "aux",
+   "units": "kg/l",
+   "label": "Fuel CO2 emissions coefficient",
+   "role": "decision",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.18, A Fuel CO2 emissions coefficient",
+    "note": "TP: reduces by 5% (Table 3). Axis range [(1995,0)-(2035,3)]."
+   },
+   "equation": "lookup(fuel_co2_emissions_coefficient_lookup, time)"
+  },
+  "fuel_private_car_energy_consumption_per_kilometer": {
+   "kind": "constant",
+   "units": "l/km",
+   "label": "Fuel private car energy consumption per kilometer",
+   "role": "decision",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.18, A Fuel private car energy consumption per kilometer",
+    "note": "TP: 0.06 (Table 3)."
+   },
+   "equation": "0.08"
+  },
+  "fuel_private_car_unit_passenger_co2_emissions": {
+   "kind": "aux",
+   "units": "kg/person",
+   "label": "Fuel private car unit passenger CO2 emissions",
+   "role": "performance",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.18, A Fuel private car unit passenger CO2 emissions",
+    "note": ""
+   },
+   "equation": "fuel_private_car_co2_emissions / annual_passenger_volume_of_fuel_private_cars"
+  },
+  "rail_transit_co2_emissions": {
+   "kind": "aux",
+   "units": "kg",
+   "label": "Rail transit CO2 emissions",
+   "role": "performance",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.18, A Rail transit CO2 emissions",
+    "note": "Paper unit: kg."
+   },
+   "equation": "rail_transit_per_capita_mileage_annual_average * annual_passenger_volume_of_rail_transits * rail_transit_electric_consumption_per_capita_per_kilometer * electricity_co2_emissions_coefficient"
+  },
+  "rail_transit_electric_consumption_per_capita_per_kilometer": {
+   "kind": "constant",
+   "units": "kwh/(person*km)",
+   "label": "Rail transit electric consumption per capita per kilometer",
+   "role": "exogenous",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.18, A Rail transit electric consumption per capita per kilometer=178.15/10,000",
+    "note": ""
+   },
+   "equation": "178.15 / 10000"
+  },
+  "rail_transit_per_capita_mileage_annual_average": {
+   "kind": "constant",
+   "units": "km",
+   "label": "Rail transit per capita mileage annual average",
+   "role": "exogenous",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.18, A Rail transit per capita mileage annual average",
+    "note": "Paper unit: km/person. Sensitivity parameter in Table A.2."
+   },
+   "equation": "13.15"
+  },
+  "rail_transit_unit_passenger_co2_emissions": {
+   "kind": "aux",
+   "units": "kg/person",
+   "label": "Rail transit unit passenger CO2 emissions",
+   "role": "performance",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.18, A Rail transit unit passenger CO2 emissions",
+    "note": "Printed as IF THEN ELSE(Time>2004, Rail transit CO2 emissions/Annual passenger volume of rail transits, 0). Division written with zidz only to avoid evaluating 0/0 in the unselected branch; the selected value is identical."
+   },
+   "equation": "if_then_else(time > 2004, zidz(rail_transit_co2_emissions, annual_passenger_volume_of_rail_transits), 0)"
+  },
+  "electric_private_car_co2_emissions": {
+   "kind": "aux",
+   "units": "kg",
+   "label": "Electric private car CO2 emissions",
+   "role": "performance",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.18, A Electric private car CO2 emissions",
+    "note": "Paper unit: kg."
+   },
+   "equation": "electric_private_cars_annual_average_electricity_consumption * private_car_travel_frequency_multiplier * number_of_electric_private_cars * electricity_co2_emissions_coefficient"
+  },
+  "electric_private_cars_annual_average_electricity_consumption": {
+   "kind": "constant",
+   "units": "kwh/vehicle",
+   "label": "Electric private cars annual average electricity consumption",
+   "role": "exogenous",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.18, A Electric private cars annual average electricity consumption=185x12",
+    "note": "Paper unit: kw*h/vehicle."
+   },
+   "equation": "185 * 12"
+  },
+  "electric_private_car_unit_passenger_co2_emissions": {
+   "kind": "aux",
+   "units": "kg/person",
+   "label": "Electric private car unit passenger CO2 emissions",
+   "role": "performance",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.18, A Electric private car unit passenger CO2 emissions",
+    "note": "IF THEN ELSE(Time>2012, ..., 0) as printed; zidz guards the unselected branch only."
+   },
+   "equation": "if_then_else(time > 2012, zidz(electric_private_car_co2_emissions, annual_passenger_volume_of_electric_private_cars), 0)"
+  },
+  "bus_co2_emissions": {
+   "kind": "aux",
+   "units": "kg",
+   "label": "Bus CO2 emissions",
+   "role": "performance",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.19, A Bus CO2 emissions",
+    "note": "Paper unit: kg."
+   },
+   "equation": "bus_co2_emissions_before_transition + electric_bus_co2_emissions_after_transition * bus_electrification_transition_time_factor"
+  },
+  "bus_electrification_transition_time_factor": {
+   "kind": "aux",
+   "units": "dmnl",
+   "label": "Bus electrification transition time factor",
+   "role": "endogenous",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.19, A Bus electrification transition time factor",
+    "note": ""
+   },
+   "equation": "if_then_else(time <= 2017, 0, 1)"
+  },
+  "bus_co2_emissions_before_transition_lookup": {
+   "kind": "lookup",
+   "units": "kg",
+   "label": "Bus CO2 emissions before transition (table)",
+   "role": "exogenous",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.19, A Bus CO2 emissions before transition",
+    "note": "Paper unit: kg. Axis range [(1995,0)-(2035,1e+09)]. 1996 value printed across a line break as '1.17491e+0 / 8' = 1.17491e+08."
+   },
+   "points": [
+    [
+     1995,
+     96680000.0
+    ],
+    [
+     1996,
+     117491000.0
+    ],
+    [
+     1997,
+     140147000.0
+    ],
+    [
+     1998,
+     162077000.0
+    ],
+    [
+     1999,
+     182559000.0
+    ],
+    [
+     2000,
+     192306000.0
+    ],
+    [
+     2001,
+     230175000.0
+    ],
+    [
+     2002,
+     230175000.0
+    ],
+    [
+     2003,
+     321718000.0
+    ],
+    [
+     2004,
+     354054000.0
+    ],
+    [
+     2005,
+     401143000.0
+    ],
+    [
+     2006,
+     481095000.0
+    ],
+    [
+     2007,
+     539248000.0
+    ],
+    [
+     2008,
+     552946000.0
+    ],
+    [
+     2009,
+     785558000.0
+    ],
+    [
+     2010,
+     820332000.0
+    ],
+    [
+     2011,
+     964060000.0
+    ],
+    [
+     2012,
+     910122000.0
+    ],
+    [
+     2013,
+     914798000.0
+    ],
+    [
+     2014,
+     944896000.0
+    ],
+    [
+     2015,
+     862261000.0
+    ],
+    [
+     2016,
+     654732000.0
+    ],
+    [
+     2017,
+     741174000.0
+    ],
+    [
+     2018,
+     0
+    ],
+    [
+     2019,
+     0
+    ],
+    [
+     2020,
+     0
+    ],
+    [
+     2035,
+     0
+    ]
+   ]
+  },
+  "bus_co2_emissions_before_transition": {
+   "kind": "aux",
+   "units": "kg",
+   "label": "Bus CO2 emissions before transition",
+   "role": "exogenous",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.19, A Bus CO2 emissions before transition",
+    "note": "Paper unit: kg. Axis range [(1995,0)-(2035,1e+09)]. 1996 value printed across a line break as '1.17491e+0 / 8' = 1.17491e+08."
+   },
+   "equation": "lookup(bus_co2_emissions_before_transition_lookup, time)"
+  },
+  "electric_bus_co2_emissions_after_transition": {
+   "kind": "aux",
+   "units": "kg",
+   "label": "Electric bus CO2 emissions after transition",
+   "role": "endogenous",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.19, A Electric bus CO2 emissions after transition",
+    "note": "Paper unit: kg."
+   },
+   "equation": "electric_bus_annual_mileage * electric_bus_electricity_consumption_per_kilometer * number_of_buses * electricity_co2_emissions_coefficient"
+  },
+  "bus_unit_passenger_co2_emissions": {
+   "kind": "aux",
+   "units": "kg/person",
+   "label": "Bus unit passenger CO2 emissions",
+   "role": "performance",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.19, A Bus unit passenger CO2 emissions",
+    "note": ""
+   },
+   "equation": "bus_co2_emissions / annual_passenger_volume_of_buses"
+  },
+  "total_co2_emissions": {
+   "kind": "aux",
+   "units": "kg",
+   "label": "Total CO2 emissions of urban passenger transportation system",
+   "role": "performance",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.19, A Total CO2 emissions of urban passenger transportation system; Eq. (2)",
+    "note": "Annual emissions in kg (paper unit). Results reported in Mt."
+   },
+   "equation": "electric_private_car_co2_emissions + bus_co2_emissions + fuel_private_car_co2_emissions + rail_transit_co2_emissions + taxi_co2_emissions"
+  },
+  "unit_passenger_co2_emissions": {
+   "kind": "aux",
+   "units": "kg/person",
+   "label": "Urban passenger transportation system unit passenger CO2 emissions",
+   "role": "performance",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.19, A Urban passenger transportation system unit passenger CO2 emissions; Eq. (3)",
+    "note": ""
+   },
+   "equation": "total_co2_emissions / total_passenger_volume"
+  },
+  "electricity_co2_emissions_coefficient_lookup": {
+   "kind": "lookup",
+   "units": "kg/kwh",
+   "label": "Electricity CO2 emissions coefficient (table)",
+   "role": "decision",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.19, A Electricity CO2 emissions coefficient",
+    "note": "TP: reduces by 5% (Table 3). Axis range [(1995,0)-(2035,1)]."
+   },
+   "points": [
+    [
+     1995,
+     0.63
+    ],
+    [
+     2035,
+     0.378
+    ]
+   ]
+  },
+  "electricity_co2_emissions_coefficient": {
+   "kind": "aux",
+   "units": "kg/kwh",
+   "label": "Electricity CO2 emissions coefficient",
+   "role": "decision",
+   "provenance": {
+    "status": "stated",
+    "where": "App. B p.19, A Electricity CO2 emissions coefficient",
+    "note": "TP: reduces by 5% (Table 3). Axis range [(1995,0)-(2035,1)]."
+   },
+   "equation": "lookup(electricity_co2_emissions_coefficient_lookup, time)"
+  },
+  "share_rate_of_buses": {
+   "kind": "aux",
+   "units": "dmnl",
+   "label": "Bus share rate",
+   "role": "performance",
+   "provenance": {
+    "status": "inferred",
+    "where": "Section 4.1, Figs. 8-9 (share rate of travel mode)",
+    "note": "Share rate not defined by an equation; taken as mode passenger volume / total passenger volume."
+   },
+   "equation": "zidz(annual_passenger_volume_of_buses, total_passenger_volume)"
+  },
+  "share_rate_of_rail_transits": {
+   "kind": "aux",
+   "units": "dmnl",
+   "label": "Rail transit share rate",
+   "role": "performance",
+   "provenance": {
+    "status": "inferred",
+    "where": "Section 4.1, Figs. 8-9 (share rate of travel mode)",
+    "note": "Share rate not defined by an equation; taken as mode passenger volume / total passenger volume."
+   },
+   "equation": "zidz(annual_passenger_volume_of_rail_transits, total_passenger_volume)"
+  },
+  "share_rate_of_taxis": {
+   "kind": "aux",
+   "units": "dmnl",
+   "label": "Taxi share rate",
+   "role": "performance",
+   "provenance": {
+    "status": "inferred",
+    "where": "Section 4.1, Figs. 8-9 (share rate of travel mode)",
+    "note": "Share rate not defined by an equation; taken as mode passenger volume / total passenger volume."
+   },
+   "equation": "zidz(annual_passenger_volume_of_taxis, total_passenger_volume)"
+  },
+  "share_rate_of_fuel_private_cars": {
+   "kind": "aux",
+   "units": "dmnl",
+   "label": "Fuel private car share rate",
+   "role": "performance",
+   "provenance": {
+    "status": "inferred",
+    "where": "Section 4.1, Figs. 8-9 (share rate of travel mode)",
+    "note": "Share rate not defined by an equation; taken as mode passenger volume / total passenger volume."
+   },
+   "equation": "zidz(annual_passenger_volume_of_fuel_private_cars, total_passenger_volume)"
+  },
+  "share_rate_of_electric_private_cars": {
+   "kind": "aux",
+   "units": "dmnl",
+   "label": "Electric private car share rate",
+   "role": "performance",
+   "provenance": {
+    "status": "inferred",
+    "where": "Section 4.1, Figs. 8-9 (share rate of travel mode)",
+    "note": "Share rate not defined by an equation; taken as mode passenger volume / total passenger volume."
+   },
+   "equation": "zidz(annual_passenger_volume_of_electric_private_cars, total_passenger_volume)"
+  },
+  "public_transport_share_rate": {
+   "kind": "aux",
+   "units": "dmnl",
+   "label": "Public transport share rate",
+   "role": "performance",
+   "provenance": {
+    "status": "inferred",
+    "where": "Section 4.1 (public transport includes buses, rail transits and taxis, Sec. 3.2.2.2)",
+    "note": "Not defined by an equation."
+   },
+   "equation": "zidz(annual_passenger_volume_of_buses + annual_passenger_volume_of_rail_transits + annual_passenger_volume_of_taxis, total_passenger_volume)"
+  },
+  "substitution_rate_of_travel_mode": {
+   "kind": "aux",
+   "units": "dmnl",
+   "label": "Substitution rate of travel mode",
+   "role": "performance",
+   "provenance": {
+    "status": "inferred",
+    "where": "Section 4.2.1, p.10, Fig. 10",
+    "note": "Text: 'the ratio of public transport travel to private car travel'."
+   },
+   "equation": "zidz(annual_passenger_volume_of_buses + annual_passenger_volume_of_rail_transits + annual_passenger_volume_of_taxis, annual_passenger_volume_of_fuel_private_cars + annual_passenger_volume_of_electric_private_cars)"
+  },
+  "co2_contribution_of_fuel_private_cars": {
+   "kind": "aux",
+   "units": "dmnl",
+   "label": "CO2 emissions contribution of fuel private cars",
+   "role": "performance",
+   "provenance": {
+    "status": "inferred",
+    "where": "Section 4.3.1, Fig. 12",
+    "note": "Contribution rate not defined by an equation."
+   },
+   "equation": "zidz(fuel_private_car_co2_emissions, total_co2_emissions)"
+  },
+  "co2_contribution_of_electric_private_cars": {
+   "kind": "aux",
+   "units": "dmnl",
+   "label": "CO2 emissions contribution of electric private cars",
+   "role": "performance",
+   "provenance": {
+    "status": "inferred",
+    "where": "Section 4.3.1, Fig. 12",
+    "note": "Contribution rate not defined by an equation."
+   },
+   "equation": "zidz(electric_private_car_co2_emissions, total_co2_emissions)"
+  },
+  "co2_contribution_of_buses": {
+   "kind": "aux",
+   "units": "dmnl",
+   "label": "CO2 emissions contribution of buses",
+   "role": "performance",
+   "provenance": {
+    "status": "inferred",
+    "where": "Section 4.3.1, Fig. 12",
+    "note": "Contribution rate not defined by an equation."
+   },
+   "equation": "zidz(bus_co2_emissions, total_co2_emissions)"
+  },
+  "co2_contribution_of_rail_transits": {
+   "kind": "aux",
+   "units": "dmnl",
+   "label": "CO2 emissions contribution of rail transits",
+   "role": "performance",
+   "provenance": {
+    "status": "inferred",
+    "where": "Section 4.3.1, Fig. 12",
+    "note": "Contribution rate not defined by an equation."
+   },
+   "equation": "zidz(rail_transit_co2_emissions, total_co2_emissions)"
+  },
+  "co2_contribution_of_taxis": {
+   "kind": "aux",
+   "units": "dmnl",
+   "label": "CO2 emissions contribution of taxis",
+   "role": "performance",
+   "provenance": {
+    "status": "inferred",
+    "where": "Section 4.3.1, Fig. 12",
+    "note": "Contribution rate not defined by an equation."
+   },
+   "equation": "zidz(taxi_co2_emissions, total_co2_emissions)"
+  },
+  "annual_number_of_bus_travel_per_person_lookup": {
+   "kind": "lookup",
+   "units": "trip/person",
+   "label": "Annual number of bus travel per person (table, estimated)",
+   "role": "exogenous",
+   "points": [
+    [
+     1995.0,
+     299.3
+    ],
+    [
+     2005.0,
+     498.1
+    ],
+    [
+     2015.0,
+     683.7
+    ],
+    [
+     2020.0,
+     430.2
+    ],
+    [
+     2035.0,
+     430.2
+    ]
+   ],
+   "provenance": {
+    "status": "assumed",
+    "where": "App. B p.16, R Increment caused by routine bus travel (used); Fig. 6 (drawn as a function of Time)",
+    "note": "No points printed; table estimated by the Builder under the constraint 'held constant after 2020, the end of the paper's calibration period' (A_bus_trips_table). Round 2."
+   }
+  },
+  "epi_survey_fit_unit": {
+   "kind": "constant",
+   "equation": "10000",
+   "units": "yuan",
+   "label": "Money unit of the awareness survey fit (10^4 yuan)",
+   "role": "exogenous",
+   "provenance": {
+    "status": "inferred",
+    "where": "App. B p.17 (Awareness of green travel); Table A.1 headers 'ten thousand yuan'",
+    "note": "See change C_awareness_epi_unit."
+   }
+  },
+  "one_year": {
+   "kind": "constant",
+   "equation": "1",
+   "units": "year",
+   "label": "One year (unit conversion)",
+   "role": "exogenous",
+   "provenance": {
+    "status": "inferred",
+    "where": "Sec. 3.2.2 (p.7): 'time step of one year'; App. B prints rates in stock units",
+    "note": "Unit-conversion constant equal to the model's structural one-year step; it changes no value."
+   }
+  },
+  "private_car_travel_frequency_multiplier": {
+   "kind": "constant",
+   "equation": "1",
+   "units": "dmnl",
+   "label": "Private car travel frequency multiplier (scenario handle; 1 = BP)",
+   "role": "decision",
+   "provenance": {
+    "status": "inferred",
+    "where": "Table 3 (p.9), DD: 'Travel frequency of private cars reduces by 20%'",
+    "note": "Neutral multiplier (1 in base). DD/IP set 0.8. Applies to Travel frequency, fuel-car annual mileage and EV annual electricity use (ambiguity C_dd_travel_frequency_mileage; assumption A_travel_frequency_multiplier)."
+   }
+  }
+ },
+ "causal_links": [
+  {
+   "from": "total_population",
+   "to": "gdp_per_capita",
+   "sign": "-",
+   "where": "Fig. 5 (p.6)"
+  },
+  {
+   "from": "gdp_per_capita",
+   "to": "household_disposable_income",
+   "sign": "+",
+   "where": "Fig. 5 (p.6)"
+  },
+  {
+   "from": "household_disposable_income",
+   "to": "economic_impact_factor",
+   "sign": "+",
+   "where": "Fig. 5 (p.6): drawn to 'Private car purchasing ability' (no model variable); mapped to Economic impact factor"
+  },
+  {
+   "from": "fuel_tax",
+   "to": "petrol_price_influencing_factor",
+   "sign": "-",
+   "where": "Fig. 5 (p.6): drawn Fuel tax -(-)-> 'Private car purchasing ability'; mapped to Petrol price influencing factor"
+  },
+  {
+   "from": "economic_impact_factor",
+   "to": "number_of_electric_private_cars",
+   "sign": "+",
+   "where": "Fig. 5 (p.6): drawn 'Private car purchasing ability' -> Number of electric private cars"
+  },
+  {
+   "from": "economic_impact_factor",
+   "to": "number_of_fuel_private_cars",
+   "sign": "+",
+   "where": "Fig. 5 (p.6): drawn 'Private car purchasing ability' -> Number of fuel private cars"
+  },
+  {
+   "from": "support_for_electric_private_cars",
+   "to": "number_of_electric_private_cars",
+   "sign": "+",
+   "where": "Fig. 5 (p.6)"
+  },
+  {
+   "from": "ground_carrying_factor_of_urban_traffic",
+   "to": "number_of_electric_private_cars",
+   "sign": "-",
+   "where": "Fig. 5 (p.6): drawn from node 'Urban road bearing capacity'; mapped to Ground carrying factor of urban traffic"
+  },
+  {
+   "from": "ground_carrying_factor_of_urban_traffic",
+   "to": "number_of_fuel_private_cars",
+   "sign": "-",
+   "where": "Fig. 5 (p.6): drawn from node 'Urban road bearing capacity'; mapped to Ground carrying factor of urban traffic"
+  },
+  {
+   "from": "purchase_tax",
+   "to": "number_of_fuel_private_cars",
+   "sign": "-",
+   "where": "Fig. 5 (p.6)"
+  },
+  {
+   "from": "gdp",
+   "to": "environmental_protection_investment",
+   "sign": "+",
+   "where": "Fig. 5 (p.6)"
+  },
+  {
+   "from": "environmental_protection_investment",
+   "to": "awareness_of_green_travel",
+   "sign": "+",
+   "where": "Fig. 5 (p.6)"
+  },
+  {
+   "from": "awareness_of_green_travel",
+   "to": "bus_passenger_increment_caused_by_substitution",
+   "sign": "+",
+   "where": "Fig. 5 (p.6): node 'Increment caused by substitution'"
+  },
+  {
+   "from": "number_of_electric_private_cars",
+   "to": "annual_passenger_volume_of_electric_private_cars",
+   "sign": "+",
+   "where": "Fig. 5 (p.6)"
+  },
+  {
+   "from": "average_annual_passenger_capacity_per_private_car",
+   "to": "annual_passenger_volume_of_electric_private_cars",
+   "sign": "+",
+   "where": "Fig. 5 (p.6)"
+  },
+  {
+   "from": "average_annual_passenger_capacity_per_private_car",
+   "to": "annual_passenger_volume_of_fuel_private_cars",
+   "sign": "+",
+   "where": "Fig. 5 (p.6)"
+  },
+  {
+   "from": "number_of_fuel_private_cars",
+   "to": "annual_passenger_volume_of_fuel_private_cars",
+   "sign": "+",
+   "where": "Fig. 5 (p.6)"
+  },
+  {
+   "from": "traffic_restriction_factor",
+   "to": "annual_passenger_volume_of_fuel_private_cars",
+   "sign": "+",
+   "where": "Fig. 5 (p.6): drawn as 'Traffic restriction policy' with '-' | Builder: L_traffic_restriction_sign"
+  },
+  {
+   "from": "annual_passenger_volume_of_electric_private_cars",
+   "to": "electric_private_car_co2_emissions",
+   "sign": "+",
+   "where": "Fig. 5 (p.6)"
+  },
+  {
+   "from": "annual_passenger_volume_of_fuel_private_cars",
+   "to": "fuel_private_car_co2_emissions",
+   "sign": "+",
+   "where": "Fig. 5 (p.6)"
+  },
+  {
+   "from": "annual_passenger_volume_of_rail_transits",
+   "to": "rail_transit_co2_emissions",
+   "sign": "+",
+   "where": "Fig. 5 (p.6)"
+  },
+  {
+   "from": "annual_passenger_volume_of_buses",
+   "to": "bus_co2_emissions",
+   "sign": "+",
+   "where": "Fig. 5 (p.6)"
+  },
+  {
+   "from": "electric_private_car_co2_emissions",
+   "to": "total_co2_emissions",
+   "sign": "+",
+   "where": "Fig. 5 (p.6)"
+  },
+  {
+   "from": "fuel_private_car_co2_emissions",
+   "to": "total_co2_emissions",
+   "sign": "+",
+   "where": "Fig. 5 (p.6)"
+  },
+  {
+   "from": "taxi_co2_emissions",
+   "to": "total_co2_emissions",
+   "sign": "+",
+   "where": "Fig. 5 (p.6)"
+  },
+  {
+   "from": "rail_transit_co2_emissions",
+   "to": "total_co2_emissions",
+   "sign": "+",
+   "where": "Fig. 5 (p.6)"
+  },
+  {
+   "from": "bus_co2_emissions",
+   "to": "total_co2_emissions",
+   "sign": "+",
+   "where": "Fig. 5 (p.6)"
+  },
+  {
+   "from": "total_co2_emissions",
+   "to": "unit_passenger_co2_emissions",
+   "sign": "+",
+   "where": "Fig. 5 (p.6)"
+  },
+  {
+   "from": "total_passenger_volume",
+   "to": "unit_passenger_co2_emissions",
+   "sign": "-",
+   "where": "Fig. 5 (p.6)"
+  },
+  {
+   "from": "annual_passenger_volume_of_electric_private_cars",
+   "to": "bus_passenger_increment_caused_by_substitution",
+   "sign": "+",
+   "where": "Fig. 5 (p.6): one of three '+' marks at the head of 'Increment caused by substitution'"
+  },
+  {
+   "from": "annual_passenger_volume_of_fuel_private_cars",
+   "to": "bus_passenger_increment_caused_by_substitution",
+   "sign": "+",
+   "where": "Fig. 5 (p.6): one of three '+' marks at the head of 'Increment caused by substitution'"
+  },
+  {
+   "from": "annual_passenger_volume_of_taxis",
+   "to": "bus_passenger_increment_caused_by_substitution",
+   "sign": "+",
+   "where": "Fig. 5 (p.6): one of three '+' marks at the head of 'Increment caused by substitution'"
+  },
+  {
+   "from": "substitution_rate_of_rail_transit",
+   "to": "bus_passenger_increment_caused_by_substitution",
+   "sign": "-",
+   "where": "Fig. 5 (p.6)"
+  },
+  {
+   "from": "bus_attraction",
+   "to": "bus_passenger_increment_caused_by_substitution",
+   "sign": "+",
+   "where": "Fig. 5 (p.6)"
+  },
+  {
+   "from": "total_population",
+   "to": "increment_caused_by_routine_bus_travel",
+   "sign": "+",
+   "where": "Fig. 5 (p.6)"
+  },
+  {
+   "from": "increment_caused_by_routine_bus_travel",
+   "to": "annual_passenger_volume_of_buses",
+   "sign": "+",
+   "where": "Fig. 5 (p.6)"
+  },
+  {
+   "from": "bus_passenger_increment_caused_by_substitution",
+   "to": "annual_passenger_volume_of_buses",
+   "sign": "+",
+   "where": "Fig. 5 (p.6)"
+  },
+  {
+   "from": "annual_passenger_volume_of_buses",
+   "to": "bus_demand",
+   "sign": "+",
+   "where": "Fig. 5 (p.6)"
+  },
+  {
+   "from": "bus_demand",
+   "to": "purchase_demand",
+   "sign": "+",
+   "where": "Fig. 5 (p.6)"
+  },
+  {
+   "from": "purchase_demand",
+   "to": "variation_of_buses_in_the_future",
+   "sign": "+",
+   "where": "Fig. 5 (p.6): node 'Actual bus purchases'"
+  },
+  {
+   "from": "maximum_purchase_quantity",
+   "to": "variation_of_buses_in_the_future",
+   "sign": "+",
+   "where": "Fig. 5 (p.6): node 'Actual bus purchases'"
+  },
+  {
+   "from": "variation_of_buses_in_the_future",
+   "to": "number_of_buses",
+   "sign": "+",
+   "where": "Fig. 5 (p.6): node 'Actual bus purchases'"
+  },
+  {
+   "from": "total_profits",
+   "to": "maximum_purchase_quantity",
+   "sign": "+",
+   "where": "Fig. 5 (p.6)"
+  },
+  {
+   "from": "variation_of_operating_profits",
+   "to": "total_profits",
+   "sign": "+",
+   "where": "Fig. 5 (p.6): node 'Operating profits'"
+  },
+  {
+   "from": "variation_of_operating_costs",
+   "to": "total_profits",
+   "sign": "-",
+   "where": "Fig. 5 (p.6): node 'Operating costs'"
+  },
+  {
+   "from": "subsidy_variation",
+   "to": "total_profits",
+   "sign": "+",
+   "where": "Fig. 5 (p.6): node 'Government subsidies'"
+  },
+  {
+   "from": "number_of_buses",
+   "to": "maximum_waiting_time",
+   "sign": "-",
+   "where": "Fig. 5 (p.6)"
+  },
+  {
+   "from": "maximum_waiting_time",
+   "to": "bus_service_level",
+   "sign": "-",
+   "where": "Fig. 5 (p.6): printed '+' (equations imply '-') | Builder: L_waiting_time_service_level"
+  },
+  {
+   "from": "bus_service_level",
+   "to": "bus_attraction",
+   "sign": "+",
+   "where": "Fig. 5 (p.6)"
+  },
+  {
+   "from": "number_of_taxis",
+   "to": "taxi_co2_emissions",
+   "sign": "+",
+   "where": "Builder change L_taxi_co2_driver_add (replaces a Fig. 5 link; see changes.jsonl)"
+  },
+  {
+   "from": "rail_transits_passenger_increment_caused_by_substitution",
+   "to": "bus_passenger_increment_caused_by_substitution",
+   "sign": "-",
+   "where": "Builder change L_rail_substitution_link_add (replaces a Fig. 5 link; see changes.jsonl)"
+  },
+  {
+   "from": "bus_passenger_increment_caused_by_substitution",
+   "to": "variation_of_operating_profits",
+   "sign": "+",
+   "where": "Builder change L_bus_volume_profit_link_add (replaces a Fig. 5 link; see changes.jsonl)"
+  },
+  {
+   "from": "variation_of_buses",
+   "to": "variation_of_operating_costs",
+   "sign": "+",
+   "where": "Builder change L_buses_costs_link_add (replaces a Fig. 5 link; see changes.jsonl)"
+  },
+  {
+   "from": "private_car_travel_frequency_multiplier",
+   "to": "travel_frequency",
+   "sign": "+",
+   "where": "Table 3 DD (scenario handle; not drawn in Fig. 5)"
+  },
+  {
+   "from": "private_car_travel_frequency_multiplier",
+   "to": "fuel_private_car_co2_emissions",
+   "sign": "+",
+   "where": "Table 3 DD, mileage reading (not drawn in Fig. 5)"
+  },
+  {
+   "from": "private_car_travel_frequency_multiplier",
+   "to": "electric_private_car_co2_emissions",
+   "sign": "+",
+   "where": "Table 3 DD, mileage reading (not drawn in Fig. 5)"
+  }
+ ],
+ "loops": [
+  {
+   "name": "R1",
+   "type": "R",
+   "path": [
+    "annual_passenger_volume_of_buses",
+    "bus_demand",
+    "purchase_demand",
+    "variation_of_buses_in_the_future",
+    "number_of_buses",
+    "maximum_waiting_time",
+    "bus_service_level",
+    "bus_attraction",
+    "bus_passenger_increment_caused_by_substitution"
+   ],
+   "where": "Fig. 5 (p.6): single loop marker (+, reinforcing) drawn between Bus attraction and Increment caused by substitution; the loop it labels is not named. Path chosen as the bus-demand/purchase loop through Bus service level and Bus attraction."
+  }
+ ],
+ "conserved": [],
+ "assumptions": [
+  {
+   "id": "A_share_rate_of_buses",
+   "variable": "share_rate_of_buses",
+   "class": "inferred_definition",
+   "text": "Bus share rate = mode annual passenger volume / Total passenger volume of urban passenger transportation system.",
+   "basis": "Section 4.1 reports share rates of the five modes of Total passenger volume (Eq. 3 denominator); no equation printed. Denominator choice (all five modes) is an inference."
+  },
+  {
+   "id": "A_share_rate_of_rail_transits",
+   "variable": "share_rate_of_rail_transits",
+   "class": "inferred_definition",
+   "text": "Rail transit share rate = mode annual passenger volume / Total passenger volume of urban passenger transportation system.",
+   "basis": "Section 4.1 reports share rates of the five modes of Total passenger volume (Eq. 3 denominator); no equation printed. Denominator choice (all five modes) is an inference."
+  },
+  {
+   "id": "A_share_rate_of_taxis",
+   "variable": "share_rate_of_taxis",
+   "class": "inferred_definition",
+   "text": "Taxi share rate = mode annual passenger volume / Total passenger volume of urban passenger transportation system.",
+   "basis": "Section 4.1 reports share rates of the five modes of Total passenger volume (Eq. 3 denominator); no equation printed. Denominator choice (all five modes) is an inference."
+  },
+  {
+   "id": "A_share_rate_of_fuel_private_cars",
+   "variable": "share_rate_of_fuel_private_cars",
+   "class": "inferred_definition",
+   "text": "Fuel private car share rate = mode annual passenger volume / Total passenger volume of urban passenger transportation system.",
+   "basis": "Section 4.1 reports share rates of the five modes of Total passenger volume (Eq. 3 denominator); no equation printed. Denominator choice (all five modes) is an inference."
+  },
+  {
+   "id": "A_share_rate_of_electric_private_cars",
+   "variable": "share_rate_of_electric_private_cars",
+   "class": "inferred_definition",
+   "text": "Electric private car share rate = mode annual passenger volume / Total passenger volume of urban passenger transportation system.",
+   "basis": "Section 4.1 reports share rates of the five modes of Total passenger volume (Eq. 3 denominator); no equation printed. Denominator choice (all five modes) is an inference."
+  },
+  {
+   "id": "A_public_transport_share_rate",
+   "variable": "public_transport_share_rate",
+   "class": "inferred_definition",
+   "text": "Public transport share = (bus + rail + taxi passenger volume) / total passenger volume.",
+   "basis": "Sec. 3.2.2.2: 'Public transport travel includes buses, rail transits, and taxis'."
+  },
+  {
+   "id": "A_substitution_rate_of_travel_mode",
+   "variable": "substitution_rate_of_travel_mode",
+   "class": "inferred_definition",
+   "text": "Substitution rate of travel mode = public transport passenger volume / private car passenger volume.",
+   "basis": "Section 4.2.1 defines it verbally; public transport = bus+rail+taxi (Sec. 3.2.2.2), private car = fuel + electric private cars."
+  },
+  {
+   "id": "A_co2_contribution_of_fuel_private_cars",
+   "variable": "co2_contribution_of_fuel_private_cars",
+   "class": "inferred_definition",
+   "text": "CO2 emissions contribution of fuel private cars = mode CO2 emissions / Total CO2 emissions.",
+   "basis": "Section 4.3.1 reports contribution percentages per mode; no equation printed."
+  },
+  {
+   "id": "A_co2_contribution_of_electric_private_cars",
+   "variable": "co2_contribution_of_electric_private_cars",
+   "class": "inferred_definition",
+   "text": "CO2 emissions contribution of electric private cars = mode CO2 emissions / Total CO2 emissions.",
+   "basis": "Section 4.3.1 reports contribution percentages per mode; no equation printed."
+  },
+  {
+   "id": "A_co2_contribution_of_buses",
+   "variable": "co2_contribution_of_buses",
+   "class": "inferred_definition",
+   "text": "CO2 emissions contribution of buses = mode CO2 emissions / Total CO2 emissions.",
+   "basis": "Section 4.3.1 reports contribution percentages per mode; no equation printed."
+  },
+  {
+   "id": "A_co2_contribution_of_rail_transits",
+   "variable": "co2_contribution_of_rail_transits",
+   "class": "inferred_definition",
+   "text": "CO2 emissions contribution of rail transits = mode CO2 emissions / Total CO2 emissions.",
+   "basis": "Section 4.3.1 reports contribution percentages per mode; no equation printed."
+  },
+  {
+   "id": "A_co2_contribution_of_taxis",
+   "variable": "co2_contribution_of_taxis",
+   "class": "inferred_definition",
+   "text": "CO2 emissions contribution of taxis = mode CO2 emissions / Total CO2 emissions.",
+   "basis": "Section 4.3.1 reports contribution percentages per mode; no equation printed."
+  },
+  {
+   "id": "A_earnings_variation",
+   "variable": "earnings_variation",
+   "class": "name_resolution",
+   "text": "'Increment caused by routine travel' and 'Increment caused by substitution' in Earnings variation are read as 'Increment caused by routine bus travel' and 'Bus passenger increment caused by substitution'.",
+   "basis": "Fig. 6 shows these two shadow variables as the inputs of Earnings variation (p.7)."
+  },
+  {
+   "id": "A_time",
+   "variable": "_time",
+   "class": "software_default",
+   "text": "Euler integration with dt = 1 year (step stated; method not stated, Vensim default is Euler).",
+   "basis": "Sec. 3.2.2: 'operation range ... 1995 to 2035 with a time step of one year'; software Vensim PLE."
+  },
+  {
+   "id": "A_init_pop",
+   "variable": "initial_total_population",
+   "class": "missing_value",
+   "text": "initial_total_population = 6508760 persons (1995)",
+   "basis": "Anchored to Fig. 3a (p.5). Year-end permanent population bars read from a 500-dpi render (out/scripts/fig3a_bars.py): 6.97e6 (2000), 8.20e6 (2005), 10.31e6 (2010), 14.03e6 (2015), 17.62e6 (2020). The value is the 1995 population that gives 6.97e6 in 2000, the Fig. 3a year nearest the model start, under the printed birth, death and net-migration tables (App. B p.16). Population growth from these tables is linear in the initial value, so this is a closed-form solve. PAPER INCONSISTENCY: with the printed tables the model then reaches only 7.50e6 (2005), 8.19e6 (2010), 8.97e6 (2015) and 10.15e6 (2020), which is 58% of Fig. 3a by 2020. The printed rates give about 1.5-2.5%/yr net growth, while Fig. 3a implies 3-6%/yr, so no initial value matches Fig. 3a in more than one year. Sensitivity (bus-trips knots re-fitted each time, dev passes of 104): anchor 2000 gives 56, anchor 2010 (P0 8.19e6) gives 56-57, anchor 2020 (P0 11.30e6) gives 54-55. Larger anchors mainly lower the fitted trips per new resident. Round 1 used 6.28e6, a free fit to dev targets that gave 6.73e6 in 2000."
+  },
+  {
+   "id": "A_init_gdp",
+   "variable": "initial_gdp",
+   "class": "missing_value",
+   "text": "initial_gdp = 9705 yuan/person x initial_total_population = 6.31675e10 yuan",
+   "basis": "GDP0/Pop0 = 9705 yuan/person is the least-squares ratio against the Table A.1 simulated household disposable income (dev target tabA1_household_disposable_income; income = GDP per capita*0.260336+6518.62), search range 0.85-1.15 x log-mean. It passes 2011 and 2018. The printed GDP and population growth tables cannot reproduce the 2014-2015 dip in the paper's series, so at most 2-3 of the 10 points can pass for any ratio. GDP per capita depends only on this ratio, not on the population level, so round 2 keeps the ratio and rescales GDP0 with the re-anchored population. Cross-check: the 2011 GDP per capita (107k yuan) is of the order of the Fig. 3a Shenzhen GDP per capita (about 17,000 USD). Fig. 3a is in USD and the paper states no exchange rate, so it is not used as an anchor."
+  },
+  {
+   "id": "A_init_ev",
+   "variable": "initial_number_of_electric_private_cars",
+   "class": "missing_value",
+   "text": "initial_number_of_electric_private_cars = 0",
+   "basis": "0: Conventional growth of electric private cars is 0 up to 2011 (App. B p.16) and EV unit CO2 is only computed after 2012 (p.18), i.e. EVs are absent in 1995. Not fitted."
+  },
+  {
+   "id": "A_init_fuel",
+   "variable": "initial_number_of_fuel_private_cars",
+   "class": "missing_value",
+   "text": "initial_number_of_fuel_private_cars = 55439.8",
+   "basis": "Closed form from the dev targets txt411_base_fuel_1995 (15.02%) and txt411_base_bus_1995 (75.54%): in 1995 rail = EV = 0 and the taxi volume is fully stated (8255 taxis x 5358.87 = 4.424e+07, share 1 - 0.7554 - 0.1502 = 9.44%), so total volume = 4.686e+08 and fuel cars = 0.1502 x total / (2.3 x 12 x 23 x 2) = 55440. Corroborated by Fig. 15 (BP unit CO2 1.30 kg/person in 1995) and Sec. 4.3.1 (fuel cars 43% of CO2 in 1995)."
+  },
+  {
+   "id": "A_init_bus_pv",
+   "variable": "initial_annual_passenger_volume_of_buses",
+   "class": "missing_value",
+   "text": "initial_annual_passenger_volume_of_buses = 353993000.0",
+   "basis": "Closed form, same derivation as A_init_fuel: 0.7554 x 4.686e+08 = 3.54e+08 persons."
+  },
+  {
+   "id": "A_init_rail_pv",
+   "variable": "initial_annual_passenger_volume_of_rail_transits",
+   "class": "missing_value",
+   "text": "initial_annual_passenger_volume_of_rail_transits = 62500500",
+   "basis": "Closed form from dev target txt411_base_rail_2005 (3.78%). Both rail inflows are zero before 2005, because rail trips per person and the substitution rate are 0 up to 2004. So the stock equals its initial value in 2005, and rail0 = 0.0378/(1-0.0378) x (2005 volume of the other modes) = 6.250e+07. The value is recomputed in round 2 because the 2005 bus volume changed with the re-estimated bus-trips table and population. The reported rail volume is 0 until 2004 by the IF THEN ELSE of App. B p.17."
+  },
+  {
+   "id": "A_init_buses",
+   "variable": "initial_number_of_buses",
+   "class": "missing_value",
+   "text": "initial_number_of_buses = 375.422",
+   "basis": "Round-1 estimate kept (joint search, range 100-8000 vehicles). It sets the bus fleet (the 1995 value plus the printed historical variations), which drives waiting time and service level, bus electricity CO2 after 2017 (Fig. 12 bus contribution) and bus purchases after 2020. With it the fleet reaches 16,337 in 2017. Weakly identified: freed in the round-2 search it moves to the lower bound of 100 for at most +1 dev pass, so it was not re-estimated."
+  },
+  {
+   "id": "A_init_profits",
+   "variable": "initial_total_profits",
+   "class": "missing_value",
+   "text": "initial_total_profits = 416497000.0",
+   "basis": "Round-1 estimate kept (joint search, range 0-5e8 yuan; a bus operator's accumulated profit, of the order of the printed historical profit variations 3e6-1e8 yuan/year). WEAKLY IDENTIFIED: it acts only after 2020, through Maximum purchase quantity (bus purchases). Freed in the round-2 search, it moves to the 5e8 search bound for at most +1 dev pass, so it was not re-estimated. Post-2020 bus-fleet answers depend on it."
+  },
+  {
+   "id": "A_taxi_kwh",
+   "variable": "taxis_electricity_consumption_per_kilometer",
+   "class": "missing_value",
+   "text": "taxis_electricity_consumption_per_kilometer = 0.15",
+   "basis": "0.15 kWh/km: solved from the Fig. 12 taxi CO2 contribution after electrification (dev target fig12_base_contribution_taxi, ~1.2% in 2019-2027 and ~1.06% in 2029-2035) with the paper's total CO2 (Fig. 13): k = share x total / (90,000 km x taxis x grid coefficient) = 0.146 (2019), 0.156 (2025), 0.153 (2035). Not left to the joint search, which drifted to the 0.35 bound to compensate for the low 2035 CO2 (a structural misfit, see notes)."
+  },
+  {
+   "id": "A_fuel_mileage",
+   "variable": "fuel_private_cars_annual_mileage",
+   "class": "missing_value",
+   "text": "fuel_private_cars_annual_mileage = 24240.6",
+   "basis": "Estimated with the joint search (range 5,000-60,000 km). It is pinned mainly by the fuel-car CO2 contribution (43% in 1995, 91% in 2018) and the BP peak of 1243.87 x 10^4 t in 2014 (Fig. 13). Chosen 24241 km/vehicle; Fig. 7 (scrapping rate 0, 2014) independently implies ~24,000 km."
+  },
+  {
+   "id": "A_bus_trips",
+   "variable": "annual_number_of_bus_travel_per_person",
+   "class": "missing_value",
+   "text": "annual_number_of_bus_travel_per_person = lookup(annual_number_of_bus_travel_per_person_lookup, time) with points [[1995, 299.3], [2005, 498.1], [2015, 683.7], [2020, 430.2], [2035, 430.2]]",
+   "basis": "See A_bus_trips_table."
+  },
+  {
+   "id": "A_bus_trips_table",
+   "variable": "annual_number_of_bus_travel_per_person_lookup",
+   "class": "missing_value",
+   "text": "Estimated points [[1995, 299.3], [2005, 498.1], [2015, 683.7], [2020, 430.2], [2035, 430.2]] (trips per year per person of population increment). The table is held constant after 2020.",
+   "basis": "The paper prints no points. Fig. 6 draws the variable as a function of Time. PLAUSIBILITY CONSTRAINT, set before fitting (Auditor round 1, fix 1): the table is constant after 2020. Sec. 3.2.2 (p.7) says the parameters were calibrated against 1995-2020 data, so the paper carries no information on post-2020 bus-trip behaviour, and the neutral extrapolation is the last calibrated level. The free knots are 1995, 2005, 2015 and 2020 (range 50-1500 each). They were estimated by random local search (out/scripts/fit_r2.py, seeds 1-5) against all dev targets. Initial population (Fig. 3a anchor), GDP ratio, mileage, initial buses, initial profits and taxi kWh/km were held at their values. The initial rail volume was recomputed in closed form for each candidate. Result: 56 of 104 dev targets. Constraint alternatives, each re-fitted with knots only: flat after 2025: 56-57; five knots with every knot >= the pre-2025 minimum: 57 (its 2035 knot rises to about 700 and raises post-2025 bus CO2, which offsets the fuel-car CO2 deficit for the wrong reason); round-1 table with 2035 knot = 1: 59. The flat-after-2020 table therefore costs these dev targets: txt411_base_bus_2035 and fig9_base_2035_share_bus (model 0.085 vs 0.0707/0.071), fig9_dd_2035_share_bus, fig9_dd_2035_share_rail and txt411_base_rail_of_public_2035. It gains fig9_base_2035_share_rail and txt411_base_rail_2035. All knots lie in 299-684, inside the range of the round-1 pre-2025 knots. The values are trips per NEW resident: they exceed the model's average bus trips per resident (54-143) because the printed population growth is far below Fig. 3a (see A_init_pop), so the table also compensates for the missing population increment. Knots 1995 and 2005 trade off against each other: seeds found (299, 498) and (442, 416) with equal passes."
+  },
+  {
+   "id": "A_epi_survey_fit_unit",
+   "variable": "epi_survey_fit_unit",
+   "class": "ambiguity",
+   "text": "The survey regression for Awareness of green travel takes Environmental protection investment in 10^4 yuan.",
+   "basis": "Only reading under which Bus attraction stays a small fraction (0.01-0.07) as Table A.1's simulated taxi volumes imply; the yuan reading gives Bus attraction > 1 (see C_awareness_epi_unit)."
+  },
+  {
+   "id": "A_one_year",
+   "variable": "one_year",
+   "class": "numerical",
+   "text": "one_year = 1 year, used only to make the paper's annual-step convention (flows printed in stock units) dimensionally explicit.",
+   "basis": "Sec. 3.2.2: annual step; App. B rates printed in stock units (vehicle, person, Yuan) without /year."
+  },
+  {
+   "id": "A_travel_frequency_multiplier",
+   "variable": "private_car_travel_frequency_multiplier",
+   "class": "ambiguity",
+   "text": "private_car_travel_frequency_multiplier = 1 in the base run multiplies Travel frequency (12x23x2), fuel private car annual mileage (in Fuel private car CO2 emissions) and EV annual electricity consumption (in Electric private car CO2 emissions). DD and IP set it to 0.8.",
+   "basis": "Table 3 DD/IP: 'Travel frequency of private cars reduces by 20%'. The reading that the cut also reduces distance driven and electricity use is the round-1 ambiguity choice (C_dd_travel_frequency_mileage_r2, upheld by the Auditor). The multiplier replaces the hard-coded 0.8 x 24240.6 override so the scenario tracks the estimated mileage (Auditor fix 3). Base-run values are unchanged."
+  }
+ ]
+}

@@ -1,0 +1,275 @@
+{
+ "experiments": [
+  {
+   "id": "base",
+   "description": "Business as usual policy scenario (BP): existing parameter settings.",
+   "overrides": {},
+   "where": "Table 3 (p.9), BP; Sections 4.1.1, 4.2.1, 4.3.1-4.3.2"
+  },
+  {
+   "id": "ptpd",
+   "description": "Public transport priority development (PTPD): subsidy variation coefficient 1.2; service level improvement factor +20%.",
+   "overrides": {
+    "subsidy_variation_coefficient": 1.2,
+    "service_level_improvement_factor": "1.2 * ((bus_service_level - bus_service_level_in_previous_year) / bus_service_level_in_previous_year * bus_attraction_factor)"
+   },
+   "where": "Table 3 (p.9), PTPD"
+  },
+  {
+   "id": "dd",
+   "description": "Demand-driven (DD): fuel tax 20%; support for electric private cars 1.2; environmental protection investment +20%; private car travel frequency -20%.",
+   "overrides": {
+    "fuel_tax": 0.2,
+    "support_for_electric_private_cars": 1.2,
+    "environmental_protection_investment": "1.2 * (proportion_of_environmental_protection_investment * 0.08 * gdp)",
+    "private_car_travel_frequency_multiplier": 0.8
+   },
+   "where": "Table 3 (p.9), DD"
+  },
+  {
+   "id": "ar",
+   "description": "Administrative regulation (AR): purchase tax 20%; traffic restriction factor 0.8.",
+   "overrides": {
+    "purchase_tax": 0.2,
+    "traffic_restriction_factor": 0.8
+   },
+   "where": "Table 3 (p.9), AR"
+  },
+  {
+   "id": "tp",
+   "description": "Technological progress (TP): electricity and fuel CO2 coefficients -5%; fuel private car energy consumption 0.06 l/km.",
+   "overrides": {
+    "electricity_co2_emissions_coefficient": "0.95 * lookup(electricity_co2_emissions_coefficient_lookup, time)",
+    "fuel_co2_emissions_coefficient": "0.95 * lookup(fuel_co2_emissions_coefficient_lookup, time)",
+    "fuel_private_car_energy_consumption_per_kilometer": 0.06
+   },
+   "where": "Table 3 (p.9), TP"
+  },
+  {
+   "id": "ip",
+   "description": "Integrated policy (IP): all PTPD, DD, AR and TP settings combined.",
+   "overrides": {
+    "subsidy_variation_coefficient": 1.2,
+    "service_level_improvement_factor": "1.2 * ((bus_service_level - bus_service_level_in_previous_year) / bus_service_level_in_previous_year * bus_attraction_factor)",
+    "fuel_tax": 0.2,
+    "support_for_electric_private_cars": 1.2,
+    "environmental_protection_investment": "1.2 * (proportion_of_environmental_protection_investment * 0.08 * gdp)",
+    "purchase_tax": 0.2,
+    "traffic_restriction_factor": 0.8,
+    "electricity_co2_emissions_coefficient": "0.95 * lookup(electricity_co2_emissions_coefficient_lookup, time)",
+    "fuel_co2_emissions_coefficient": "0.95 * lookup(fuel_co2_emissions_coefficient_lookup, time)",
+    "fuel_private_car_energy_consumption_per_kilometer": 0.06,
+    "private_car_travel_frequency_multiplier": 0.8
+   },
+   "where": "Table 3 (p.9), IP"
+  },
+  {
+   "id": "extreme_scrap_0",
+   "description": "Extreme condition test: private car scrapping rate 0.",
+   "overrides": {
+    "private_car_scrapping_rate": 0
+   },
+   "where": "Section 3.3.2, Fig. 7 (purple line)"
+  },
+  {
+   "id": "extreme_scrap_1",
+   "description": "Extreme condition test: private car scrapping rate 1.",
+   "overrides": {
+    "private_car_scrapping_rate": 1
+   },
+   "where": "Section 3.3.2, Fig. 7 (green line)"
+  },
+  {
+   "id": "sens_urban_road_bearing_capacity_p30",
+   "description": "Sensitivity test: Urban road bearing capacity changed by +30%.",
+   "overrides": {
+    "urban_road_bearing_capacity": "(270) * 1.30"
+   },
+   "where": "Section 3.3.3, Table A.2 (p.15)"
+  },
+  {
+   "id": "sens_urban_road_bearing_capacity_p20",
+   "description": "Sensitivity test: Urban road bearing capacity changed by +20%.",
+   "overrides": {
+    "urban_road_bearing_capacity": "(270) * 1.20"
+   },
+   "where": "Section 3.3.3, Table A.2 (p.15)"
+  },
+  {
+   "id": "sens_urban_road_bearing_capacity_p10",
+   "description": "Sensitivity test: Urban road bearing capacity changed by +10%.",
+   "overrides": {
+    "urban_road_bearing_capacity": "(270) * 1.10"
+   },
+   "where": "Section 3.3.3, Table A.2 (p.15)"
+  },
+  {
+   "id": "sens_urban_road_bearing_capacity_m10",
+   "description": "Sensitivity test: Urban road bearing capacity changed by -10%.",
+   "overrides": {
+    "urban_road_bearing_capacity": "(270) * 0.90"
+   },
+   "where": "Section 3.3.3, Table A.2 (p.15)"
+  },
+  {
+   "id": "sens_urban_road_bearing_capacity_m20",
+   "description": "Sensitivity test: Urban road bearing capacity changed by -20%.",
+   "overrides": {
+    "urban_road_bearing_capacity": "(270) * 0.80"
+   },
+   "where": "Section 3.3.3, Table A.2 (p.15)"
+  },
+  {
+   "id": "sens_urban_road_bearing_capacity_m30",
+   "description": "Sensitivity test: Urban road bearing capacity changed by -30%.",
+   "overrides": {
+    "urban_road_bearing_capacity": "(270) * 0.70"
+   },
+   "where": "Section 3.3.3, Table A.2 (p.15)"
+  },
+  {
+   "id": "sens_bus_attraction_factor_p30",
+   "description": "Sensitivity test: Bus attraction factor changed by +30%.",
+   "overrides": {
+    "bus_attraction_factor": "(1 / 0.767) * 1.30"
+   },
+   "where": "Section 3.3.3, Table A.2 (p.15)"
+  },
+  {
+   "id": "sens_bus_attraction_factor_p20",
+   "description": "Sensitivity test: Bus attraction factor changed by +20%.",
+   "overrides": {
+    "bus_attraction_factor": "(1 / 0.767) * 1.20"
+   },
+   "where": "Section 3.3.3, Table A.2 (p.15)"
+  },
+  {
+   "id": "sens_bus_attraction_factor_p10",
+   "description": "Sensitivity test: Bus attraction factor changed by +10%.",
+   "overrides": {
+    "bus_attraction_factor": "(1 / 0.767) * 1.10"
+   },
+   "where": "Section 3.3.3, Table A.2 (p.15)"
+  },
+  {
+   "id": "sens_bus_attraction_factor_m10",
+   "description": "Sensitivity test: Bus attraction factor changed by -10%.",
+   "overrides": {
+    "bus_attraction_factor": "(1 / 0.767) * 0.90"
+   },
+   "where": "Section 3.3.3, Table A.2 (p.15)"
+  },
+  {
+   "id": "sens_bus_attraction_factor_m20",
+   "description": "Sensitivity test: Bus attraction factor changed by -20%.",
+   "overrides": {
+    "bus_attraction_factor": "(1 / 0.767) * 0.80"
+   },
+   "where": "Section 3.3.3, Table A.2 (p.15)"
+  },
+  {
+   "id": "sens_bus_attraction_factor_m30",
+   "description": "Sensitivity test: Bus attraction factor changed by -30%.",
+   "overrides": {
+    "bus_attraction_factor": "(1 / 0.767) * 0.70"
+   },
+   "where": "Section 3.3.3, Table A.2 (p.15)"
+  },
+  {
+   "id": "sens_support_for_electric_private_cars_p30",
+   "description": "Sensitivity test: Support for electric private cars changed by +30%.",
+   "overrides": {
+    "support_for_electric_private_cars": "(1) * 1.30"
+   },
+   "where": "Section 3.3.3, Table A.2 (p.15)"
+  },
+  {
+   "id": "sens_support_for_electric_private_cars_p20",
+   "description": "Sensitivity test: Support for electric private cars changed by +20%.",
+   "overrides": {
+    "support_for_electric_private_cars": "(1) * 1.20"
+   },
+   "where": "Section 3.3.3, Table A.2 (p.15)"
+  },
+  {
+   "id": "sens_support_for_electric_private_cars_p10",
+   "description": "Sensitivity test: Support for electric private cars changed by +10%.",
+   "overrides": {
+    "support_for_electric_private_cars": "(1) * 1.10"
+   },
+   "where": "Section 3.3.3, Table A.2 (p.15)"
+  },
+  {
+   "id": "sens_support_for_electric_private_cars_m10",
+   "description": "Sensitivity test: Support for electric private cars changed by -10%.",
+   "overrides": {
+    "support_for_electric_private_cars": "(1) * 0.90"
+   },
+   "where": "Section 3.3.3, Table A.2 (p.15)"
+  },
+  {
+   "id": "sens_support_for_electric_private_cars_m20",
+   "description": "Sensitivity test: Support for electric private cars changed by -20%.",
+   "overrides": {
+    "support_for_electric_private_cars": "(1) * 0.80"
+   },
+   "where": "Section 3.3.3, Table A.2 (p.15)"
+  },
+  {
+   "id": "sens_support_for_electric_private_cars_m30",
+   "description": "Sensitivity test: Support for electric private cars changed by -30%.",
+   "overrides": {
+    "support_for_electric_private_cars": "(1) * 0.70"
+   },
+   "where": "Section 3.3.3, Table A.2 (p.15)"
+  },
+  {
+   "id": "sens_rail_transit_per_capita_mileage_annual_average_p30",
+   "description": "Sensitivity test: Rail transit per capita mileage annual average changed by +30%.",
+   "overrides": {
+    "rail_transit_per_capita_mileage_annual_average": "(13.15) * 1.30"
+   },
+   "where": "Section 3.3.3, Table A.2 (p.15)"
+  },
+  {
+   "id": "sens_rail_transit_per_capita_mileage_annual_average_p20",
+   "description": "Sensitivity test: Rail transit per capita mileage annual average changed by +20%.",
+   "overrides": {
+    "rail_transit_per_capita_mileage_annual_average": "(13.15) * 1.20"
+   },
+   "where": "Section 3.3.3, Table A.2 (p.15)"
+  },
+  {
+   "id": "sens_rail_transit_per_capita_mileage_annual_average_p10",
+   "description": "Sensitivity test: Rail transit per capita mileage annual average changed by +10%.",
+   "overrides": {
+    "rail_transit_per_capita_mileage_annual_average": "(13.15) * 1.10"
+   },
+   "where": "Section 3.3.3, Table A.2 (p.15)"
+  },
+  {
+   "id": "sens_rail_transit_per_capita_mileage_annual_average_m10",
+   "description": "Sensitivity test: Rail transit per capita mileage annual average changed by -10%.",
+   "overrides": {
+    "rail_transit_per_capita_mileage_annual_average": "(13.15) * 0.90"
+   },
+   "where": "Section 3.3.3, Table A.2 (p.15)"
+  },
+  {
+   "id": "sens_rail_transit_per_capita_mileage_annual_average_m20",
+   "description": "Sensitivity test: Rail transit per capita mileage annual average changed by -20%.",
+   "overrides": {
+    "rail_transit_per_capita_mileage_annual_average": "(13.15) * 0.80"
+   },
+   "where": "Section 3.3.3, Table A.2 (p.15)"
+  },
+  {
+   "id": "sens_rail_transit_per_capita_mileage_annual_average_m30",
+   "description": "Sensitivity test: Rail transit per capita mileage annual average changed by -30%.",
+   "overrides": {
+    "rail_transit_per_capita_mileage_annual_average": "(13.15) * 0.70"
+   },
+   "where": "Section 3.3.3, Table A.2 (p.15)"
+  }
+ ]
+}

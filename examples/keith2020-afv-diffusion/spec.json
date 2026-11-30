@@ -1,0 +1,1705 @@
+{
+ "schema": "system2planner-sd-spec/1",
+ "paper": {
+  "key": "keith2020",
+  "citation": "Keith, D.R., Struben, J.J.R., Naumov, S. (2020). The diffusion of alternative fuel vehicles: A generalised model and future research agenda. Journal of Simulation 14(4), 260-277.",
+  "doi": "10.1080/17477778.2019.1708219"
+ },
+ "backend": {
+  "type": "vensim",
+  "file": "AFV Model.mdl"
+ },
+ "time": {
+  "start": 0,
+  "stop": 30,
+  "dt": 0.03125,
+  "unit": "year",
+  "method": "euler",
+  "saveper": 0.03125,
+  "step_is_structural": false
+ },
+ "variables": {
+  "marketing_spending_conv": {
+   "kind": "constant",
+   "source_name": "marketing spending[CONVENTIONAL]",
+   "units": "million/year",
+   "label": "Marketing spending (gasoline)",
+   "role": "decision",
+   "provenance": {
+    "status": "model_file",
+    "where": "source/files/AFV Model.mdl; Table 1 (p. 268) and author scenario files scenario1-4low.cin, row 'Marketing spending'",
+    "note": ""
+   }
+  },
+  "marketing_start_conv": {
+   "kind": "constant",
+   "source_name": "marketing spending START[CONVENTIONAL]",
+   "units": "year",
+   "label": "Marketing spending start year (gasoline)",
+   "role": "decision",
+   "provenance": {
+    "status": "model_file",
+    "where": "source/files/AFV Model.mdl; Table 1 (p. 268) and author scenario files scenario1-4low.cin; Sect. 3.1 'introduce ... in year five'",
+    "note": ""
+   }
+  },
+  "marketing_duration_conv": {
+   "kind": "constant",
+   "source_name": "marketing spending DURATION[CONVENTIONAL]",
+   "units": "year",
+   "label": "Marketing spending duration (gasoline)",
+   "role": "decision",
+   "provenance": {
+    "status": "model_file",
+    "where": "source/files/AFV Model.mdl; Table 1 (p. 268) and author scenario files scenario1-4low.cin 'for 5 years'",
+    "note": ""
+   }
+  },
+  "purchase_subsidy_conv": {
+   "kind": "constant",
+   "source_name": "Manufacturer Vehicle Subsidy[CONVENTIONAL]",
+   "units": "dollar/vehicle",
+   "label": "Vehicle purchase incentive (gasoline)",
+   "role": "decision",
+   "provenance": {
+    "status": "model_file",
+    "where": "source/files/AFV Model.mdl; Table 1 (p. 268) and author scenario files scenario1-4low.cin, row 'Vehicle Purchase Incentive'",
+    "note": "Paper calls this a government vehicle purchase incentive; the author scenario files implement it through 'Manufacturer Vehicle Subsidy', which lowers MSRP through a 1-year SMOOTH (see notes.md)."
+   }
+  },
+  "purchase_subsidy_start_conv": {
+   "kind": "constant",
+   "source_name": "Manufacturer Vehicle Subsidy START[CONVENTIONAL]",
+   "units": "year",
+   "label": "Vehicle purchase incentive start year (gasoline)",
+   "role": "decision",
+   "provenance": {
+    "status": "model_file",
+    "where": "source/files/AFV Model.mdl; Table 1 (p. 268) and author scenario files scenario1-4low.cin",
+    "note": ""
+   }
+  },
+  "purchase_subsidy_duration_conv": {
+   "kind": "constant",
+   "source_name": "Manufacturer Vehicle Subsidy DURATION[CONVENTIONAL]",
+   "units": "year",
+   "label": "Vehicle purchase incentive duration (gasoline)",
+   "role": "decision",
+   "provenance": {
+    "status": "model_file",
+    "where": "source/files/AFV Model.mdl; Table 1 (p. 268) and author scenario files scenario1-4low.cin 'for 5 years'",
+    "note": ""
+   }
+  },
+  "marketing_spending_hev": {
+   "kind": "constant",
+   "source_name": "marketing spending[HYBRID]",
+   "units": "million/year",
+   "label": "Marketing spending (HEV)",
+   "role": "decision",
+   "provenance": {
+    "status": "model_file",
+    "where": "source/files/AFV Model.mdl; Table 1 (p. 268) and author scenario files scenario1-4low.cin, row 'Marketing spending'",
+    "note": ""
+   }
+  },
+  "marketing_start_hev": {
+   "kind": "constant",
+   "source_name": "marketing spending START[HYBRID]",
+   "units": "year",
+   "label": "Marketing spending start year (HEV)",
+   "role": "decision",
+   "provenance": {
+    "status": "model_file",
+    "where": "source/files/AFV Model.mdl; Table 1 (p. 268) and author scenario files scenario1-4low.cin; Sect. 3.1 'introduce ... in year five'",
+    "note": ""
+   }
+  },
+  "marketing_duration_hev": {
+   "kind": "constant",
+   "source_name": "marketing spending DURATION[HYBRID]",
+   "units": "year",
+   "label": "Marketing spending duration (HEV)",
+   "role": "decision",
+   "provenance": {
+    "status": "model_file",
+    "where": "source/files/AFV Model.mdl; Table 1 (p. 268) and author scenario files scenario1-4low.cin 'for 5 years'",
+    "note": ""
+   }
+  },
+  "purchase_subsidy_hev": {
+   "kind": "constant",
+   "source_name": "Manufacturer Vehicle Subsidy[HYBRID]",
+   "units": "dollar/vehicle",
+   "label": "Vehicle purchase incentive (HEV)",
+   "role": "decision",
+   "provenance": {
+    "status": "model_file",
+    "where": "source/files/AFV Model.mdl; Table 1 (p. 268) and author scenario files scenario1-4low.cin, row 'Vehicle Purchase Incentive'",
+    "note": "Paper calls this a government vehicle purchase incentive; the author scenario files implement it through 'Manufacturer Vehicle Subsidy', which lowers MSRP through a 1-year SMOOTH (see notes.md)."
+   }
+  },
+  "purchase_subsidy_start_hev": {
+   "kind": "constant",
+   "source_name": "Manufacturer Vehicle Subsidy START[HYBRID]",
+   "units": "year",
+   "label": "Vehicle purchase incentive start year (HEV)",
+   "role": "decision",
+   "provenance": {
+    "status": "model_file",
+    "where": "source/files/AFV Model.mdl; Table 1 (p. 268) and author scenario files scenario1-4low.cin",
+    "note": ""
+   }
+  },
+  "purchase_subsidy_duration_hev": {
+   "kind": "constant",
+   "source_name": "Manufacturer Vehicle Subsidy DURATION[HYBRID]",
+   "units": "year",
+   "label": "Vehicle purchase incentive duration (HEV)",
+   "role": "decision",
+   "provenance": {
+    "status": "model_file",
+    "where": "source/files/AFV Model.mdl; Table 1 (p. 268) and author scenario files scenario1-4low.cin 'for 5 years'",
+    "note": ""
+   }
+  },
+  "marketing_spending_bev": {
+   "kind": "constant",
+   "source_name": "marketing spending[ELECTRIC]",
+   "units": "million/year",
+   "label": "Marketing spending (BEV)",
+   "role": "decision",
+   "provenance": {
+    "status": "model_file",
+    "where": "source/files/AFV Model.mdl; Table 1 (p. 268) and author scenario files scenario1-4low.cin, row 'Marketing spending'",
+    "note": ""
+   }
+  },
+  "marketing_start_bev": {
+   "kind": "constant",
+   "source_name": "marketing spending START[ELECTRIC]",
+   "units": "year",
+   "label": "Marketing spending start year (BEV)",
+   "role": "decision",
+   "provenance": {
+    "status": "model_file",
+    "where": "source/files/AFV Model.mdl; Table 1 (p. 268) and author scenario files scenario1-4low.cin; Sect. 3.1 'introduce ... in year five'",
+    "note": ""
+   }
+  },
+  "marketing_duration_bev": {
+   "kind": "constant",
+   "source_name": "marketing spending DURATION[ELECTRIC]",
+   "units": "year",
+   "label": "Marketing spending duration (BEV)",
+   "role": "decision",
+   "provenance": {
+    "status": "model_file",
+    "where": "source/files/AFV Model.mdl; Table 1 (p. 268) and author scenario files scenario1-4low.cin 'for 5 years'",
+    "note": ""
+   }
+  },
+  "purchase_subsidy_bev": {
+   "kind": "constant",
+   "source_name": "Manufacturer Vehicle Subsidy[ELECTRIC]",
+   "units": "dollar/vehicle",
+   "label": "Vehicle purchase incentive (BEV)",
+   "role": "decision",
+   "provenance": {
+    "status": "model_file",
+    "where": "source/files/AFV Model.mdl; Table 1 (p. 268) and author scenario files scenario1-4low.cin, row 'Vehicle Purchase Incentive'",
+    "note": "Paper calls this a government vehicle purchase incentive; the author scenario files implement it through 'Manufacturer Vehicle Subsidy', which lowers MSRP through a 1-year SMOOTH (see notes.md)."
+   }
+  },
+  "purchase_subsidy_start_bev": {
+   "kind": "constant",
+   "source_name": "Manufacturer Vehicle Subsidy START[ELECTRIC]",
+   "units": "year",
+   "label": "Vehicle purchase incentive start year (BEV)",
+   "role": "decision",
+   "provenance": {
+    "status": "model_file",
+    "where": "source/files/AFV Model.mdl; Table 1 (p. 268) and author scenario files scenario1-4low.cin",
+    "note": ""
+   }
+  },
+  "purchase_subsidy_duration_bev": {
+   "kind": "constant",
+   "source_name": "Manufacturer Vehicle Subsidy DURATION[ELECTRIC]",
+   "units": "year",
+   "label": "Vehicle purchase incentive duration (BEV)",
+   "role": "decision",
+   "provenance": {
+    "status": "model_file",
+    "where": "source/files/AFV Model.mdl; Table 1 (p. 268) and author scenario files scenario1-4low.cin 'for 5 years'",
+    "note": ""
+   }
+  },
+  "extra_stations_plug": {
+   "kind": "constant",
+   "source_name": "extra stations[PLUG]",
+   "units": "station/year",
+   "label": "Charging Infrastructure Development",
+   "role": "decision",
+   "provenance": {
+    "status": "model_file",
+    "where": "source/files/AFV Model.mdl; Table 1 (p. 268) and author scenario files scenario1-4low.cin, row 'Charging Infrastructure Development'; Fig. 9 y-axis",
+    "note": ""
+   }
+  },
+  "extra_stations_start_plug": {
+   "kind": "constant",
+   "source_name": "extra stations START[PLUG]",
+   "units": "year",
+   "label": "Charging infrastructure program start year",
+   "role": "decision",
+   "provenance": {
+    "status": "model_file",
+    "where": "source/files/AFV Model.mdl; Table 1 (p. 268) and author scenario files scenario1-4low.cin",
+    "note": ""
+   }
+  },
+  "extra_stations_duration_plug": {
+   "kind": "constant",
+   "source_name": "extra stations DURATION[PLUG]",
+   "units": "year",
+   "label": "Charging infrastructure program duration",
+   "role": "decision",
+   "provenance": {
+    "status": "model_file",
+    "where": "source/files/AFV Model.mdl; Table 1 (p. 268) and author scenario files scenario1-4low.cin 'for 5 years'",
+    "note": ""
+   }
+  },
+  "station_incentive_plug": {
+   "kind": "constant",
+   "source_name": "stations incentives[PLUG]",
+   "units": "dollar/(year*station)",
+   "label": "Government subsidy per charging station",
+   "role": "decision",
+   "provenance": {
+    "status": "model_file",
+    "where": "source/files/AFV Model.mdl; scenario1-4low.cin (set to 0 in all paper scenarios)",
+    "note": "Not mentioned in the paper; set to 0 by every author scenario file."
+   }
+  },
+  "station_incentive_start_plug": {
+   "kind": "constant",
+   "source_name": "stations incentives START[PLUG]",
+   "units": "year",
+   "label": "Charging station subsidy start year",
+   "role": "decision",
+   "provenance": {
+    "status": "model_file",
+    "where": "source/files/AFV Model.mdl; scenario1-4low.cin",
+    "note": ""
+   }
+  },
+  "station_incentive_duration_plug": {
+   "kind": "constant",
+   "source_name": "stations incentives DURATION[PLUG]",
+   "units": "year",
+   "label": "Charging station subsidy duration",
+   "role": "decision",
+   "provenance": {
+    "status": "model_file",
+    "where": "source/files/AFV Model.mdl; scenario1-4low.cin",
+    "note": ""
+   }
+  },
+  "home_charging_potential": {
+   "kind": "constant",
+   "source_name": "Home Refuel Fraction ir[ELECTRIC,ELECTRICITY]",
+   "units": "dmnl",
+   "label": "Electric Home Charging Potential",
+   "role": "decision",
+   "provenance": {
+    "status": "model_file",
+    "where": "source/files/AFV Model.mdl; Sect. 3.5 and Fig. 9 x-axis (p. 272-273)",
+    "note": "Mapping inferred from the paper's definition ('fraction of the normal distance travelled that a BEV driver can charge at home for') and the file comments. Builder r1: remapped from the constant 'Home Refuel Fraction r[ELECTRICITY]' to the element it alone determines, 'Home Refuel Fraction ir[ELECTRIC,ELECTRICITY]' = Relative Home Reful Fraction if[ELECTRICITY,ELECTRIC] (=1) * Home Refuel Fraction r[ELECTRICITY] * Fuel Usage Matrix ir[ELECTRIC,ELECTRICITY] (=1). The file writes 'Home Refuel Fraction r[Fuels] = 0' (integer literal); through the toolkit/PySD a fractional override of that subscripted constant was truncated to 0 (0.2, 0.38, 0.6 all ran as 0; 1.0 ran as 1). The aux element accepts fractional values and is numerically identical for every value in [0,1]. File default 0 = 'switched off in Scenarios 1-4'."
+   }
+  },
+  "government_incentive_bev": {
+   "kind": "constant",
+   "source_name": "Incentive Value j[ELECTRIC]",
+   "units": "dollar/vehicle",
+   "label": "Government incentive for vehicles (BEV)",
+   "role": "decision",
+   "provenance": {
+    "status": "model_file",
+    "where": "source/files/AFV Model.mdl",
+    "note": "Present in the author file (reduces effective price directly) but not used by any paper scenario; kept as an available policy handle. Value 0 in all experiments."
+   }
+  },
+  "hev_introduction_date": {
+   "kind": "constant",
+   "source_name": "HYBRID Introduction Date",
+   "units": "year",
+   "label": "HEV introduction date",
+   "role": "exogenous",
+   "provenance": {
+    "status": "model_file",
+    "where": "source/files/AFV Model.mdl; Sect. 3 ('introduce the HEV platform into the market in year five'); scenario .cin files",
+    "note": "100 (= never within the 30-year horizon) when HEVs are absent from a scenario."
+   }
+  },
+  "bev_introduction_date": {
+   "kind": "constant",
+   "source_name": "ELECTRIC Introduction Date",
+   "units": "year",
+   "label": "BEV introduction date",
+   "role": "exogenous",
+   "provenance": {
+    "status": "model_file",
+    "where": "source/files/AFV Model.mdl; Sect. 3.2 ('introduce the BEV platform in year five'); scenario .cin files",
+    "note": "100 (= never within the 30-year horizon) when BEVs are absent from a scenario."
+   }
+  },
+  "ghg_factor_electricity": {
+   "kind": "constant",
+   "source_name": "\"GHG Emissions Factor - ELECTRICITY\"",
+   "units": "tonne_CO2e/GGE",
+   "label": "GHG emissions factor of electricity (grid vs. renewables)",
+   "role": "exogenous",
+   "provenance": {
+    "status": "model_file",
+    "where": "source/files/AFV Model.mdl; Sect. 3.6 and Fig. 11 ('Grid' vs 'Renewables'); scenario3greenlow.cin, scenario4greenlow.cin",
+    "note": "File value 0.023 t/GGE (US grid); 0 in the 'Renewables' scenario files."
+   }
+  },
+  "gasoline_price_change": {
+   "kind": "constant",
+   "source_name": "Total Simulation Price Change Rate GASOLINE",
+   "units": "dmnl",
+   "label": "Total change in gasoline price over the simulation",
+   "role": "exogenous",
+   "provenance": {
+    "status": "model_file",
+    "where": "source/files/AFV Model.mdl; Sect. 4 (oil price uncertainty discussed, not simulated)",
+    "note": "0 in the file and in all paper scenarios."
+   }
+  },
+  "electricity_price_change": {
+   "kind": "constant",
+   "source_name": "Total Simulation Price Change Rate ELECTRICITY",
+   "units": "dmnl",
+   "label": "Total change in electricity price over the simulation",
+   "role": "exogenous",
+   "provenance": {
+    "status": "model_file",
+    "where": "source/files/AFV Model.mdl",
+    "note": "0 in the file and in all paper scenarios."
+   }
+  },
+  "carbon_price": {
+   "kind": "constant",
+   "source_name": "Current Carbon Price",
+   "units": "dollar/tonne_CO2e",
+   "label": "Carbon price",
+   "role": "exogenous",
+   "provenance": {
+    "status": "model_file",
+    "where": "source/files/AFV Model.mdl; Sect. 4 (carbon pricing discussed, not simulated)",
+    "note": "0 in the file and in all paper scenarios."
+   }
+  },
+  "market_growth_rate": {
+   "kind": "constant",
+   "source_name": "Market Growth Rate",
+   "units": "dmnl",
+   "label": "Growth rate of auto sales",
+   "role": "exogenous",
+   "provenance": {
+    "status": "model_file",
+    "where": "source/files/AFV Model.mdl; Sect. 2.3 and Sect. 3 ('holding total vehicle ownership constant')",
+    "note": "0 in the file, consistent with the paper's constant total fleet."
+   }
+  },
+  "sensitivity_effect_alpha": {
+   "kind": "constant",
+   "source_name": "Sensitivity Effect Alpha",
+   "units": "dmnl",
+   "label": "Sensitivity of the effect of utilization on desired infrastructure (alpha_f)",
+   "role": "exogenous",
+   "provenance": {
+    "status": "model_file",
+    "where": "source/files/AFV Model.mdl; scenario1-4low.cin (identical in all six author scenario files; differs from the .mdl default); Sect. 2.5",
+    "note": ""
+   }
+  },
+  "target_utilization_plug": {
+   "kind": "constant",
+   "source_name": "Target Utilization f[PLUG]",
+   "units": "dmnl",
+   "label": "Target utilisation of charging stations (u*_f)",
+   "role": "exogenous",
+   "provenance": {
+    "status": "model_file",
+    "where": "source/files/AFV Model.mdl; scenario1-4low.cin (identical in all six author scenario files; differs from the .mdl default); Sect. 2.5-2.6",
+    "note": ""
+   }
+  },
+  "buffer_miles_parameter": {
+   "kind": "constant",
+   "source_name": "Buffer miles per Distance to Stations parameter",
+   "units": "mile/vehicle",
+   "label": "Buffer scaling parameter (alpha in b_j = alpha*sqrt(r_j))",
+   "role": "exogenous",
+   "provenance": {
+    "status": "model_file",
+    "where": "source/files/AFV Model.mdl; scenario1-4low.cin (identical in all six author scenario files; differs from the .mdl default); Sect. 2.6",
+    "note": ""
+   }
+  },
+  "clustering_factor": {
+   "kind": "constant",
+   "source_name": "Clustering factor",
+   "units": "dmnl",
+   "label": "Station clustering factor",
+   "role": "exogenous",
+   "provenance": {
+    "status": "model_file",
+    "where": "source/files/AFV Model.mdl; scenario1-4low.cin (identical in all six author scenario files; differs from the .mdl default)",
+    "note": "Not mentioned in the paper."
+   }
+  },
+  "marketing_effectiveness": {
+   "kind": "constant",
+   "source_name": "Marketing Effectiveness",
+   "units": "dmnl/million",
+   "label": "Marketing effectiveness",
+   "role": "exogenous",
+   "provenance": {
+    "status": "model_file",
+    "where": "source/files/AFV Model.mdl; scenario1-4low.cin (identical in all six author scenario files; differs from the .mdl default); Sect. 2.2 (socialisation effect of marketing)",
+    "note": ""
+   }
+  },
+  "marketing_fraction_of_revenue": {
+   "kind": "constant",
+   "source_name": "Marketing Fraction of Revenue",
+   "units": "dmnl",
+   "label": "Regular marketing as fraction of OEM revenue",
+   "role": "exogenous",
+   "provenance": {
+    "status": "model_file",
+    "where": "source/files/AFV Model.mdl; scenario1-4low.cin (identical in all six author scenario files; differs from the .mdl default)",
+    "note": "Not mentioned in the paper."
+   }
+  },
+  "initial_experience_recharging": {
+   "kind": "constant",
+   "source_name": "Initial Expereince with Recharging",
+   "units": "vehicle",
+   "label": "Initial experience with recharging technology",
+   "role": "exogenous",
+   "provenance": {
+    "status": "model_file",
+    "where": "source/files/AFV Model.mdl; scenario1-4low.cin (identical in all six author scenario files; differs from the .mdl default)",
+    "note": "Author spelling 'Expereince' retained in source_name."
+   }
+  },
+  "learning_rate_recharging": {
+   "kind": "constant",
+   "source_name": "Learning Rate Recharging Rate",
+   "units": "dmnl",
+   "label": "Learning rate of recharging rate",
+   "role": "exogenous",
+   "provenance": {
+    "status": "model_file",
+    "where": "source/files/AFV Model.mdl; scenario1-4low.cin (identical in all six author scenario files; differs from the .mdl default)",
+    "note": ""
+   }
+  },
+  "target_profitability_plug": {
+   "kind": "constant",
+   "source_name": "Target Profitability f[PLUG]",
+   "units": "dmnl",
+   "label": "Target profitability of charging stations",
+   "role": "exogenous",
+   "provenance": {
+    "status": "model_file",
+    "where": "source/files/AFV Model.mdl; scenario1-4low.cin (identical in all six author scenario files; differs from the .mdl default); Sect. 2.5",
+    "note": ""
+   }
+  },
+  "initial_electric_dispensing_rate": {
+   "kind": "constant",
+   "source_name": "Initial ELECTRIC Dispensing Rate",
+   "units": "GGE/hour",
+   "label": "Initial recharging rate (pump capacity k_j for BEV)",
+   "role": "exogenous",
+   "provenance": {
+    "status": "model_file",
+    "where": "source/files/AFV Model.mdl; scenario1-4low.cin (identical in all six author scenario files; differs from the .mdl default); Sect. 2.6",
+    "note": ""
+   }
+  },
+  "fixed_cost_plug_station": {
+   "kind": "constant",
+   "source_name": "Infrastructure Fixed Costs Amortized over 20 years f[PLUG]",
+   "units": "dollar/(year*station)",
+   "label": "Yearly fixed cost of a charging station",
+   "role": "exogenous",
+   "provenance": {
+    "status": "model_file",
+    "where": "source/files/AFV Model.mdl; scenario1-4low.cin (identical in all six author scenario files; differs from the .mdl default)",
+    "note": ""
+   }
+  },
+  "sales_pct_gas": {
+   "kind": "aux",
+   "source_name": "Vehicle Sales Percent i[CONVENTIONAL]",
+   "units": "percent",
+   "label": "New Vehicle Sales, GAS (%)",
+   "role": "performance",
+   "provenance": {
+    "status": "model_file",
+    "where": "source/files/AFV Model.mdl; Figs. 5a-8a",
+    "note": ""
+   }
+  },
+  "fleet_pct_gas": {
+   "kind": "aux",
+   "source_name": "Installed Base Percent i[CONVENTIONAL]",
+   "units": "percent",
+   "label": "Vehicle Fleet, GAS (%)",
+   "role": "performance",
+   "provenance": {
+    "status": "model_file",
+    "where": "source/files/AFV Model.mdl; Figs. 5b-8b; Fig. 9 z-axis (BEV)",
+    "note": ""
+   }
+  },
+  "consideration_gas": {
+   "kind": "aux",
+   "source_name": "Average Familiarity i[CONVENTIONAL]",
+   "units": "dmnl",
+   "label": "Consideration, GAS",
+   "role": "performance",
+   "provenance": {
+    "status": "model_file",
+    "where": "source/files/AFV Model.mdl; Figs. 5c-8c; Eq. (3)",
+    "note": "Mapped to the file's population-average familiarity (Vensim 'consideration' is named 'familiarity' in the file). Identification inferred from the panel title and unit (dmnl)."
+   }
+  },
+  "sales_pct_hev": {
+   "kind": "aux",
+   "source_name": "Vehicle Sales Percent i[HYBRID]",
+   "units": "percent",
+   "label": "New Vehicle Sales, HEV (%)",
+   "role": "performance",
+   "provenance": {
+    "status": "model_file",
+    "where": "source/files/AFV Model.mdl; Figs. 5a-8a",
+    "note": ""
+   }
+  },
+  "fleet_pct_hev": {
+   "kind": "aux",
+   "source_name": "Installed Base Percent i[HYBRID]",
+   "units": "percent",
+   "label": "Vehicle Fleet, HEV (%)",
+   "role": "performance",
+   "provenance": {
+    "status": "model_file",
+    "where": "source/files/AFV Model.mdl; Figs. 5b-8b; Fig. 9 z-axis (BEV)",
+    "note": ""
+   }
+  },
+  "consideration_hev": {
+   "kind": "aux",
+   "source_name": "Average Familiarity i[HYBRID]",
+   "units": "dmnl",
+   "label": "Consideration, HEV",
+   "role": "performance",
+   "provenance": {
+    "status": "model_file",
+    "where": "source/files/AFV Model.mdl; Figs. 5c-8c; Eq. (3)",
+    "note": "Mapped to the file's population-average familiarity (Vensim 'consideration' is named 'familiarity' in the file). Identification inferred from the panel title and unit (dmnl)."
+   }
+  },
+  "sales_pct_bev": {
+   "kind": "aux",
+   "source_name": "Vehicle Sales Percent i[ELECTRIC]",
+   "units": "percent",
+   "label": "New Vehicle Sales, BEV (%)",
+   "role": "performance",
+   "provenance": {
+    "status": "model_file",
+    "where": "source/files/AFV Model.mdl; Figs. 5a-8a",
+    "note": ""
+   }
+  },
+  "fleet_pct_bev": {
+   "kind": "aux",
+   "source_name": "Installed Base Percent i[ELECTRIC]",
+   "units": "percent",
+   "label": "Vehicle Fleet, BEV (%)",
+   "role": "performance",
+   "provenance": {
+    "status": "model_file",
+    "where": "source/files/AFV Model.mdl; Figs. 5b-8b; Fig. 9 z-axis (BEV)",
+    "note": ""
+   }
+  },
+  "consideration_bev": {
+   "kind": "aux",
+   "source_name": "Average Familiarity i[ELECTRIC]",
+   "units": "dmnl",
+   "label": "Consideration, BEV",
+   "role": "performance",
+   "provenance": {
+    "status": "model_file",
+    "where": "source/files/AFV Model.mdl; Figs. 5c-8c; Eq. (3)",
+    "note": "Mapped to the file's population-average familiarity (Vensim 'consideration' is named 'familiarity' in the file). Identification inferred from the panel title and unit (dmnl)."
+   }
+  },
+  "stations_gas": {
+   "kind": "stock",
+   "source_name": "Available Infrastructure f[GASPUMP]",
+   "units": "station",
+   "label": "Refueling Stations, GAS",
+   "role": "performance",
+   "provenance": {
+    "status": "model_file",
+    "where": "source/files/AFV Model.mdl; Figs. 5d-8d; Eq. (9) I_f",
+    "note": ""
+   }
+  },
+  "stations_plug": {
+   "kind": "stock",
+   "source_name": "Available Infrastructure f[PLUG]",
+   "units": "station",
+   "label": "Refueling Stations, BEV (recharging stations)",
+   "role": "performance",
+   "provenance": {
+    "status": "model_file",
+    "where": "source/files/AFV Model.mdl; Figs. 6d-8d; Eq. (9) I_f",
+    "note": ""
+   }
+  },
+  "fleet_average_fe": {
+   "kind": "aux",
+   "source_name": "Average Fleet FE",
+   "units": "mile/GGE",
+   "label": "Fleet-Average Fuel Economy",
+   "role": "performance",
+   "provenance": {
+    "status": "model_file",
+    "where": "source/files/AFV Model.mdl; Fig. 10 (miles/gallon gasoline equivalent)",
+    "note": ""
+   }
+  },
+  "ghg_emissions": {
+   "kind": "aux",
+   "source_name": "Total Annual CO2 Emissions",
+   "units": "tonne_CO2e/year",
+   "label": "Greenhouse Gas Emissions",
+   "role": "performance",
+   "provenance": {
+    "status": "model_file",
+    "where": "source/files/AFV Model.mdl; Fig. 11 (tonnes CO2/year)",
+    "note": ""
+   }
+  },
+  "station_profit_plug": {
+   "kind": "aux",
+   "source_name": "Station Profit f[PLUG]",
+   "units": "dollar/(station*year)",
+   "label": "Charging station profit",
+   "role": "performance",
+   "provenance": {
+    "status": "model_file",
+    "where": "source/files/AFV Model.mdl; Sect. 3.3-3.4 text ('stations becoming profitable in year 15')",
+    "note": ""
+   }
+  },
+  "vehicles_0_4_gas": {
+   "kind": "stock",
+   "source_name": "Vehicles 0 to 4 years i[CONVENTIONAL]",
+   "units": "vehicle",
+   "label": "Installed base A_jv, vintage 0-4 years, GAS",
+   "role": "endogenous",
+   "provenance": {
+    "status": "model_file",
+    "where": "source/files/AFV Model.mdl; Sect. 2.3, Eq. (4) (four age cohorts)",
+    "note": ""
+   }
+  },
+  "vehicles_5_8_gas": {
+   "kind": "stock",
+   "source_name": "Vehicles 5 to 8 years i[CONVENTIONAL]",
+   "units": "vehicle",
+   "label": "Installed base A_jv, vintage 5-8 years, GAS",
+   "role": "endogenous",
+   "provenance": {
+    "status": "model_file",
+    "where": "source/files/AFV Model.mdl; Sect. 2.3, Eq. (4) (four age cohorts)",
+    "note": ""
+   }
+  },
+  "vehicles_9_12_gas": {
+   "kind": "stock",
+   "source_name": "Vehicles 9 to 12 years i[CONVENTIONAL]",
+   "units": "vehicle",
+   "label": "Installed base A_jv, vintage 9-12 years, GAS",
+   "role": "endogenous",
+   "provenance": {
+    "status": "model_file",
+    "where": "source/files/AFV Model.mdl; Sect. 2.3, Eq. (4) (four age cohorts)",
+    "note": ""
+   }
+  },
+  "vehicles_13p_gas": {
+   "kind": "stock",
+   "source_name": "\"Vehicles 13+ years i\"[CONVENTIONAL]",
+   "units": "vehicle",
+   "label": "Installed base A_jv, vintage 13p years, GAS",
+   "role": "endogenous",
+   "provenance": {
+    "status": "model_file",
+    "where": "source/files/AFV Model.mdl; Sect. 2.3, Eq. (4) (four age cohorts)",
+    "note": ""
+   }
+  },
+  "vehicles_0_4_hev": {
+   "kind": "stock",
+   "source_name": "Vehicles 0 to 4 years i[HYBRID]",
+   "units": "vehicle",
+   "label": "Installed base A_jv, vintage 0-4 years, HEV",
+   "role": "endogenous",
+   "provenance": {
+    "status": "model_file",
+    "where": "source/files/AFV Model.mdl; Sect. 2.3, Eq. (4) (four age cohorts)",
+    "note": ""
+   }
+  },
+  "vehicles_5_8_hev": {
+   "kind": "stock",
+   "source_name": "Vehicles 5 to 8 years i[HYBRID]",
+   "units": "vehicle",
+   "label": "Installed base A_jv, vintage 5-8 years, HEV",
+   "role": "endogenous",
+   "provenance": {
+    "status": "model_file",
+    "where": "source/files/AFV Model.mdl; Sect. 2.3, Eq. (4) (four age cohorts)",
+    "note": ""
+   }
+  },
+  "vehicles_9_12_hev": {
+   "kind": "stock",
+   "source_name": "Vehicles 9 to 12 years i[HYBRID]",
+   "units": "vehicle",
+   "label": "Installed base A_jv, vintage 9-12 years, HEV",
+   "role": "endogenous",
+   "provenance": {
+    "status": "model_file",
+    "where": "source/files/AFV Model.mdl; Sect. 2.3, Eq. (4) (four age cohorts)",
+    "note": ""
+   }
+  },
+  "vehicles_13p_hev": {
+   "kind": "stock",
+   "source_name": "\"Vehicles 13+ years i\"[HYBRID]",
+   "units": "vehicle",
+   "label": "Installed base A_jv, vintage 13p years, HEV",
+   "role": "endogenous",
+   "provenance": {
+    "status": "model_file",
+    "where": "source/files/AFV Model.mdl; Sect. 2.3, Eq. (4) (four age cohorts)",
+    "note": ""
+   }
+  },
+  "vehicles_0_4_bev": {
+   "kind": "stock",
+   "source_name": "Vehicles 0 to 4 years i[ELECTRIC]",
+   "units": "vehicle",
+   "label": "Installed base A_jv, vintage 0-4 years, BEV",
+   "role": "endogenous",
+   "provenance": {
+    "status": "model_file",
+    "where": "source/files/AFV Model.mdl; Sect. 2.3, Eq. (4) (four age cohorts)",
+    "note": ""
+   }
+  },
+  "vehicles_5_8_bev": {
+   "kind": "stock",
+   "source_name": "Vehicles 5 to 8 years i[ELECTRIC]",
+   "units": "vehicle",
+   "label": "Installed base A_jv, vintage 5-8 years, BEV",
+   "role": "endogenous",
+   "provenance": {
+    "status": "model_file",
+    "where": "source/files/AFV Model.mdl; Sect. 2.3, Eq. (4) (four age cohorts)",
+    "note": ""
+   }
+  },
+  "vehicles_9_12_bev": {
+   "kind": "stock",
+   "source_name": "Vehicles 9 to 12 years i[ELECTRIC]",
+   "units": "vehicle",
+   "label": "Installed base A_jv, vintage 9-12 years, BEV",
+   "role": "endogenous",
+   "provenance": {
+    "status": "model_file",
+    "where": "source/files/AFV Model.mdl; Sect. 2.3, Eq. (4) (four age cohorts)",
+    "note": ""
+   }
+  },
+  "vehicles_13p_bev": {
+   "kind": "stock",
+   "source_name": "\"Vehicles 13+ years i\"[ELECTRIC]",
+   "units": "vehicle",
+   "label": "Installed base A_jv, vintage 13p years, BEV",
+   "role": "endogenous",
+   "provenance": {
+    "status": "model_file",
+    "where": "source/files/AFV Model.mdl; Sect. 2.3, Eq. (4) (four age cohorts)",
+    "note": ""
+   }
+  },
+  "fleet_gas": {
+   "kind": "aux",
+   "source_name": "Installed Base i[CONVENTIONAL]",
+   "units": "vehicle",
+   "label": "Installed base A_j (GAS)",
+   "role": "endogenous",
+   "provenance": {
+    "status": "model_file",
+    "where": "source/files/AFV Model.mdl; Sect. 2.3 (A_j = sum_v A_jv); Fig. 3 'Vehicle Fleet'",
+    "note": ""
+   }
+  },
+  "sales_gas": {
+   "kind": "aux",
+   "source_name": "Vehicle Sales i[CONVENTIONAL]",
+   "units": "vehicle/year",
+   "label": "New vehicle sales s_j (GAS)",
+   "role": "endogenous",
+   "provenance": {
+    "status": "model_file",
+    "where": "source/files/AFV Model.mdl; Sect. 2.3; Fig. 3 'New Vehicle Sales'",
+    "note": ""
+   }
+  },
+  "retirements_gas": {
+   "kind": "aux",
+   "source_name": "Vehicle Discards i[CONVENTIONAL]",
+   "units": "vehicle/year",
+   "label": "Vehicle retirements (GAS)",
+   "role": "endogenous",
+   "provenance": {
+    "status": "model_file",
+    "where": "source/files/AFV Model.mdl; Eq. (4); Fig. 3 'Vehicle Retirements'",
+    "note": ""
+   }
+  },
+  "utility_gas": {
+   "kind": "aux",
+   "source_name": "Utility j[CONVENTIONAL]",
+   "units": "dmnl",
+   "label": "Vehicle utility u_j (GAS)",
+   "role": "endogenous",
+   "provenance": {
+    "status": "model_file",
+    "where": "source/files/AFV Model.mdl; Eq. (2); Fig. 3 'Vehicle Utility'",
+    "note": ""
+   }
+  },
+  "fleet_hev": {
+   "kind": "aux",
+   "source_name": "Installed Base i[HYBRID]",
+   "units": "vehicle",
+   "label": "Installed base A_j (HEV)",
+   "role": "endogenous",
+   "provenance": {
+    "status": "model_file",
+    "where": "source/files/AFV Model.mdl; Sect. 2.3 (A_j = sum_v A_jv); Fig. 3 'Vehicle Fleet'",
+    "note": ""
+   }
+  },
+  "sales_hev": {
+   "kind": "aux",
+   "source_name": "Vehicle Sales i[HYBRID]",
+   "units": "vehicle/year",
+   "label": "New vehicle sales s_j (HEV)",
+   "role": "endogenous",
+   "provenance": {
+    "status": "model_file",
+    "where": "source/files/AFV Model.mdl; Sect. 2.3; Fig. 3 'New Vehicle Sales'",
+    "note": ""
+   }
+  },
+  "retirements_hev": {
+   "kind": "aux",
+   "source_name": "Vehicle Discards i[HYBRID]",
+   "units": "vehicle/year",
+   "label": "Vehicle retirements (HEV)",
+   "role": "endogenous",
+   "provenance": {
+    "status": "model_file",
+    "where": "source/files/AFV Model.mdl; Eq. (4); Fig. 3 'Vehicle Retirements'",
+    "note": ""
+   }
+  },
+  "utility_hev": {
+   "kind": "aux",
+   "source_name": "Utility j[HYBRID]",
+   "units": "dmnl",
+   "label": "Vehicle utility u_j (HEV)",
+   "role": "endogenous",
+   "provenance": {
+    "status": "model_file",
+    "where": "source/files/AFV Model.mdl; Eq. (2); Fig. 3 'Vehicle Utility'",
+    "note": ""
+   }
+  },
+  "fleet_bev": {
+   "kind": "aux",
+   "source_name": "Installed Base i[ELECTRIC]",
+   "units": "vehicle",
+   "label": "Installed base A_j (BEV)",
+   "role": "endogenous",
+   "provenance": {
+    "status": "model_file",
+    "where": "source/files/AFV Model.mdl; Sect. 2.3 (A_j = sum_v A_jv); Fig. 3 'Vehicle Fleet'",
+    "note": ""
+   }
+  },
+  "sales_bev": {
+   "kind": "aux",
+   "source_name": "Vehicle Sales i[ELECTRIC]",
+   "units": "vehicle/year",
+   "label": "New vehicle sales s_j (BEV)",
+   "role": "endogenous",
+   "provenance": {
+    "status": "model_file",
+    "where": "source/files/AFV Model.mdl; Sect. 2.3; Fig. 3 'New Vehicle Sales'",
+    "note": ""
+   }
+  },
+  "retirements_bev": {
+   "kind": "aux",
+   "source_name": "Vehicle Discards i[ELECTRIC]",
+   "units": "vehicle/year",
+   "label": "Vehicle retirements (BEV)",
+   "role": "endogenous",
+   "provenance": {
+    "status": "model_file",
+    "where": "source/files/AFV Model.mdl; Eq. (4); Fig. 3 'Vehicle Retirements'",
+    "note": ""
+   }
+  },
+  "utility_bev": {
+   "kind": "aux",
+   "source_name": "Utility j[ELECTRIC]",
+   "units": "dmnl",
+   "label": "Vehicle utility u_j (BEV)",
+   "role": "endogenous",
+   "provenance": {
+    "status": "model_file",
+    "where": "source/files/AFV Model.mdl; Eq. (2); Fig. 3 'Vehicle Utility'",
+    "note": ""
+   }
+  },
+  "total_fleet": {
+   "kind": "aux",
+   "source_name": "Total Installed Base",
+   "units": "vehicle",
+   "label": "Total installed base",
+   "role": "endogenous",
+   "provenance": {
+    "status": "model_file",
+    "where": "source/files/AFV Model.mdl; Sect. 3 (total vehicle ownership held constant)",
+    "note": ""
+   }
+  },
+  "sales_share_bev": {
+   "kind": "aux",
+   "source_name": "Vehicle Sales Share i[ELECTRIC]",
+   "units": "dmnl",
+   "label": "Vehicle Market Share (BEV)",
+   "role": "endogenous",
+   "provenance": {
+    "status": "model_file",
+    "where": "source/files/AFV Model.mdl; Eq. (1); Fig. 3 'Vehicle Market Share'",
+    "note": ""
+   }
+  },
+  "experience_battery_bev": {
+   "kind": "stock",
+   "source_name": "\"Cumulative Experience - BATTERY i\"[ELECTRIC]",
+   "units": "GGE",
+   "label": "Production experience E_jh, battery subsystem (BEV)",
+   "role": "endogenous",
+   "provenance": {
+    "status": "model_file",
+    "where": "source/files/AFV Model.mdl; Eqs. (5)-(6); Fig. 3 'Automotive Capabilities'",
+    "note": ""
+   }
+  },
+  "experience_battery_hev": {
+   "kind": "stock",
+   "source_name": "\"Cumulative Experience - BATTERY i\"[HYBRID]",
+   "units": "GGE",
+   "label": "Production experience E_jh, battery subsystem (HEV)",
+   "role": "endogenous",
+   "provenance": {
+    "status": "model_file",
+    "where": "source/files/AFV Model.mdl; Eqs. (5)-(6)",
+    "note": ""
+   }
+  },
+  "utility_of_driving_bev": {
+   "kind": "aux",
+   "source_name": "U7 j[ELECTRIC]",
+   "units": "dmnl",
+   "label": "Utility of Driving (refuelling-cost utility component beta_f*f_j, BEV)",
+   "role": "endogenous",
+   "provenance": {
+    "status": "model_file",
+    "where": "source/files/AFV Model.mdl; Eq. (2) term beta_f f_j and Eq. (10); Figs. 3-4 'Utility of Driving'",
+    "note": ""
+   }
+  },
+  "refuelling_cost_bev": {
+   "kind": "aux",
+   "source_name": "Fuel Search Cost j[ELECTRIC]",
+   "units": "cents/mile",
+   "label": "Total per-mile refuelling cost f_j (BEV)",
+   "role": "endogenous",
+   "provenance": {
+    "status": "model_file",
+    "where": "source/files/AFV Model.mdl; Eq. (10)",
+    "note": ""
+   }
+  },
+  "fuel_demand_bev": {
+   "kind": "aux",
+   "source_name": "Demand for Infrastructure f[PLUG]",
+   "units": "station",
+   "label": "Fuel Demand (charging demand expressed in stations)",
+   "role": "endogenous",
+   "provenance": {
+    "status": "model_file",
+    "where": "source/files/AFV Model.mdl; Figs. 3-4 'Fuel Demand'",
+    "note": ""
+   }
+  },
+  "vmt_bev": {
+   "kind": "aux",
+   "source_name": "VMT i[ELECTRIC]",
+   "units": "mile/(vehicle*year)",
+   "label": "Trip Frequency and Length (public miles per BEV)",
+   "role": "endogenous",
+   "provenance": {
+    "status": "model_file",
+    "where": "source/files/AFV Model.mdl; Figs. 3-4 'Trip Frequency and Length'",
+    "note": "In the file VMT per vehicle is a constant (12000 mi/yr) scaled by home charging; it does not respond to Utility of Driving as Figs. 3-4 draw (see notes.md)."
+   }
+  },
+  "stations_under_construction_plug": {
+   "kind": "stock",
+   "source_name": "Infrastructure in Construction f[PLUG]",
+   "units": "station",
+   "label": "Fuel Stations Under Construction I^c_f (charging)",
+   "role": "endogenous",
+   "provenance": {
+    "status": "model_file",
+    "where": "source/files/AFV Model.mdl; Eq. (7); Fig. 4",
+    "note": ""
+   }
+  },
+  "station_order_rate_plug": {
+   "kind": "flow",
+   "source_name": "Infrastructure Order Rate f[PLUG]",
+   "units": "station/year",
+   "label": "Station Order Rate (charging)",
+   "role": "endogenous",
+   "provenance": {
+    "status": "model_file",
+    "where": "source/files/AFV Model.mdl; Eq. (7); Fig. 4",
+    "note": ""
+   }
+  },
+  "station_acquisition_rate_plug": {
+   "kind": "flow",
+   "source_name": "Infrastructure Aquisition Rate f[PLUG]",
+   "units": "station/year",
+   "label": "Station Acquisition Rate (charging)",
+   "role": "endogenous",
+   "provenance": {
+    "status": "model_file",
+    "where": "source/files/AFV Model.mdl; Eq. (9) I^c_f/tau^c_f; Fig. 4",
+    "note": ""
+   }
+  },
+  "station_exits_plug": {
+   "kind": "flow",
+   "source_name": "Infrastructure Exits f[PLUG]",
+   "units": "station/year",
+   "label": "Station Exits (charging)",
+   "role": "endogenous",
+   "provenance": {
+    "status": "model_file",
+    "where": "source/files/AFV Model.mdl; Eq. (9) I_f/tau^s_f; Fig. 4",
+    "note": ""
+   }
+  },
+  "exogenous_stations_plug": {
+   "kind": "flow",
+   "source_name": "Exogenous Infrastructure f[PLUG]",
+   "units": "station/year",
+   "label": "Exogenous station construction f^extra_f (charging)",
+   "role": "endogenous",
+   "provenance": {
+    "status": "model_file",
+    "where": "source/files/AFV Model.mdl; Eq. (9)",
+    "note": ""
+   }
+  },
+  "desired_capacity_expansion_plug": {
+   "kind": "aux",
+   "source_name": "Desired Infrastructure Aquisition Rate f[PLUG]",
+   "units": "station/year",
+   "label": "Desired Capacity Expansion f*_f (charging)",
+   "role": "endogenous",
+   "provenance": {
+    "status": "model_file",
+    "where": "source/files/AFV Model.mdl; Eq. (8); Fig. 4",
+    "note": ""
+   }
+  },
+  "station_profit_margin_plug": {
+   "kind": "aux",
+   "source_name": "Recent Station Profit Margin f[PLUG]",
+   "units": "dmnl",
+   "label": "Station Profits (perceived, normalised; charging)",
+   "role": "endogenous",
+   "provenance": {
+    "status": "model_file",
+    "where": "source/files/AFV Model.mdl; Sect. 2.5 beta_p = f(Pi_f); Fig. 4",
+    "note": ""
+   }
+  },
+  "station_utilization_plug": {
+   "kind": "aux",
+   "source_name": "Infrastructure Utilization f[PLUG]",
+   "units": "dmnl",
+   "label": "Station Utilization u_f (charging)",
+   "role": "endogenous",
+   "provenance": {
+    "status": "model_file",
+    "where": "source/files/AFV Model.mdl; Sect. 2.5-2.6; Fig. 4",
+    "note": ""
+   }
+  },
+  "refuelling_capacity_plug": {
+   "kind": "aux",
+   "source_name": "Pumps by Fuel r[ELECTRICITY]",
+   "units": "pump",
+   "label": "Refueling Capacity (charging pumps)",
+   "role": "endogenous",
+   "provenance": {
+    "status": "model_file",
+    "where": "source/files/AFV Model.mdl; Fig. 4",
+    "note": ""
+   }
+  },
+  "queueing_bev": {
+   "kind": "aux",
+   "source_name": "Wait Cost i[ELECTRIC]",
+   "units": "dollar/vehicle",
+   "label": "Queueing (cost of waiting, p_tau*tau_wait; BEV)",
+   "role": "endogenous",
+   "provenance": {
+    "status": "model_file",
+    "where": "source/files/AFV Model.mdl; Sect. 2.6 tau_wait; Fig. 4",
+    "note": ""
+   }
+  },
+  "avg_distance_plug": {
+   "kind": "aux",
+   "source_name": "Average Distance to Station f[PLUG]",
+   "units": "mile/vehicle",
+   "label": "Average Distance to Station r^d_j (charging)",
+   "role": "endogenous",
+   "provenance": {
+    "status": "model_file",
+    "where": "source/files/AFV Model.mdl; Sect. 2.6; Fig. 4",
+    "note": ""
+   }
+  },
+  "search_cost_bev": {
+   "kind": "aux",
+   "source_name": "Search Cost i[ELECTRIC]",
+   "units": "dollar/vehicle",
+   "label": "Fuel Search Time (cost, p_tau*tau_search; BEV)",
+   "role": "endogenous",
+   "provenance": {
+    "status": "model_file",
+    "where": "source/files/AFV Model.mdl; Sect. 2.6; Fig. 4",
+    "note": ""
+   }
+  },
+  "fuel_buffer_bev": {
+   "kind": "stock",
+   "source_name": "Fuel Buffer i[ELECTRIC]",
+   "units": "mile/vehicle",
+   "label": "Desired Fuel Buffer b_j (BEV)",
+   "role": "endogenous",
+   "provenance": {
+    "status": "model_file",
+    "where": "source/files/AFV Model.mdl; Sect. 2.6; Fig. 4",
+    "note": ""
+   }
+  },
+  "oof_probability_bev": {
+   "kind": "aux",
+   "source_name": "Probability OOF i[ELECTRIC]",
+   "units": "dmnl",
+   "label": "Out of Fuel Risk (probability; BEV)",
+   "role": "endogenous",
+   "provenance": {
+    "status": "model_file",
+    "where": "source/files/AFV Model.mdl; Sect. 2.6 tau_oof; Fig. 4",
+    "note": ""
+   }
+  },
+  "refuel_frequency_bev": {
+   "kind": "aux",
+   "source_name": "Number of Refuels per Year i[ELECTRIC]",
+   "units": "1/year",
+   "label": "Refuel Frequency (BEV)",
+   "role": "endogenous",
+   "provenance": {
+    "status": "model_file",
+    "where": "source/files/AFV Model.mdl; Fig. 4",
+    "note": ""
+   }
+  },
+  "cumulative_ghg": {
+   "kind": "stock",
+   "source_name": "Total Cumulative CO2 Emissions",
+   "units": "tonne_CO2e",
+   "label": "Cumulative GHG emissions",
+   "role": "endogenous",
+   "provenance": {
+    "status": "model_file",
+    "where": "source/files/AFV Model.mdl; Sect. 3.6 (environmental sector)",
+    "note": ""
+   }
+  }
+ },
+ "causal_links": [
+  {
+   "from": "consideration_bev",
+   "to": "sales_share_bev",
+   "sign": "+",
+   "where": "Fig. 3 (p. 264)"
+  },
+  {
+   "from": "sales_share_bev",
+   "to": "sales_bev",
+   "sign": "+",
+   "where": "Fig. 3 (p. 264)"
+  },
+  {
+   "from": "sales_bev",
+   "to": "fleet_bev",
+   "sign": "+",
+   "where": "Fig. 3 (p. 264)",
+   "note": "inflow to Vehicle Fleet"
+  },
+  {
+   "from": "fleet_bev",
+   "to": "consideration_bev",
+   "sign": "+",
+   "where": "Fig. 3 (p. 264)",
+   "note": "drawn with delay mark"
+  },
+  {
+   "from": "fleet_bev",
+   "to": "retirements_bev",
+   "sign": "+",
+   "where": "Fig. 3 (p. 264)"
+  },
+  {
+   "from": "retirements_bev",
+   "to": "sales_bev",
+   "sign": "+",
+   "where": "Fig. 3 (p. 264)",
+   "note": "replacement demand; arrow from Vehicle Retirements back to New Vehicle Sales"
+  },
+  {
+   "from": "sales_bev",
+   "to": "experience_battery_bev",
+   "sign": "+",
+   "where": "Fig. 3 (p. 264)",
+   "note": "New Vehicle Sales -> Automotive Capabilities, delay mark"
+  },
+  {
+   "from": "experience_battery_bev",
+   "to": "utility_bev",
+   "sign": "+",
+   "where": "Fig. 3 (p. 264)",
+   "note": "Automotive Capabilities -> Vehicle Utility"
+  },
+  {
+   "from": "utility_bev",
+   "to": "sales_share_bev",
+   "sign": "+",
+   "where": "Fig. 3 (p. 264)"
+  },
+  {
+   "from": "utility_of_driving_bev",
+   "to": "utility_bev",
+   "sign": "+",
+   "where": "Fig. 3 (p. 264)"
+  },
+  {
+   "from": "utility_of_driving_bev",
+   "to": "vmt_bev",
+   "sign": "+",
+   "where": "Fig. 3 (p. 264)",
+   "note": "Utility of Driving -> Trip Frequency and Length"
+  },
+  {
+   "from": "vmt_bev",
+   "to": "fuel_demand_bev",
+   "sign": "+",
+   "where": "Fig. 3 (p. 264)"
+  },
+  {
+   "from": "fleet_bev",
+   "to": "fuel_demand_bev",
+   "sign": "+",
+   "where": "Fig. 3 (p. 264)"
+  },
+  {
+   "from": "fuel_demand_bev",
+   "to": "stations_plug",
+   "sign": "+",
+   "where": "Fig. 3 (p. 264)",
+   "note": "Fuel Demand -> Refueling Infrastructure, delay mark"
+  },
+  {
+   "from": "stations_plug",
+   "to": "utility_of_driving_bev",
+   "sign": "+",
+   "where": "Fig. 3 (p. 264)",
+   "note": "Refueling Infrastructure -> Utility of Driving"
+  },
+  {
+   "from": "fuel_demand_bev",
+   "to": "ghg_emissions",
+   "sign": "+",
+   "where": "Fig. 3 (p. 264)",
+   "note": "Fuel Demand -> Environmental Impact"
+  },
+  {
+   "from": "ghg_factor_electricity",
+   "to": "ghg_emissions",
+   "sign": "+",
+   "where": "Fig. 3 (p. 264)",
+   "note": "Carbon Intensity of Fuel -> Environmental Impact"
+  },
+  {
+   "from": "desired_capacity_expansion_plug",
+   "to": "station_order_rate_plug",
+   "sign": "+",
+   "where": "Fig. 4 (p. 267)"
+  },
+  {
+   "from": "station_order_rate_plug",
+   "to": "stations_under_construction_plug",
+   "sign": "+",
+   "where": "Fig. 4 (p. 267)",
+   "note": "inflow"
+  },
+  {
+   "from": "stations_under_construction_plug",
+   "to": "station_acquisition_rate_plug",
+   "sign": "+",
+   "where": "Fig. 4 (p. 267)",
+   "note": "outflow of under-construction stock"
+  },
+  {
+   "from": "station_acquisition_rate_plug",
+   "to": "stations_plug",
+   "sign": "+",
+   "where": "Fig. 4 (p. 267)",
+   "note": "inflow to Fuel Stations in Use"
+  },
+  {
+   "from": "stations_plug",
+   "to": "station_exits_plug",
+   "sign": "+",
+   "where": "Fig. 4 (p. 267)",
+   "note": "outflow (implied by stock management structure)"
+  },
+  {
+   "from": "station_profit_margin_plug",
+   "to": "desired_capacity_expansion_plug",
+   "sign": "+",
+   "where": "Fig. 4 (p. 267)",
+   "note": "drawn with delay mark"
+  },
+  {
+   "from": "station_utilization_plug",
+   "to": "station_profit_margin_plug",
+   "sign": "+",
+   "where": "Fig. 4 (p. 267)"
+  },
+  {
+   "from": "stations_plug",
+   "to": "refuelling_capacity_plug",
+   "sign": "+",
+   "where": "Fig. 4 (p. 267)"
+  },
+  {
+   "from": "refuelling_capacity_plug",
+   "to": "station_utilization_plug",
+   "sign": "-",
+   "where": "Fig. 4 (p. 267)"
+  },
+  {
+   "from": "fuel_demand_bev",
+   "to": "station_utilization_plug",
+   "sign": "+",
+   "where": "Fig. 4 (p. 267)"
+  },
+  {
+   "from": "station_utilization_plug",
+   "to": "queueing_bev",
+   "sign": "+",
+   "where": "Fig. 4 (p. 267)"
+  },
+  {
+   "from": "queueing_bev",
+   "to": "utility_of_driving_bev",
+   "sign": "-",
+   "where": "Fig. 4 (p. 267)"
+  },
+  {
+   "from": "stations_plug",
+   "to": "avg_distance_plug",
+   "sign": "-",
+   "where": "Fig. 4 (p. 267)"
+  },
+  {
+   "from": "avg_distance_plug",
+   "to": "search_cost_bev",
+   "sign": "+",
+   "where": "Fig. 4 (p. 267)"
+  },
+  {
+   "from": "search_cost_bev",
+   "to": "utility_of_driving_bev",
+   "sign": "-",
+   "where": "Fig. 4 (p. 267)"
+  },
+  {
+   "from": "avg_distance_plug",
+   "to": "fuel_buffer_bev",
+   "sign": "+",
+   "where": "Fig. 4 (p. 267)"
+  },
+  {
+   "from": "fuel_buffer_bev",
+   "to": "oof_probability_bev",
+   "sign": "-",
+   "where": "Fig. 4 (p. 267)"
+  },
+  {
+   "from": "oof_probability_bev",
+   "to": "utility_of_driving_bev",
+   "sign": "-",
+   "where": "Fig. 4 (p. 267)"
+  },
+  {
+   "from": "fuel_buffer_bev",
+   "to": "refuel_frequency_bev",
+   "sign": "+",
+   "where": "Fig. 4 (p. 267)"
+  },
+  {
+   "from": "refuel_frequency_bev",
+   "to": "utility_of_driving_bev",
+   "sign": "-",
+   "where": "Fig. 4 (p. 267)"
+  },
+  {
+   "from": "refuel_frequency_bev",
+   "to": "queueing_bev",
+   "sign": "+",
+   "where": "Fig. 4 (p. 267)"
+  }
+ ],
+ "loops": [
+  {
+   "name": "R1 Social Exposure",
+   "type": "R",
+   "path": [
+    "consideration_bev",
+    "sales_share_bev",
+    "sales_bev",
+    "fleet_bev"
+   ],
+   "where": "Fig. 3 (p. 264)"
+  },
+  {
+   "name": "R2 Learning-by-Doing; R&D; Marketing",
+   "type": "R",
+   "path": [
+    "sales_share_bev",
+    "sales_bev",
+    "experience_battery_bev",
+    "utility_bev"
+   ],
+   "where": "Fig. 3 (p. 264)"
+  },
+  {
+   "name": "R3 Refueling Infrastructure Chicken-and-Egg (Fig. 3)",
+   "type": "R",
+   "path": [
+    "utility_of_driving_bev",
+    "vmt_bev",
+    "fuel_demand_bev",
+    "stations_plug"
+   ],
+   "where": "Fig. 3 (p. 264)"
+  },
+  {
+   "name": "R3 Chicken-and-Egg (Fig. 4)",
+   "type": "R",
+   "path": [
+    "stations_plug",
+    "avg_distance_plug",
+    "search_cost_bev",
+    "utility_of_driving_bev",
+    "vmt_bev",
+    "fuel_demand_bev",
+    "station_utilization_plug",
+    "station_profit_margin_plug",
+    "desired_capacity_expansion_plug",
+    "station_order_rate_plug",
+    "stations_under_construction_plug",
+    "station_acquisition_rate_plug"
+   ],
+   "where": "Fig. 4 (p. 267)"
+  },
+  {
+   "name": "B2 Demand Response",
+   "type": "B",
+   "path": [
+    "station_utilization_plug",
+    "queueing_bev",
+    "utility_of_driving_bev",
+    "vmt_bev",
+    "fuel_demand_bev"
+   ],
+   "where": "Fig. 4 (p. 267)"
+  },
+  {
+   "name": "B3 Out of Fuel Risk",
+   "type": "B",
+   "path": [
+    "stations_plug",
+    "avg_distance_plug",
+    "fuel_buffer_bev",
+    "oof_probability_bev",
+    "utility_of_driving_bev",
+    "vmt_bev",
+    "fuel_demand_bev",
+    "station_utilization_plug",
+    "station_profit_margin_plug",
+    "desired_capacity_expansion_plug",
+    "station_order_rate_plug",
+    "stations_under_construction_plug",
+    "station_acquisition_rate_plug"
+   ],
+   "where": "Fig. 4 (p. 267)",
+   "note": "Closed through the R3 infrastructure chain; Fig. 4 labels only the buffer->risk->utility segment."
+  },
+  {
+   "name": "R4 Topping Off",
+   "type": "R",
+   "path": [
+    "stations_plug",
+    "avg_distance_plug",
+    "fuel_buffer_bev",
+    "refuel_frequency_bev",
+    "utility_of_driving_bev",
+    "vmt_bev",
+    "fuel_demand_bev",
+    "station_utilization_plug",
+    "station_profit_margin_plug",
+    "desired_capacity_expansion_plug",
+    "station_order_rate_plug",
+    "stations_under_construction_plug",
+    "station_acquisition_rate_plug"
+   ],
+   "where": "Fig. 4 (p. 267)",
+   "note": "Closed through the R3 infrastructure chain; Fig. 4 labels only the buffer->refuel frequency->utility segment."
+  }
+ ],
+ "conserved": [
+  {
+   "name": "total_vehicle_fleet",
+   "stocks": [
+    "vehicles_0_4_gas",
+    "vehicles_5_8_gas",
+    "vehicles_9_12_gas",
+    "vehicles_13p_gas",
+    "vehicles_0_4_hev",
+    "vehicles_5_8_hev",
+    "vehicles_9_12_hev",
+    "vehicles_13p_hev",
+    "vehicles_0_4_bev",
+    "vehicles_5_8_bev",
+    "vehicles_9_12_bev",
+    "vehicles_13p_bev"
+   ],
+   "note": "Sect. 3: total vehicle ownership held constant (Market Growth Rate = 0; sales replace all retirements). Conserved only while market_growth_rate = 0."
+  }
+ ],
+ "assumptions": [
+  {
+   "id": "A1",
+   "variable": "_time",
+   "class": "unstated_setting",
+   "text": "Time settings taken from the author model file: INITIAL TIME 0, FINAL TIME 30, TIME STEP 0.03125 year, SAVEPER = TIME STEP; integration Euler.",
+   "basis": "Paper states years 0-30 in Figs. 5-11 but no step or method; .mdl control section; .mdl settings line '15:0,...' is consistent with Vensim's default Euler; PySD integrates with Euler."
+  },
+  {
+   "id": "A2",
+   "variable": "home_charging_potential",
+   "class": "name_mapping",
+   "text": "Fig. 9 'Electric Home Charging Potential' corresponds to the file constant 'Home Refuel Fraction r[ELECTRICITY]'; the handle is mapped to 'Home Refuel Fraction ir[ELECTRIC,ELECTRICITY]', which equals that constant exactly (multipliers are 1), because the toolkit truncated fractional overrides of the integer-valued subscripted constant.",
+   "basis": "Paper definition (Sect. 3.5) matches the file comment; no other home-charging parameter exists. Builder r1: AFV Model.mdl lines 56-66 (r is used only in ir; Relative Home Reful Fraction if = 1; Fuel Usage Matrix ir[ELECTRIC,ELECTRICITY] = 1); test run fig9_hc060_st10k gives VMT i[ELECTRIC] = 12000*(1-0.6) = 4800 with the new mapping vs 12000 with the old."
+  },
+  {
+   "id": "A3",
+   "variable": "consideration_hev",
+   "class": "name_mapping",
+   "text": "Figs. 5c-8c 'Consideration' mapped to 'Average Familiarity i' (population average over owners of all platforms).",
+   "basis": "Paper uses 'consideration'/'willingness-to-consider'; the file names the same co-flow 'familiarity'."
+  },
+  {
+   "id": "A4",
+   "variable": "_experiments",
+   "class": "scenario_definition",
+   "text": "Paper experiments are defined by the authors' .cin scenario files, which also set 11 calibration parameters (9 of them differ from the .mdl defaults); all .cin entries are included as overrides in every experiment.",
+   "basis": "Sect. 2: 'supplementary files needed to replicate the analysis'; read-cin output."
+  },
+  {
+   "id": "A5",
+   "variable": "_experiments",
+   "class": "scenario_definition",
+   "text": "Fig. 9 grid experiments use the scenario4low.cin settings with only home_charging_potential and extra_stations_plug varied, at the file's 30-year horizon.",
+   "basis": "Sect. 3.5: 'Other settings are identical to those in Scenario 4'; the paper does not say how long the runs behind the 'long run equilibrium' were."
+  }
+ ]
+}

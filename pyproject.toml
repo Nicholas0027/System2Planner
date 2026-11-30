@@ -1,0 +1,41 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "system2planner"
+version = "0.1.0"
+description = "Turn system dynamics papers into verified model servers that planning agents can use"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE"]
+keywords = ["system dynamics", "transportation planning", "LLM agents", "MCP", "reproducibility"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: MacOS",
+    "Operating System :: POSIX :: Linux",
+    "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering",
+]
+dependencies = [
+    "fastmcp>=2.10",
+    "pymupdf>=1.24",
+    "numpy>=1.26",
+    "pysd>=3.14",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+
+[project.scripts]
+system2planner = "system2planner.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/Nicholas0027/System2Planner"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/system2planner"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

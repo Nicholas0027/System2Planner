@@ -1,0 +1,84 @@
+{
+ "paper": {
+  "key": "keith2020",
+  "citation": "Keith, D.R., Struben, J.J.R., Naumov, S. (2020). The diffusion of alternative fuel vehicles: A generalised model and future research agenda. Journal of Simulation 14(4), 260-277.",
+  "doi": "10.1080/17477778.2019.1708219"
+ },
+ "generated": "2026-11-29T03:55:17+00:00",
+ "rounds": 1,
+ "verdict": "accept",
+ "statement": "The model is the authors' own Vensim file, run unedited through PySD. It uses the authors' six scenario files, which match Table 1 (with the \"-20k\" typo read as +20k). It reproduces every reported time series of Figs. 5-8, 10 and 11 within raster-reading precision on both the development and holdout splits, as well as all directional and ordering claims of Sects. 3.2-3.6. Over long horizons it reproduces the Fig. 9 tipping points A* (about 0.38 at 10k) and B*. Fig. 9 cells are read at year 30, which is not equilibrium, and at exactly full home charging (hc = 1) the authors' equations make public charging irrelevant, contrary to the paper's figure and text. Planners should treat hc above about 0.9 as outside the validated range.",
+ "structure_passed": true,
+ "numerical_passed": true,
+ "behavior": {
+  "dev": {
+   "passed": 6,
+   "targets": 6
+  },
+  "holdout": {
+   "passed": 3,
+   "targets": 3
+  }
+ },
+ "policy": {
+  "dev": {
+   "passed": 34,
+   "targets": 35
+  },
+  "holdout": {
+   "passed": 21,
+   "targets": 21
+  }
+ },
+ "provenance_counts": {
+  "model_file": 106
+ },
+ "assumptions": [
+  {
+   "id": "A1",
+   "variable": "_time",
+   "class": "unstated_setting",
+   "text": "Time settings taken from the author model file: INITIAL TIME 0, FINAL TIME 30, TIME STEP 0.03125 year, SAVEPER = TIME STEP; integration Euler.",
+   "basis": "Paper states years 0-30 in Figs. 5-11 but no step or method; .mdl control section; .mdl settings line '15:0,...' is consistent with Vensim's default Euler; PySD integrates with Euler."
+  },
+  {
+   "id": "A2",
+   "variable": "home_charging_potential",
+   "class": "name_mapping",
+   "text": "Fig. 9 'Electric Home Charging Potential' corresponds to the file constant 'Home Refuel Fraction r[ELECTRICITY]'; the handle is mapped to 'Home Refuel Fraction ir[ELECTRIC,ELECTRICITY]', which equals that constant exactly (multipliers are 1), because the toolkit truncated fractional overrides of the integer-valued subscripted constant.",
+   "basis": "Paper definition (Sect. 3.5) matches the file comment; no other home-charging parameter exists. Builder r1: AFV Model.mdl lines 56-66 (r is used only in ir; Relative Home Reful Fraction if = 1; Fuel Usage Matrix ir[ELECTRIC,ELECTRICITY] = 1); test run fig9_hc060_st10k gives VMT i[ELECTRIC] = 12000*(1-0.6) = 4800 with the new mapping vs 12000 with the old."
+  },
+  {
+   "id": "A3",
+   "variable": "consideration_hev",
+   "class": "name_mapping",
+   "text": "Figs. 5c-8c 'Consideration' mapped to 'Average Familiarity i' (population average over owners of all platforms).",
+   "basis": "Paper uses 'consideration'/'willingness-to-consider'; the file names the same co-flow 'familiarity'."
+  },
+  {
+   "id": "A4",
+   "variable": "_experiments",
+   "class": "scenario_definition",
+   "text": "Paper experiments are defined by the authors' .cin scenario files, which also set 11 calibration parameters (9 of them differ from the .mdl defaults); all .cin entries are included as overrides in every experiment.",
+   "basis": "Sect. 2: 'supplementary files needed to replicate the analysis'; read-cin output."
+  },
+  {
+   "id": "A5",
+   "variable": "_experiments",
+   "class": "scenario_definition",
+   "text": "Fig. 9 grid experiments use the scenario4low.cin settings with only home_charging_potential and extra_stations_plug varied, at the file's 30-year horizon.",
+   "basis": "Sect. 3.5: 'Other settings are identical to those in Scenario 4'; the paper does not say how long the runs behind the 'long run equilibrium' were."
+  }
+ ],
+ "open_structure_issues": [],
+ "unreproduced_targets": [
+  {
+   "id": "fig9_hc100_10k_vs_0k",
+   "split": "dev",
+   "level": 4,
+   "where": "Fig. 9 / Sect. 3.5 (\"ineffectiveness of home charging ... when infrastructure rollout is limited\"); white area at 0k for all home charging levels",
+   "variable": "fleet_pct_bev",
+   "experiment": "fig9_hc100_st10k"
+  }
+ ]
+}

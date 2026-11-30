@@ -1,0 +1,846 @@
+{
+ "paper": {
+  "key": "hou2023",
+  "citation": "Hou, X., Lv, T., Xu, J., Deng, X., Liu, F., Lam, J.S.L. (2023). Electrification transition and carbon emission reduction of urban passenger transportation systems - A case study of Shenzhen, China. Sustainable Cities and Society 93, 104511.",
+  "doi": "10.1016/j.scs.2023.104511"
+ },
+ "generated": "2026-11-29T02:17:36+00:00",
+ "rounds": 2,
+ "verdict": "accept",
+ "statement": "The specification is a faithful transcription of the paper's Appendix B: every equation and table the auditor checked on pp.16-19 matches, and no stated value was altered; the paper's missing values (initial stocks, fuel-car mileage, taxi kWh/km, the bus-trips-per-new-resident table) are registered estimates. It reproduces the paper's 1995-2018 CO2 totals, contributions and 2014 peak, the 2015 mode shares and the DD/TP/AR/IP CO2 effects, but post-2020 total CO2 runs 3-6% low, the bus share is too high in 2003-2009 and after 2020, and PTPD effects are far smaller than reported; these gaps trace to inconsistencies inside the paper (population tables vs Fig. 3a, fuel-car growth table vs post-2020 CO2, PTPD mechanism, unreachable Table A.1 values) and to the unprinted bus-trips table, not to transcription errors.",
+ "structure_passed": true,
+ "numerical_passed": true,
+ "behavior": {
+  "dev": {
+   "passed": 21,
+   "targets": 34
+  },
+  "holdout": {
+   "passed": 4,
+   "targets": 9
+  }
+ },
+ "policy": {
+  "dev": {
+   "passed": 35,
+   "targets": 70
+  },
+  "holdout": {
+   "passed": 37,
+   "targets": 59
+  }
+ },
+ "provenance_counts": {
+  "stated": 164,
+  "assumed": 12,
+  "inferred": 16
+ },
+ "assumptions": [
+  {
+   "id": "A_share_rate_of_buses",
+   "variable": "share_rate_of_buses",
+   "class": "inferred_definition",
+   "text": "Bus share rate = mode annual passenger volume / Total passenger volume of urban passenger transportation system.",
+   "basis": "Section 4.1 reports share rates of the five modes of Total passenger volume (Eq. 3 denominator); no equation printed. Denominator choice (all five modes) is an inference."
+  },
+  {
+   "id": "A_share_rate_of_rail_transits",
+   "variable": "share_rate_of_rail_transits",
+   "class": "inferred_definition",
+   "text": "Rail transit share rate = mode annual passenger volume / Total passenger volume of urban passenger transportation system.",
+   "basis": "Section 4.1 reports share rates of the five modes of Total passenger volume (Eq. 3 denominator); no equation printed. Denominator choice (all five modes) is an inference."
+  },
+  {
+   "id": "A_share_rate_of_taxis",
+   "variable": "share_rate_of_taxis",
+   "class": "inferred_definition",
+   "text": "Taxi share rate = mode annual passenger volume / Total passenger volume of urban passenger transportation system.",
+   "basis": "Section 4.1 reports share rates of the five modes of Total passenger volume (Eq. 3 denominator); no equation printed. Denominator choice (all five modes) is an inference."
+  },
+  {
+   "id": "A_share_rate_of_fuel_private_cars",
+   "variable": "share_rate_of_fuel_private_cars",
+   "class": "inferred_definition",
+   "text": "Fuel private car share rate = mode annual passenger volume / Total passenger volume of urban passenger transportation system.",
+   "basis": "Section 4.1 reports share rates of the five modes of Total passenger volume (Eq. 3 denominator); no equation printed. Denominator choice (all five modes) is an inference."
+  },
+  {
+   "id": "A_share_rate_of_electric_private_cars",
+   "variable": "share_rate_of_electric_private_cars",
+   "class": "inferred_definition",
+   "text": "Electric private car share rate = mode annual passenger volume / Total passenger volume of urban passenger transportation system.",
+   "basis": "Section 4.1 reports share rates of the five modes of Total passenger volume (Eq. 3 denominator); no equation printed. Denominator choice (all five modes) is an inference."
+  },
+  {
+   "id": "A_public_transport_share_rate",
+   "variable": "public_transport_share_rate",
+   "class": "inferred_definition",
+   "text": "Public transport share = (bus + rail + taxi passenger volume) / total passenger volume.",
+   "basis": "Sec. 3.2.2.2: 'Public transport travel includes buses, rail transits, and taxis'."
+  },
+  {
+   "id": "A_substitution_rate_of_travel_mode",
+   "variable": "substitution_rate_of_travel_mode",
+   "class": "inferred_definition",
+   "text": "Substitution rate of travel mode = public transport passenger volume / private car passenger volume.",
+   "basis": "Section 4.2.1 defines it verbally; public transport = bus+rail+taxi (Sec. 3.2.2.2), private car = fuel + electric private cars."
+  },
+  {
+   "id": "A_co2_contribution_of_fuel_private_cars",
+   "variable": "co2_contribution_of_fuel_private_cars",
+   "class": "inferred_definition",
+   "text": "CO2 emissions contribution of fuel private cars = mode CO2 emissions / Total CO2 emissions.",
+   "basis": "Section 4.3.1 reports contribution percentages per mode; no equation printed."
+  },
+  {
+   "id": "A_co2_contribution_of_electric_private_cars",
+   "variable": "co2_contribution_of_electric_private_cars",
+   "class": "inferred_definition",
+   "text": "CO2 emissions contribution of electric private cars = mode CO2 emissions / Total CO2 emissions.",
+   "basis": "Section 4.3.1 reports contribution percentages per mode; no equation printed."
+  },
+  {
+   "id": "A_co2_contribution_of_buses",
+   "variable": "co2_contribution_of_buses",
+   "class": "inferred_definition",
+   "text": "CO2 emissions contribution of buses = mode CO2 emissions / Total CO2 emissions.",
+   "basis": "Section 4.3.1 reports contribution percentages per mode; no equation printed."
+  },
+  {
+   "id": "A_co2_contribution_of_rail_transits",
+   "variable": "co2_contribution_of_rail_transits",
+   "class": "inferred_definition",
+   "text": "CO2 emissions contribution of rail transits = mode CO2 emissions / Total CO2 emissions.",
+   "basis": "Section 4.3.1 reports contribution percentages per mode; no equation printed."
+  },
+  {
+   "id": "A_co2_contribution_of_taxis",
+   "variable": "co2_contribution_of_taxis",
+   "class": "inferred_definition",
+   "text": "CO2 emissions contribution of taxis = mode CO2 emissions / Total CO2 emissions.",
+   "basis": "Section 4.3.1 reports contribution percentages per mode; no equation printed."
+  },
+  {
+   "id": "A_earnings_variation",
+   "variable": "earnings_variation",
+   "class": "name_resolution",
+   "text": "'Increment caused by routine travel' and 'Increment caused by substitution' in Earnings variation are read as 'Increment caused by routine bus travel' and 'Bus passenger increment caused by substitution'.",
+   "basis": "Fig. 6 shows these two shadow variables as the inputs of Earnings variation (p.7)."
+  },
+  {
+   "id": "A_time",
+   "variable": "_time",
+   "class": "software_default",
+   "text": "Euler integration with dt = 1 year (step stated; method not stated, Vensim default is Euler).",
+   "basis": "Sec. 3.2.2: 'operation range ... 1995 to 2035 with a time step of one year'; software Vensim PLE."
+  },
+  {
+   "id": "A_init_pop",
+   "variable": "initial_total_population",
+   "class": "missing_value",
+   "text": "initial_total_population = 6508760 persons (1995)",
+   "basis": "Anchored to Fig. 3a (p.5). Year-end permanent population bars read from a 500-dpi render (out/scripts/fig3a_bars.py): 6.97e6 (2000), 8.20e6 (2005), 10.31e6 (2010), 14.03e6 (2015), 17.62e6 (2020). The value is the 1995 population that gives 6.97e6 in 2000, the Fig. 3a year nearest the model start, under the printed birth, death and net-migration tables (App. B p.16). Population growth from these tables is linear in the initial value, so this is a closed-form solve. PAPER INCONSISTENCY: with the printed tables the model then reaches only 7.50e6 (2005), 8.19e6 (2010), 8.97e6 (2015) and 10.15e6 (2020), which is 58% of Fig. 3a by 2020. The printed rates give about 1.5-2.5%/yr net growth, while Fig. 3a implies 3-6%/yr, so no initial value matches Fig. 3a in more than one year. Sensitivity (bus-trips knots re-fitted each time, dev passes of 104): anchor 2000 gives 56, anchor 2010 (P0 8.19e6) gives 56-57, anchor 2020 (P0 11.30e6) gives 54-55. Larger anchors mainly lower the fitted trips per new resident. Round 1 used 6.28e6, a free fit to dev targets that gave 6.73e6 in 2000."
+  },
+  {
+   "id": "A_init_gdp",
+   "variable": "initial_gdp",
+   "class": "missing_value",
+   "text": "initial_gdp = 9705 yuan/person x initial_total_population = 6.31675e10 yuan",
+   "basis": "GDP0/Pop0 = 9705 yuan/person is the least-squares ratio against the Table A.1 simulated household disposable income (dev target tabA1_household_disposable_income; income = GDP per capita*0.260336+6518.62), search range 0.85-1.15 x log-mean. It passes 2011 and 2018. The printed GDP and population growth tables cannot reproduce the 2014-2015 dip in the paper's series, so at most 2-3 of the 10 points can pass for any ratio. GDP per capita depends only on this ratio, not on the population level, so round 2 keeps the ratio and rescales GDP0 with the re-anchored population. Cross-check: the 2011 GDP per capita (107k yuan) is of the order of the Fig. 3a Shenzhen GDP per capita (about 17,000 USD). Fig. 3a is in USD and the paper states no exchange rate, so it is not used as an anchor."
+  },
+  {
+   "id": "A_init_ev",
+   "variable": "initial_number_of_electric_private_cars",
+   "class": "missing_value",
+   "text": "initial_number_of_electric_private_cars = 0",
+   "basis": "0: Conventional growth of electric private cars is 0 up to 2011 (App. B p.16) and EV unit CO2 is only computed after 2012 (p.18), i.e. EVs are absent in 1995. Not fitted."
+  },
+  {
+   "id": "A_init_fuel",
+   "variable": "initial_number_of_fuel_private_cars",
+   "class": "missing_value",
+   "text": "initial_number_of_fuel_private_cars = 55439.8",
+   "basis": "Closed form from the dev targets txt411_base_fuel_1995 (15.02%) and txt411_base_bus_1995 (75.54%): in 1995 rail = EV = 0 and the taxi volume is fully stated (8255 taxis x 5358.87 = 4.424e+07, share 1 - 0.7554 - 0.1502 = 9.44%), so total volume = 4.686e+08 and fuel cars = 0.1502 x total / (2.3 x 12 x 23 x 2) = 55440. Corroborated by Fig. 15 (BP unit CO2 1.30 kg/person in 1995) and Sec. 4.3.1 (fuel cars 43% of CO2 in 1995)."
+  },
+  {
+   "id": "A_init_bus_pv",
+   "variable": "initial_annual_passenger_volume_of_buses",
+   "class": "missing_value",
+   "text": "initial_annual_passenger_volume_of_buses = 353993000.0",
+   "basis": "Closed form, same derivation as A_init_fuel: 0.7554 x 4.686e+08 = 3.54e+08 persons."
+  },
+  {
+   "id": "A_init_rail_pv",
+   "variable": "initial_annual_passenger_volume_of_rail_transits",
+   "class": "missing_value",
+   "text": "initial_annual_passenger_volume_of_rail_transits = 62500500",
+   "basis": "Closed form from dev target txt411_base_rail_2005 (3.78%). Both rail inflows are zero before 2005, because rail trips per person and the substitution rate are 0 up to 2004. So the stock equals its initial value in 2005, and rail0 = 0.0378/(1-0.0378) x (2005 volume of the other modes) = 6.250e+07. The value is recomputed in round 2 because the 2005 bus volume changed with the re-estimated bus-trips table and population. The reported rail volume is 0 until 2004 by the IF THEN ELSE of App. B p.17."
+  },
+  {
+   "id": "A_init_buses",
+   "variable": "initial_number_of_buses",
+   "class": "missing_value",
+   "text": "initial_number_of_buses = 375.422",
+   "basis": "Round-1 estimate kept (joint search, range 100-8000 vehicles). It sets the bus fleet (the 1995 value plus the printed historical variations), which drives waiting time and service level, bus electricity CO2 after 2017 (Fig. 12 bus contribution) and bus purchases after 2020. With it the fleet reaches 16,337 in 2017. Weakly identified: freed in the round-2 search it moves to the lower bound of 100 for at most +1 dev pass, so it was not re-estimated."
+  },
+  {
+   "id": "A_init_profits",
+   "variable": "initial_total_profits",
+   "class": "missing_value",
+   "text": "initial_total_profits = 416497000.0",
+   "basis": "Round-1 estimate kept (joint search, range 0-5e8 yuan; a bus operator's accumulated profit, of the order of the printed historical profit variations 3e6-1e8 yuan/year). WEAKLY IDENTIFIED: it acts only after 2020, through Maximum purchase quantity (bus purchases). Freed in the round-2 search, it moves to the 5e8 search bound for at most +1 dev pass, so it was not re-estimated. Post-2020 bus-fleet answers depend on it."
+  },
+  {
+   "id": "A_taxi_kwh",
+   "variable": "taxis_electricity_consumption_per_kilometer",
+   "class": "missing_value",
+   "text": "taxis_electricity_consumption_per_kilometer = 0.15",
+   "basis": "0.15 kWh/km: solved from the Fig. 12 taxi CO2 contribution after electrification (dev target fig12_base_contribution_taxi, ~1.2% in 2019-2027 and ~1.06% in 2029-2035) with the paper's total CO2 (Fig. 13): k = share x total / (90,000 km x taxis x grid coefficient) = 0.146 (2019), 0.156 (2025), 0.153 (2035). Not left to the joint search, which drifted to the 0.35 bound to compensate for the low 2035 CO2 (a structural misfit, see notes)."
+  },
+  {
+   "id": "A_fuel_mileage",
+   "variable": "fuel_private_cars_annual_mileage",
+   "class": "missing_value",
+   "text": "fuel_private_cars_annual_mileage = 24240.6",
+   "basis": "Estimated with the joint search (range 5,000-60,000 km). It is pinned mainly by the fuel-car CO2 contribution (43% in 1995, 91% in 2018) and the BP peak of 1243.87 x 10^4 t in 2014 (Fig. 13). Chosen 24241 km/vehicle; Fig. 7 (scrapping rate 0, 2014) independently implies ~24,000 km."
+  },
+  {
+   "id": "A_bus_trips",
+   "variable": "annual_number_of_bus_travel_per_person",
+   "class": "missing_value",
+   "text": "annual_number_of_bus_travel_per_person = lookup(annual_number_of_bus_travel_per_person_lookup, time) with points [[1995, 299.3], [2005, 498.1], [2015, 683.7], [2020, 430.2], [2035, 430.2]]",
+   "basis": "See A_bus_trips_table."
+  },
+  {
+   "id": "A_bus_trips_table",
+   "variable": "annual_number_of_bus_travel_per_person_lookup",
+   "class": "missing_value",
+   "text": "Estimated points [[1995, 299.3], [2005, 498.1], [2015, 683.7], [2020, 430.2], [2035, 430.2]] (trips per year per person of population increment). The table is held constant after 2020.",
+   "basis": "The paper prints no points. Fig. 6 draws the variable as a function of Time. PLAUSIBILITY CONSTRAINT, set before fitting (Auditor round 1, fix 1): the table is constant after 2020. Sec. 3.2.2 (p.7) says the parameters were calibrated against 1995-2020 data, so the paper carries no information on post-2020 bus-trip behaviour, and the neutral extrapolation is the last calibrated level. The free knots are 1995, 2005, 2015 and 2020 (range 50-1500 each). They were estimated by random local search (out/scripts/fit_r2.py, seeds 1-5) against all dev targets. Initial population (Fig. 3a anchor), GDP ratio, mileage, initial buses, initial profits and taxi kWh/km were held at their values. The initial rail volume was recomputed in closed form for each candidate. Result: 56 of 104 dev targets. Constraint alternatives, each re-fitted with knots only: flat after 2025: 56-57; five knots with every knot >= the pre-2025 minimum: 57 (its 2035 knot rises to about 700 and raises post-2025 bus CO2, which offsets the fuel-car CO2 deficit for the wrong reason); round-1 table with 2035 knot = 1: 59. The flat-after-2020 table therefore costs these dev targets: txt411_base_bus_2035 and fig9_base_2035_share_bus (model 0.085 vs 0.0707/0.071), fig9_dd_2035_share_bus, fig9_dd_2035_share_rail and txt411_base_rail_of_public_2035. It gains fig9_base_2035_share_rail and txt411_base_rail_2035. All knots lie in 299-684, inside the range of the round-1 pre-2025 knots. The values are trips per NEW resident: they exceed the model's average bus trips per resident (54-143) because the printed population growth is far below Fig. 3a (see A_init_pop), so the table also compensates for the missing population increment. Knots 1995 and 2005 trade off against each other: seeds found (299, 498) and (442, 416) with equal passes."
+  },
+  {
+   "id": "A_epi_survey_fit_unit",
+   "variable": "epi_survey_fit_unit",
+   "class": "ambiguity",
+   "text": "The survey regression for Awareness of green travel takes Environmental protection investment in 10^4 yuan.",
+   "basis": "Only reading under which Bus attraction stays a small fraction (0.01-0.07) as Table A.1's simulated taxi volumes imply; the yuan reading gives Bus attraction > 1 (see C_awareness_epi_unit)."
+  },
+  {
+   "id": "A_one_year",
+   "variable": "one_year",
+   "class": "numerical",
+   "text": "one_year = 1 year, used only to make the paper's annual-step convention (flows printed in stock units) dimensionally explicit.",
+   "basis": "Sec. 3.2.2: annual step; App. B rates printed in stock units (vehicle, person, Yuan) without /year."
+  },
+  {
+   "id": "A_travel_frequency_multiplier",
+   "variable": "private_car_travel_frequency_multiplier",
+   "class": "ambiguity",
+   "text": "private_car_travel_frequency_multiplier = 1 in the base run multiplies Travel frequency (12x23x2), fuel private car annual mileage (in Fuel private car CO2 emissions) and EV annual electricity consumption (in Electric private car CO2 emissions). DD and IP set it to 0.8.",
+   "basis": "Table 3 DD/IP: 'Travel frequency of private cars reduces by 20%'. The reading that the cut also reduces distance driven and electricity use is the round-1 ambiguity choice (C_dd_travel_frequency_mileage_r2, upheld by the Auditor). The multiplier replaces the hard-coded 0.8 x 24240.6 override so the scenario tracks the estimated mileage (Auditor fix 3). Base-run values are unchanged."
+  }
+ ],
+ "open_structure_issues": [],
+ "unreproduced_targets": [
+  {
+   "id": "tabA1_household_disposable_income",
+   "split": "dev",
+   "level": 3,
+   "where": "Table A.1 (p.15), Simulation column, household disposable income (yuan per person; header prints 'ten thousand yuan' but values are yuan, see notes)",
+   "variable": "household_disposable_income",
+   "experiment": "base"
+  },
+  {
+   "id": "fig7_scrap0_total_co2",
+   "split": "dev",
+   "level": 4,
+   "where": "Fig. 7 (p.8), purple 'Private car scrapping rate=0' curve",
+   "variable": "total_co2_emissions / 10000000",
+   "experiment": "extreme_scrap_0"
+  },
+  {
+   "id": "fig8_base_share_fuel",
+   "split": "dev",
+   "level": 3,
+   "where": "Fig. 8 (p.9), stacked bar segment 'fuel' (segment height)",
+   "variable": "share_rate_of_fuel_private_cars",
+   "experiment": "base"
+  },
+  {
+   "id": "fig8_base_share_bus",
+   "split": "dev",
+   "level": 3,
+   "where": "Fig. 8 (p.9), stacked bar segment 'bus' (segment height)",
+   "variable": "share_rate_of_buses",
+   "experiment": "base"
+  },
+  {
+   "id": "fig9_base_2035_share_fuel",
+   "split": "dev",
+   "level": 3,
+   "where": "Fig. 9 (p.9), BP 2035 bar, printed data label '18.0%' (fuel)",
+   "variable": "share_rate_of_fuel_private_cars",
+   "experiment": "base"
+  },
+  {
+   "id": "fig9_base_2035_share_ev",
+   "split": "dev",
+   "level": 3,
+   "where": "Fig. 9 (p.9), BP 2035 bar, printed data label '9.5%' (ev)",
+   "variable": "share_rate_of_electric_private_cars",
+   "experiment": "base"
+  },
+  {
+   "id": "fig9_base_2035_share_bus",
+   "split": "dev",
+   "level": 3,
+   "where": "Fig. 9 (p.9), BP 2035 bar, printed data label '7.1%' (bus)",
+   "variable": "share_rate_of_buses",
+   "experiment": "base"
+  },
+  {
+   "id": "fig9_ptpd_2015_share_fuel",
+   "split": "dev",
+   "level": 4,
+   "where": "Fig. 9 (p.9), PTPD 2015 bar, printed data label '46.2%' (fuel)",
+   "variable": "share_rate_of_fuel_private_cars",
+   "experiment": "ptpd"
+  },
+  {
+   "id": "fig9_ptpd_2015_share_rail",
+   "split": "dev",
+   "level": 4,
+   "where": "Fig. 9 (p.9), PTPD 2015 bar, printed data label '29.3%' (rail)",
+   "variable": "share_rate_of_rail_transits",
+   "experiment": "ptpd"
+  },
+  {
+   "id": "fig9_ptpd_2015_share_bus",
+   "split": "dev",
+   "level": 4,
+   "where": "Fig. 9 (p.9), PTPD 2015 bar, printed data label '18.0%' (bus)",
+   "variable": "share_rate_of_buses",
+   "experiment": "ptpd"
+  },
+  {
+   "id": "fig9_ptpd_2015_share_taxi",
+   "split": "dev",
+   "level": 4,
+   "where": "Fig. 9 (p.9), PTPD 2015 bar, printed data label '6.1%' (taxi)",
+   "variable": "share_rate_of_taxis",
+   "experiment": "ptpd"
+  },
+  {
+   "id": "fig9_ptpd_2035_share_fuel",
+   "split": "dev",
+   "level": 4,
+   "where": "Fig. 9 (p.9), PTPD 2035 bar, printed data label '16.7%' (fuel)",
+   "variable": "share_rate_of_fuel_private_cars",
+   "experiment": "ptpd"
+  },
+  {
+   "id": "fig9_ptpd_2035_share_ev",
+   "split": "dev",
+   "level": 4,
+   "where": "Fig. 9 (p.9), PTPD 2035 bar, printed data label '8.8%' (ev)",
+   "variable": "share_rate_of_electric_private_cars",
+   "experiment": "ptpd"
+  },
+  {
+   "id": "fig9_ptpd_2035_share_rail",
+   "split": "dev",
+   "level": 4,
+   "where": "Fig. 9 (p.9), PTPD 2035 bar, printed data label '64.6%' (rail)",
+   "variable": "share_rate_of_rail_transits",
+   "experiment": "ptpd"
+  },
+  {
+   "id": "fig9_ptpd_2035_share_bus",
+   "split": "dev",
+   "level": 4,
+   "where": "Fig. 9 (p.9), PTPD 2035 bar, printed data label '6.8%' (bus)",
+   "variable": "share_rate_of_buses",
+   "experiment": "ptpd"
+  },
+  {
+   "id": "fig9_ptpd_2035_share_taxi",
+   "split": "dev",
+   "level": 4,
+   "where": "Fig. 9 (p.9), PTPD 2035 bar, printed data label '3.1%' (taxi)",
+   "variable": "share_rate_of_taxis",
+   "experiment": "ptpd"
+  },
+  {
+   "id": "fig9_dd_2035_share_fuel",
+   "split": "dev",
+   "level": 4,
+   "where": "Fig. 9 (p.9), DD 2035 bar, printed data label '15.7%' (fuel)",
+   "variable": "share_rate_of_fuel_private_cars",
+   "experiment": "dd"
+  },
+  {
+   "id": "fig9_dd_2035_share_ev",
+   "split": "dev",
+   "level": 4,
+   "where": "Fig. 9 (p.9), DD 2035 bar, printed data label '9.9%' (ev)",
+   "variable": "share_rate_of_electric_private_cars",
+   "experiment": "dd"
+  },
+  {
+   "id": "fig9_dd_2035_share_rail",
+   "split": "dev",
+   "level": 4,
+   "where": "Fig. 9 (p.9), DD 2035 bar, printed data label '64.0%' (rail)",
+   "variable": "share_rate_of_rail_transits",
+   "experiment": "dd"
+  },
+  {
+   "id": "fig9_dd_2035_share_bus",
+   "split": "dev",
+   "level": 4,
+   "where": "Fig. 9 (p.9), DD 2035 bar, printed data label '7.1%' (bus)",
+   "variable": "share_rate_of_buses",
+   "experiment": "dd"
+  },
+  {
+   "id": "fig9_ip_2015_share_fuel",
+   "split": "dev",
+   "level": 4,
+   "where": "Fig. 9 (p.9), IP 2015 bar, printed data label '37.3%' (fuel)",
+   "variable": "share_rate_of_fuel_private_cars",
+   "experiment": "ip"
+  },
+  {
+   "id": "fig9_ip_2015_share_rail",
+   "split": "dev",
+   "level": 4,
+   "where": "Fig. 9 (p.9), IP 2015 bar, printed data label '34.5%' (rail)",
+   "variable": "share_rate_of_rail_transits",
+   "experiment": "ip"
+  },
+  {
+   "id": "fig9_ip_2015_share_bus",
+   "split": "dev",
+   "level": 4,
+   "where": "Fig. 9 (p.9), IP 2015 bar, printed data label '20.0%' (bus)",
+   "variable": "share_rate_of_buses",
+   "experiment": "ip"
+  },
+  {
+   "id": "fig9_ip_2015_share_taxi",
+   "split": "dev",
+   "level": 4,
+   "where": "Fig. 9 (p.9), IP 2015 bar, printed data label '7.6%' (taxi)",
+   "variable": "share_rate_of_taxis",
+   "experiment": "ip"
+  },
+  {
+   "id": "fig9_ip_2035_share_ev",
+   "split": "dev",
+   "level": 4,
+   "where": "Fig. 9 (p.9), IP 2035 bar, printed data label '10.0%' (ev)",
+   "variable": "share_rate_of_electric_private_cars",
+   "experiment": "ip"
+  },
+  {
+   "id": "fig9_ip_2035_share_rail",
+   "split": "dev",
+   "level": 4,
+   "where": "Fig. 9 (p.9), IP 2035 bar, printed data label '67.2%' (rail)",
+   "variable": "share_rate_of_rail_transits",
+   "experiment": "ip"
+  },
+  {
+   "id": "fig9_ip_2035_share_bus",
+   "split": "dev",
+   "level": 4,
+   "where": "Fig. 9 (p.9), IP 2035 bar, printed data label '6.8%' (bus)",
+   "variable": "share_rate_of_buses",
+   "experiment": "ip"
+  },
+  {
+   "id": "txt411_base_bus_2035",
+   "split": "dev",
+   "level": 3,
+   "where": "Section 4.1.1 (p.9) text: bus share 7.07% in 2035",
+   "variable": "share_rate_of_buses",
+   "experiment": "base"
+  },
+  {
+   "id": "txt411_base_fuel_2035",
+   "split": "dev",
+   "level": 3,
+   "where": "Section 4.1.1 (p.9) text: fuel private car share 18.02% in 2035",
+   "variable": "share_rate_of_fuel_private_cars",
+   "experiment": "base"
+  },
+  {
+   "id": "txt411_base_rail_of_public_2035",
+   "split": "dev",
+   "level": 3,
+   "where": "Section 4.1.1 (p.9) text: public transport >70% in 2035 'with 86% coming from rail transit'",
+   "variable": "share_rate_of_rail_transits / (share_rate_of_buses + share_rate_of_rail_transits + share_rate_of_taxis)",
+   "experiment": "base"
+  },
+  {
+   "id": "txt412_dd_private_2035",
+   "split": "dev",
+   "level": 4,
+   "where": "Section 4.1.2 (p.10) text: DD private car share 25.6% in 2035 (= fuel 15.7% + electric 9.9% in Fig. 9)",
+   "variable": "share_rate_of_fuel_private_cars + share_rate_of_electric_private_cars",
+   "experiment": "dd"
+  },
+  {
+   "id": "txt412_ar_lowest_fuel_share_2035_vs_dd",
+   "split": "dev",
+   "level": 4,
+   "where": "Section 4.1.2 (p.10) text: AR has the lowest fuel private car share in 2035 among single scenarios",
+   "variable": "share_rate_of_fuel_private_cars",
+   "experiment": "ar"
+  },
+  {
+   "id": "fig12_base_contribution_fuel",
+   "split": "dev",
+   "level": 3,
+   "where": "Fig. 12 (p.11), stacked bar segment 'fuel' (segment height)",
+   "variable": "co2_contribution_of_fuel_private_cars",
+   "experiment": "base"
+  },
+  {
+   "id": "fig13_base_total_co2",
+   "split": "dev",
+   "level": 3,
+   "where": "Fig. 13 (p.11), blue curve; y axis -100..1400 (10,000 t)",
+   "variable": "total_co2_emissions / 10000000",
+   "experiment": "base"
+  },
+  {
+   "id": "fig14_base_2035",
+   "split": "dev",
+   "level": 3,
+   "where": "Fig. 14 (p.12) data label BP (2035, 1032); abstract: 2035 range from 10.32Mt (BP)",
+   "variable": "total_co2_emissions / 10000000",
+   "experiment": "base"
+  },
+  {
+   "id": "fig14_ptpd_2035",
+   "split": "dev",
+   "level": 4,
+   "where": "Fig. 14 (p.12) data label PTPD (2035, 1023)",
+   "variable": "total_co2_emissions / 10000000",
+   "experiment": "ptpd"
+  },
+  {
+   "id": "fig14_ar_2035",
+   "split": "dev",
+   "level": 4,
+   "where": "Fig. 14 (p.12) data label AR (2035, 1008)",
+   "variable": "total_co2_emissions / 10000000",
+   "experiment": "ar"
+  },
+  {
+   "id": "fig14_ip_2035",
+   "split": "dev",
+   "level": 4,
+   "where": "Fig. 14 (p.12) data label IP (2035, 641); Section 4.3.3/abstract: IP falls from 7.8Mt in 2014 to 6.41Mt in 2035",
+   "variable": "total_co2_emissions / 10000000",
+   "experiment": "ip"
+  },
+  {
+   "id": "fig14_dd_total_co2",
+   "split": "dev",
+   "level": 4,
+   "where": "Fig. 14 (p.12), DD curve (colour per legend); points where the curve is distinguishable",
+   "variable": "total_co2_emissions / 10000000",
+   "experiment": "dd"
+  },
+  {
+   "id": "txt433_total_co2_order_2035",
+   "split": "dev",
+   "level": 4,
+   "where": "Section 4.3.3 (p.12): highest in BP, followed by PTPD and AR, then DD, TP; IP lowest (Fig. 14 labels)",
+   "variable": "total_co2_emissions / 10000000",
+   "experiment": null
+  },
+  {
+   "id": "fig15_dd_2010",
+   "split": "dev",
+   "level": 4,
+   "where": "Fig. 15 (p.12) data label DD (2010, 2.03)",
+   "variable": "unit_passenger_co2_emissions",
+   "experiment": "dd"
+  },
+  {
+   "id": "fig15_dd_2035",
+   "split": "dev",
+   "level": 4,
+   "where": "Fig. 15 (p.12) data label DD (2035, 0.65)",
+   "variable": "unit_passenger_co2_emissions",
+   "experiment": "dd"
+  },
+  {
+   "id": "fig15_tp_2010",
+   "split": "dev",
+   "level": 4,
+   "where": "Fig. 15 (p.12) data label TP (2010, 1.66)",
+   "variable": "unit_passenger_co2_emissions",
+   "experiment": "tp"
+  },
+  {
+   "id": "fig15_tp_2035",
+   "split": "dev",
+   "level": 4,
+   "where": "Fig. 15 (p.12) data label TP (2035, 0.55)",
+   "variable": "unit_passenger_co2_emissions",
+   "experiment": "tp"
+  },
+  {
+   "id": "fig15_ip_2035",
+   "split": "dev",
+   "level": 4,
+   "where": "Fig. 15 (p.12) data label IP (2035, 0.49); abstract: IP 1.65 kg in 2010 and 0.49 kg in 2035",
+   "variable": "unit_passenger_co2_emissions",
+   "experiment": "ip"
+  },
+  {
+   "id": "fig15_base_unit_co2",
+   "split": "dev",
+   "level": 3,
+   "where": "Fig. 15 (p.12), BP curve; y axis 0.25..2.5 kg/person",
+   "variable": "unit_passenger_co2_emissions",
+   "experiment": "base"
+  },
+  {
+   "id": "fig15_ptpd_unit_co2",
+   "split": "dev",
+   "level": 4,
+   "where": "Fig. 15 (p.12), PTPD curve; y axis 0.25..2.5 kg/person",
+   "variable": "unit_passenger_co2_emissions",
+   "experiment": "ptpd"
+  },
+  {
+   "id": "fig15_ar_unit_co2",
+   "split": "dev",
+   "level": 4,
+   "where": "Fig. 15 (p.12), AR curve; y axis 0.25..2.5 kg/person",
+   "variable": "unit_passenger_co2_emissions",
+   "experiment": "ar"
+  },
+  {
+   "id": "tabA1_taxi_passenger_volume",
+   "split": "holdout",
+   "level": 3,
+   "where": "Table A.1 (p.15), Simulation column, annual passenger volume of taxis (ten thousand persons)",
+   "variable": "annual_passenger_volume_of_taxis / 10000",
+   "experiment": "base"
+  },
+  {
+   "id": "fig7_base_total_co2",
+   "split": "holdout",
+   "level": 3,
+   "where": "Fig. 7 (p.8), orange 'Business as usual' curve; 1995-2002 hidden under purple curve",
+   "variable": "total_co2_emissions / 10000000",
+   "experiment": "base"
+  },
+  {
+   "id": "fig9_tp_2035_share_fuel",
+   "split": "holdout",
+   "level": 4,
+   "where": "Fig. 9 (p.9), TP 2035 bar, printed data label '18.2%' (fuel)",
+   "variable": "share_rate_of_fuel_private_cars",
+   "experiment": "tp"
+  },
+  {
+   "id": "fig9_tp_2035_share_ev",
+   "split": "holdout",
+   "level": 4,
+   "where": "Fig. 9 (p.9), TP 2035 bar, printed data label '9.6%' (ev)",
+   "variable": "share_rate_of_electric_private_cars",
+   "experiment": "tp"
+  },
+  {
+   "id": "fig9_tp_2035_share_bus",
+   "split": "holdout",
+   "level": 4,
+   "where": "Fig. 9 (p.9), TP 2035 bar, printed data label '7.0%' (bus)",
+   "variable": "share_rate_of_buses",
+   "experiment": "tp"
+  },
+  {
+   "id": "fig9_ar_2035_share_fuel",
+   "split": "holdout",
+   "level": 4,
+   "where": "Fig. 9 (p.9), AR 2035 bar, printed data label '15.6%' (fuel)",
+   "variable": "share_rate_of_fuel_private_cars",
+   "experiment": "ar"
+  },
+  {
+   "id": "fig9_ar_2035_share_ev",
+   "split": "holdout",
+   "level": 4,
+   "where": "Fig. 9 (p.9), AR 2035 bar, printed data label '10.5%' (ev)",
+   "variable": "share_rate_of_electric_private_cars",
+   "experiment": "ar"
+  },
+  {
+   "id": "fig9_ar_2035_share_rail",
+   "split": "holdout",
+   "level": 4,
+   "where": "Fig. 9 (p.9), AR 2035 bar, printed data label '63.5%' (rail)",
+   "variable": "share_rate_of_rail_transits",
+   "experiment": "ar"
+  },
+  {
+   "id": "fig9_ar_2035_share_bus",
+   "split": "holdout",
+   "level": 4,
+   "where": "Fig. 9 (p.9), AR 2035 bar, printed data label '7.0%' (bus)",
+   "variable": "share_rate_of_buses",
+   "experiment": "ar"
+  },
+  {
+   "id": "txt412_ptpd_rail_of_public_2035",
+   "split": "holdout",
+   "level": 4,
+   "where": "Section 4.1.2 (p.10) text: 86.7% of PTPD public transport is rail transit",
+   "variable": "share_rate_of_rail_transits / (share_rate_of_buses + share_rate_of_rail_transits + share_rate_of_taxis)",
+   "experiment": "ptpd"
+  },
+  {
+   "id": "fig10_base_substitution_rate",
+   "split": "holdout",
+   "level": 3,
+   "where": "Fig. 10 (p.10), blue 'Substitution rate of travel mode' curve, right axis (labelled %, values are the public/private ratio)",
+   "variable": "substitution_rate_of_travel_mode",
+   "experiment": "base"
+  },
+  {
+   "id": "fig11_ip_substitution_rate",
+   "split": "holdout",
+   "level": 4,
+   "where": "Fig. 11 (p.11), dark-cyan curve with markers 'IP Substitution rate of travel mode', right axis",
+   "variable": "substitution_rate_of_travel_mode",
+   "experiment": "ip"
+  },
+  {
+   "id": "fig14_dd_2035",
+   "split": "holdout",
+   "level": 4,
+   "where": "Fig. 14 (p.12) data label DD (2035, 842)",
+   "variable": "total_co2_emissions / 10000000",
+   "experiment": "dd"
+  },
+  {
+   "id": "fig14_tp_2035",
+   "split": "holdout",
+   "level": 4,
+   "where": "Fig. 14 (p.12) data label TP (2035, 777)",
+   "variable": "total_co2_emissions / 10000000",
+   "experiment": "tp"
+  },
+  {
+   "id": "fig14_ptpd_total_co2",
+   "split": "holdout",
+   "level": 4,
+   "where": "Fig. 14 (p.12), PTPD curve (colour per legend); points where the curve is distinguishable",
+   "variable": "total_co2_emissions / 10000000",
+   "experiment": "ptpd"
+  },
+  {
+   "id": "fig14_ar_total_co2",
+   "split": "holdout",
+   "level": 4,
+   "where": "Fig. 14 (p.12), AR curve (colour per legend); points where the curve is distinguishable",
+   "variable": "total_co2_emissions / 10000000",
+   "experiment": "ar"
+  },
+  {
+   "id": "txt433_total_co2_order_2014",
+   "split": "holdout",
+   "level": 4,
+   "where": "Section 4.3.3 (p.12): highest in BP, followed by PTPD and AR, then DD, TP; IP lowest (Fig. 14 labels)",
+   "variable": "total_co2_emissions / 10000000",
+   "experiment": null
+  },
+  {
+   "id": "fig15_base_2010",
+   "split": "holdout",
+   "level": 3,
+   "where": "Fig. 15 (p.12) data label BP (2010, 2.15)",
+   "variable": "unit_passenger_co2_emissions",
+   "experiment": "base"
+  },
+  {
+   "id": "fig15_base_2035",
+   "split": "holdout",
+   "level": 3,
+   "where": "Fig. 15 (p.12) data label BP (2035, 0.72)",
+   "variable": "unit_passenger_co2_emissions",
+   "experiment": "base"
+  },
+  {
+   "id": "fig15_ptpd_2010",
+   "split": "holdout",
+   "level": 4,
+   "where": "Fig. 15 (p.12) data label PTPD (2010, 2.05)",
+   "variable": "unit_passenger_co2_emissions",
+   "experiment": "ptpd"
+  },
+  {
+   "id": "fig15_ptpd_2035",
+   "split": "holdout",
+   "level": 4,
+   "where": "Fig. 15 (p.12) data label PTPD (2035, 0.67)",
+   "variable": "unit_passenger_co2_emissions",
+   "experiment": "ptpd"
+  },
+  {
+   "id": "fig15_ar_2010",
+   "split": "holdout",
+   "level": 4,
+   "where": "Fig. 15 (p.12) data label AR (2010, 2.43)",
+   "variable": "unit_passenger_co2_emissions",
+   "experiment": "ar"
+  },
+  {
+   "id": "fig15_ar_2035",
+   "split": "holdout",
+   "level": 4,
+   "where": "Fig. 15 (p.12) data label AR (2035, 0.78)",
+   "variable": "unit_passenger_co2_emissions",
+   "experiment": "ar"
+  },
+  {
+   "id": "fig15_dd_unit_co2",
+   "split": "holdout",
+   "level": 4,
+   "where": "Fig. 15 (p.12), DD curve; y axis 0.25..2.5 kg/person",
+   "variable": "unit_passenger_co2_emissions",
+   "experiment": "dd"
+  },
+  {
+   "id": "fig15_tp_unit_co2",
+   "split": "holdout",
+   "level": 4,
+   "where": "Fig. 15 (p.12), TP curve; y axis 0.25..2.5 kg/person",
+   "variable": "unit_passenger_co2_emissions",
+   "experiment": "tp"
+  },
+  {
+   "id": "fig15_ip_unit_co2",
+   "split": "holdout",
+   "level": 4,
+   "where": "Fig. 15 (p.12), IP curve; y axis 0.25..2.5 kg/person",
+   "variable": "unit_passenger_co2_emissions",
+   "experiment": "ip"
+  },
+  {
+   "id": "txt433_unit_co2_order_2010",
+   "split": "holdout",
+   "level": 4,
+   "where": "Fig. 15 (p.12) 2010 data labels",
+   "variable": "unit_passenger_co2_emissions",
+   "experiment": null
+  }
+ ]
+}

@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use System2Planner, please cite it as below."
+title: "System2Planner: Agentic transportation policy planning with system dynamics models"
+type: software
+authors:
+  - family-names: Zhang
+    given-names: Chengbo
+    affiliation: "Department of Civil Engineering, McGill University"
+  - family-names: Yu
+    given-names: Jiangbo
+    affiliation: "Department of Civil Engineering, McGill University"
+version: 0.1.0
+date-released: 2026-11-30
+license: MIT
+repository-code: "https://github.com/Nicholas0027/System2Planner"
+keywords:
+  - system dynamics
+  - transportation planning
+  - LLM agents
+  - Model Context Protocol
+  - reproducibility
